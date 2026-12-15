@@ -1,6 +1,6 @@
 # system-requirements.md — Stack, Environment, Deploy
 
-> **Baca saat:** menyiapkan environment, menambah dependency, atau mengubah konfigurasi build/deploy.
+> **Trigger:** baca saat menyiapkan environment, menambah dependency, atau mengubah konfigurasi build/env/deploy.
 
 ## 1. Stack
 
@@ -20,7 +20,8 @@
 | Gambar | react-easy-crop, dompurify | ^5.5.6, ^3.3.3 |
 | Carousel | swiper | ^12.1.0 |
 | State/data | @tanstack/react-query | ^5.90.21 (**terpasang, belum dipakai**) |
-| Lint | eslint + @eslint/js + react-hooks + react-refresh + eslint-plugin-react | ^9.39.1 |
+| Lint | eslint + @eslint/js | ^9.39.1 |
+| Plugin lint | eslint-plugin-react ^7.37.5, react-hooks ^7.0.1, react-refresh ^0.4.24 | — |
 
 Bahasa: **JavaScript (JSX)**, bukan TypeScript.
 
@@ -46,6 +47,11 @@ Origin backend tidak dikonfigurasi lewat env, melainkan hardcoded di dua tempat:
 | Dev | Vite proxy `/api` → `https://mzidankusuma.alwaysdata.net/` | `vite.config.js:7-15` |
 | Produksi | Vercel rewrite `/api/(.*)` → host yang sama | `vercel.json:2-6` |
 
+**Status 2026-12-15:** backend akan dipindah/dijalankan **lokal** (host alwaysdata
+lama sudah diganti). Sampai backend lokal siap, proxy/rewrite tetap menunjuk host
+lama. Saat backend lokal aktif, ubah target proxy (dan rewrite produksi) **atas
+konfirmasi user**, lalu uji ulang halaman berdata.
+
 Aset publik dilayani lewat `/api/userPublic/...` dan `/api/projectPublic/...`,
 bukan `/static`. Tidak ada rewrite `/static` lagi.
 
@@ -66,9 +72,46 @@ npm run preview
 Tidak ada perintah test, typecheck, atau format. Jangan menambahkannya ke
 dokumentasi seolah sudah ada.
 
-## 5. Deploy
+## 5. Belum Dipasang (jangan tambah tanpa persetujuan)
 
-- Target: Vercel, SPA rewrite `/(.*) → /index.html` (`vercel.json:7-10`).
-- Output: `dist/` (gitignored, dibangun ulang saat deploy).
+| Kebutuhan | Status |
+| --- | --- |
+| Vitest / test runner | Belum — target P3 |
+| jsdom / testing-library | Belum — target P3 (`environment: node` dulu) |
+| CI (`.github/workflows`) | Belum — target P3 |
+| Formatter (Prettier/oxfmt) | Belum — keputusan P3 |
+| `use-debounce` | Tidak perlu — `hooks/useDebouncedValue.js` sudah ada (500 ms) |
+| Library data-fetching baru | Tidak perlu — TanStack Query terpasang (belum dipakai) |
+
+Aturan: **jangan menambah dependency baru** bila stdlib/browser API cukup.
+Dependency baru butuh persetujuan user dan dicatat di `progress.md`.
+
+## 6. Deploy
+
+### Vercel
+
+| Item | Nilai |
+| --- | --- |
+| Framework preset | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| SPA rewrite | `vercel.json` → `/(.*)` ke `/index.html` |
+| Branch production | `main` |
+| Branch kerja | topik (`feat/…`, `fix/…`, `docs/…`) → preview deployment |
+| Env | `.env.production` ter-track (`VITE_BACKEND_URL=/api`); tidak perlu env dashboard untuk build |
+
+- Output `dist/` gitignored, dibangun ulang saat deploy.
 - Tidak ada CI (`.github/workflows` tidak ada), jadi **tidak ada gate otomatis**.
-  Satu-satunya gate adalah `npm run lint` yang dijalankan manual.
+  Satu-satunya gate adalah `npm run lint` + `npm run build` yang dijalankan manual.
+
+### Gate production (butuh izin user)
+
+1. Backend production aktif dan rewrite `/api` diarahkan ke hostnya.
+2. Smoke test: login, dashboard, daftar/detail proyek, people, admin settings.
+3. Merge ke `main`; tunggu deployment sukses.
+4. Uji ulang halaman berdata (statistik backend masih 404 — cek apakah sudah diperbaiki).
+
+### Rollback
+
+- Frontend: promote deployment Vercel sebelumnya (tanpa rebuild).
+- Kode: `git revert` commit bermasalah lalu push ulang. Tidak ada migrasi DB di frontend.

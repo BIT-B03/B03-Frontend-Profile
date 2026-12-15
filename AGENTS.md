@@ -1,63 +1,137 @@
 # AGENTS.md — B03 Frontend Profile
 
-Panduan untuk agent AI dan developer. Baca sebelum mengubah kode.
+Aplikasi web React untuk profil komunitas B03: landing publik, direktori member,
+daftar/detail proyek, dashboard, dan panel admin. Repo ini **frontend saja**;
+backend dipakai lewat `/api` (dev: proxy Vite, produksi: rewrite Vercel).
 
-Dokumen pendukung:
-- `ai-context/structure.md` — peta kode, alur data, peta auth & API
-- `ai-context/system-requirements.md` — stack, environment, deploy
-- `ai-context/workflow.md` — alur kerja & gate kualitas
-- `ai-context/progress.md` — status & urutan refactor
-- `docs/AUTHENTICATION.md` — kontrak API auth (dokumen backend)
+## Stack
+
+| Bagian | Teknologi |
+| --- | --- |
+| UI | React 19 (JavaScript/JSX, bukan TypeScript) |
+| Build | Vite 7 |
+| Styling | Tailwind CSS 3 + PostCSS |
+| Routing | React Router 7 (`src/routes.jsx` = entry + routing) |
+| HTTP | axios, satu instance di `src/api/api.js` |
+| State/data | hook lokal; TanStack Query terpasang tetapi belum dipakai |
+| Lint | ESLint 9 flat config + react-hooks + react-refresh + eslint-plugin-react |
 
 ## Perintah
 
 | Perintah | Fungsi |
 | --- | --- |
 | `npm install` | pasang dependency |
-| `npm run dev` | dev server; `/api` dan `/static` di-proxy ke backend (`vite.config.js`) |
-| `npm run lint` | ESLint flat config (`react/jsx-uses-vars` aktif). **Wajib 0 error sebelum commit** |
+| `npm run dev` | dev server; `/api` di-proxy ke backend (`vite.config.js`) |
+| `npm run lint` | ESLint. **Wajib 0 error sebelum commit** (warning harus dipertanggungjawabkan) |
 | `npm run build` | build produksi ke `dist/` (gitignored) |
 | `npm run preview` | preview hasil build |
 
-Belum ada: test, format, typecheck, CI. Jangan mengarang perintah yang tidak ada.
+Belum ada test, typecheck, format, atau CI. Jangan mengarang perintah yang tidak ada.
 
-## Struktur wajib
+## Struktur — Wajib Sebelum Coding
 
-- `src/routes.jsx` — satu-satunya tempat routing dan mount React (tidak ada `main.jsx`/`App.jsx`).
-- `src/pages/` — komponen halaman, satu file per route.
-- `src/components/<fitur>/` — komponen presentasional per fitur.
-- `src/hooks/` — logika data/state per fitur (`useXxx.js`).
-- `src/api/api.js` — satu-satunya modul HTTP (axios). **Dilarang `fetch`/`axios` langsung di page, component, atau hook.**
-- `src/utils/` — fungsi murni & helper (termasuk `ProtectRoute.jsx`, `errorState.js`).
-- `src/assets/` — gambar/SVG yang di-import. `public/` hanya untuk file statis ber-URL tetap.
+**Gate:** jangan mulai coding sebelum membaca `ai-context/structure.md`,
+membandingkan `src/` dengan target tree di sana, dan mencatat gap.
+
+- `src/routes.jsx` — satu-satunya entry + pemetaan route → halaman (tidak ada `main.jsx`/`App.jsx`).
+- `src/pages/` — komposisi halaman, satu file per route.
+- `src/components/common/` — primitif UI + `Sidebar`/`Header` (target pindah shell ke `layout/`); `src/components/layout/` — wrapper/latar halaman; `src/components/<fitur>/` — UI domain.
+- `src/hooks/` — state/efek/orchestration (`useXxx.js`).
+- `src/api/api.js` — satu-satunya modul HTTP. **Dilarang `fetch`/`axios` di page, component, atau hook.**
+- `src/utils/` — fungsi murni (termasuk `ProtectRoute.jsx`, `errorState.js`).
+- `src/constants/` — nilai tetap (status map, opsi, konstanta).
+- `src/assets/` — aset yang di-import; `public/` hanya file statis ber-URL tetap.
 
 Arah dependensi: `pages → components → hooks → api/utils`. Jangan pernah arah sebaliknya.
 
-## Aturan yang berlaku sekarang
+## Mandatory Workflow (setiap task)
 
-- Token auth dipasang otomatis oleh interceptor request (`src/api/api.js:97-107`). **Jangan menambah header `Authorization` manual** di pemanggilan API baru.
-- Penanganan 401 sudah terpusat di response interceptor (`src/api/api.js:109-137`): pesan disimpan di `sessionStorage`, kunci auth dihapus, redirect ke `/login`.
-- Jangan menambah dependency baru bila browser API, stdlib, atau package yang sudah terpasang cukup.
-- Jangan `console.log` di kode baru.
-- Satu halaman = satu `h1`; semua `img` punya `alt`; tombol ikon punya `aria-label`.
-- Penamaan: komponen `PascalCase.jsx`, hook `useXxx.js`, util `camelCase.js`.
-- Commit: `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`. Satu langkah refactor = satu commit.
+```
+1. PAHAMI REPO      → progress.md, structure.md (pre-coding gate), catat gap
+2. PAHAMI KEBUTUHAN → brief user, screenshot/mockup, perilaku yang diharapkan
+3. API FIRST        → endpoint + mapping response di src/api sebelum menulis UI
+4. CEK & REUSE      → components/common, layout, <fitur>, hooks, utils, constants
+5. GAP DESAIN ↔ BACKEND → cocokkan field/endpoint; catat yang kurang, jangan fabrikasi
+6. BUAT LAYER DATA  → utils (murni) → hooks → components
+7. COMPOSE PAGE     → pages tipis (page-composition.md)
+8. UPDATE ROUTES    → routes.jsx + guard
+9. VERIFIKASI       → lint → build → uji manual halaman tersentuh
+```
 
-## Jangan di-commit
+Langkah 3 **non-negotiable** untuk fitur yang butuh data. Langkah 5 wajib: field
+yang tidak ada di backend tidak dikarang di komponen.
 
-`dist/`, `node_modules/`, `.env*`, `.idea/`, `.vercel/`.
+## Aturan Keras
 
-`.env.production` tetap di-track (isinya non-rahasia: `VITE_BACKEND_URL=/api`); `.gitignore` mengecualikannya lewat `!.env.production`.
+1. **Struktur berlapis** — tidak ada impor mundur (`utils` → `api`, `components` → `pages`). Routing hanya di `routes.jsx`.
+2. **HTTP hanya di `src/api/`** — page/component/hook memanggil fungsi API, bukan `fetch`/axios.
+3. **Token otomatis** — interceptor request memasang `Bearer` (`api.js:97-107`). Jangan tambah header `Authorization` manual.
+4. **Token tidak dibaca di komponen/page baru** — gunakan `ProtectRoute`/hook. Target: pindah dari `localStorage` ke `sessionStorage`/cookie (P2).
+5. **Fungsi murni di `utils/`**, bukan di dalam komponen/page.
+6. **Halaman tipis** — ≤100 baris (data) / ≤200 (form). Tanpa definisi komponen, pure function, atau browser API langsung (detail: `page-composition.md`).
+7. **Styling** — Tailwind utility + token di `tailwind.config.js`. Inline style hanya untuk nilai dinamis. Jangan hardcode warna baru.
+8. **Tipografi** — jangan tambah `fontSize` inline px untuk teks. Migrasi ke token peran `text-*` mengikuti `typography.md`.
+9. **Aksesibilitas & SEO** — satu `h1` per halaman, `alt` pada gambar, `aria-label` pada kontrol ikon, `label` pada input, elemen interaktif memakai `button`/`a`.
+10. **Tanpa `console.log`**, kode mati, komentar usang, atau `eslint-disable` tanpa alasan tertulis.
+11. **Tanpa dependency baru** bila browser API/stdlib/package terpasang cukup. Dependency baru butuh persetujuan dan dicatat di `progress.md`.
+12. **Jangan commit** `dist/`, `node_modules/`, `.env*` (kecuali `.env.production`), `.idea/`, `.vercel/`, `.opencode`.
 
-## Target (belum ditegakkan)
+Exception yang dipertahankan: `.env.production` ter-track karena isinya non-rahasia
+(`VITE_BACKEND_URL=/api`); `.gitignore` mengecualikannya lewat `!.env.production`.
 
-Aturan di bawah adalah arah refactor, **bukan kondisi sekarang**. Jangan mengklaim kode sudah mematuhinya.
+## Naming
 
-- Token pindah dari `localStorage` ke `sessionStorage` atau httpOnly cookie.
-- `api.js` dipecah per domain di `src/api/<domain>.js`; file induk <150 baris.
-- Auth state lewat satu `AuthContext`, bukan pembacaan `localStorage` yang tersebar.
-- Halaman ≤200 baris; tidak ada file >400 baris.
-- Route guard memeriksa role, bukan hanya keberadaan token.
-- Ada test Vitest untuk `utils/` dan layer API, plus CI lint + build.
+| Jenis | Konvensi | Contoh |
+| --- | --- | --- |
+| Komponen | `PascalCase.jsx` | `ProjectCard.jsx` |
+| Hook | `useXxx.js` | `usePagedProjectsData.js` |
+| Util | `camelCase.js` | `projectStatus.js` |
+| Konstanta | `UPPER_SNAKE_CASE` | `PROJECT_STATUS` |
+| Boolean | prefix `is/has/can/should` | `isLoading` |
+| Handler prop | prefix `on` | `onClose` |
+| Handler implementasi | prefix `handle` | `handleSubmit` |
 
-Urutan pengerjaan ada di `ai-context/progress.md`.
+Satu komponen utama per file. Nama folder fitur mengikuti kondisi sekarang
+(inkonsistensi lama masuk P4, lihat `progress.md`).
+
+## Import Ordering (untuk file baru)
+
+1. External (`react`, router, library)
+2. Internal components/pages
+3. Hooks
+4. API & utils
+5. Constants/assets/styles
+
+Pisahkan tiap grup dengan satu baris kosong.
+
+## Commit & Branch
+
+- Format: `<prefix>: <ringkasan>` — `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.
+- Satu langkah refactor = satu commit. Jangan campur rename massal dengan logika.
+- Kerja di branch topik (`feat/…`, `fix/…`, `refactor/…`, `docs/…`), bukan langsung `main`.
+- **Jangan buat PR, push, atau merge kecuali diminta eksplisit.**
+
+## File Konteks — baca sesuai trigger
+
+| File | Kapan dibaca |
+| --- | --- |
+| `ai-context/progress.md` | Selalu di awal sesi; memilih tugas berikutnya |
+| `ai-context/structure.md` | **Sebelum coding**; menaruh file baru/mengubah folder |
+| `ai-context/page-composition.md` | Saat membuat/mengubah file di `src/pages/**` |
+| `ai-context/typography.md` | Saat menulis kelas `text-*`, `fontSize`, atau fitur ukuran font |
+| `ai-context/system-requirements.md` | Saat menambah dependency, mengubah script/env/deploy |
+| `ai-context/workflow.md` | Saat memulai fitur, menyiapkan commit, atau uji manual |
+| `ai-context/audit-code.md` | Saat menulis atau me-review kode |
+| `docs/AUTHENTICATION.md` | Saat menyentuh alur auth (dokumen kontrak dari backend) |
+| `.idea/big-refactor.md` | Rencana detail P0–P4. **Lokal, gitignored, bukan aturan** |
+
+## Quick Checklist (sebelum selesai)
+
+- [ ] Endpoint dipanggil lewat `src/api/api.js`, bukan `fetch`/axios langsung.
+- [ ] File baru di lokasi target (`structure.md`); tidak ada impor mundur.
+- [ ] Page tetap tipis; logika di hook/utils/components.
+- [ ] Tidak ada `console.log`, kode mati, atau inline style non-dinamis.
+- [ ] Satu `h1`, `alt`, `aria-label`, `label` form terpenuhi.
+- [ ] `npm run lint` 0 error; `npm run build` sukses.
+- [ ] Halaman tersentuh diuji manual (atau dicatat sebagai belum teruji).
+- [ ] `ai-context/progress.md` diperbarui bila menyelesaikan item roadmap/menemukan utang.
