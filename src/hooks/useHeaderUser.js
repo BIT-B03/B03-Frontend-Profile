@@ -71,7 +71,6 @@ export default function useHeaderUser() {
     if (token !== lastTokenRef.current) {
       lastTokenRef.current = token;
       hasRequestedProfile.current = false;
-      setUser(readHeaderUser());
     }
 
     if (!token) return;

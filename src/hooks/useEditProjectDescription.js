@@ -5,7 +5,7 @@ import StarterKit from '@tiptap/starter-kit';
 import TextAlign from '@tiptap/extension-text-align';
 import DOMPurify from 'dompurify';
 import { getToolbarItems } from '../utils/icon';
-import { editProject, getProjectDetail, SetAuthToken } from '../api/api';
+import { editProject, getProjectDetail } from '../api/api';
 
 const normalizeStatusValue = (raw = '') => {
     const s = raw.toLowerCase();
@@ -93,7 +93,6 @@ export default function useEditProjectDescription({ projectHashedId }) {
     useEffect(() => {
         const token = localStorage.getItem('auth_access_token');
         if (!token) { navigate('/login', { replace: true }); return; }
-        SetAuthToken(token);
         fetchProject();
     }, [fetchProject, navigate]);
 

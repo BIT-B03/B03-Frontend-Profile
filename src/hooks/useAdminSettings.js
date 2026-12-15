@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-    SetAuthToken,
     getApplicantRetention,
     updateApplicantRetention,
     getDefaultGeneration,
@@ -32,12 +31,6 @@ export default function useAdminSettings() {
     const [generationLoading, setGenerationLoading] = useState(false);
     const [generationSaving, setGenerationSaving] = useState(false);
     const hasFetchedRef = useRef(false);
-
-    // Ensure axios auth token is set when the hook is used
-    useEffect(() => {
-        const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-        if (token) SetAuthToken(token);
-    }, []);
 
     const fetchRetention = useCallback(async (showMessage = false) => {
         try {

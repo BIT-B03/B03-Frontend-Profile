@@ -1,6 +1,10 @@
 # Authentication & Password Reset API
 
-Base URL
+> Dokumen kontrak API dari sisi **backend**. Frontend memanggil endpoint ini lewat
+> `src/api/api.js` dengan base URL `VITE_BACKEND_URL` (default `/api`, di-proxy
+> saat dev) — bukan origin `localhost:5000` di bawah.
+
+Base URL (server backend lokal)
 - Development: http://localhost:5000
 - Auth routes are mounted at: /api/auth
 

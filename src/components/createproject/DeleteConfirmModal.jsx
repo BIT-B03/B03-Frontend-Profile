@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 
-export default function DeleteConfirmModal({ isOpen, projectTitle, onCancel, onConfirm, loading, error }) {
-  const [inputValue, setInputValue] = useState('')
-
-  // Reset input setiap modal dibuka
-  useEffect(() => {
-    if (isOpen) setInputValue('')
-  }, [isOpen])
-
+export default function DeleteConfirmModal({ isOpen, ...props }) {
   if (!isOpen) return null
+  return <DeleteConfirmDialog {...props} />
+}
+
+function DeleteConfirmDialog({ projectTitle, onCancel, onConfirm, loading, error }) {
+  const [inputValue, setInputValue] = useState('')
 
   const isValid = inputValue === 'delete'
 

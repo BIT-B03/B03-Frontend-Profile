@@ -4,7 +4,6 @@ import {
   getAllUsers,
   getInvitedProjects,
   getProjectsByCreator,
-  SetAuthToken,
 } from '../api/api';
 import { normalizeProject } from '../utils/projectTransform';
 
@@ -70,7 +69,6 @@ export default function useCreateProjectPage({ navigate }) {
       navigate('/login', { replace: true });
       return;
     }
-    SetAuthToken(token);
 
     const storedUsername = localStorage.getItem('username') || '';
     const storedHashedId = localStorage.getItem('hashed_id') || null;

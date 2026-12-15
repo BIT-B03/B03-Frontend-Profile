@@ -1,5 +1,3 @@
-import { ClearAuthToken } from '../api/api';
-
 export const clearAuthSession = () => {
 	localStorage.removeItem('auth_access_token');
 	localStorage.removeItem('username');
@@ -8,7 +6,6 @@ export const clearAuthSession = () => {
 	localStorage.removeItem('position');
 	localStorage.removeItem('avatar_url');
 	window.dispatchEvent(new Event('user-updated'));
-	ClearAuthToken();
 };
 
 export const logoutAndRedirect = ({

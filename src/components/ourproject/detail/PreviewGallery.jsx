@@ -1,6 +1,5 @@
 import React from 'react';
 import DOMPurify from 'dompurify';
-import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode, Pagination, Thumbs } from 'swiper/modules';
 import 'swiper/css';
@@ -11,7 +10,6 @@ import { getProjectPreviewImageUrl } from '../../../api/api';
 import { ourProjectIconMap } from '../../../utils/icon';
 
 const PreviewGallery = ({ previews = [], title, description, showTitleAndDescription = false, creator = null }) => {
-    const navigate = useNavigate();
     const [thumbsSwiper, setThumbsSwiper] = React.useState(null);
 
     if (!previews || previews.length === 0) return null;

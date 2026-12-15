@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Login, SetAuthToken } from '../api/api';
+import { Login } from '../api/api';
 
 const AUTH_TOKEN_KEY = 'auth_access_token';
 
@@ -72,7 +72,6 @@ export default function useLogin() {
         } catch {
           // ignore storage errors
         }
-        SetAuthToken(token);
       }
 
       navigate('/dashboard', { replace: true });

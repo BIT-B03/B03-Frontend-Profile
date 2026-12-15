@@ -18,7 +18,7 @@ function formatDate(dateStr) {
     }
 }
 
-export default function PelamarCard({ pelamar, onConfirm, onReject, onViewDetail }) {
+export default function PelamarCard({ pelamar, onViewDetail }) {
     const initials = getInitials(pelamar?.name);
     const secondaryLine = [
         pelamar?.generation ? `Generation ${pelamar.generation}` : null,

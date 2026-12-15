@@ -8,7 +8,6 @@ import { getProjectStatusMeta } from '../utils/projectStatus';
 import ContributorsSection from '../components/ourproject/detail/ContributorsSection';
 import PreviewGallery from '../components/ourproject/detail/PreviewGallery';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
-// cache utilities removed — cache logic deleted from this page
 
 function DetailProject() {
     const navItems = [
@@ -36,20 +35,6 @@ function DetailProject() {
             let project = response;
             if (response && response.data && typeof response.data === 'object' && !Array.isArray(response.data)) {
                 project = response.data;
-            }
-
-            // Debug: log project shape when status is missing
-            // eslint-disable-next-line no-console
-            if (!project || (project && typeof project.status === 'undefined')) {
-                // small debug to inspect why status may be absent
-                // print full JSON string so it's easy to copy/paste here
-                try {
-                    // eslint-disable-next-line no-console
-                    console.debug('DetailProject: fetched project (status missing or undefined) JSON:\n', JSON.stringify(project, null, 2));
-                } catch (e) {
-                    // eslint-disable-next-line no-console
-                    console.debug('DetailProject: fetched project (status missing or undefined)', project);
-                }
             }
 
             // Ensure UI-consistent status metadata so header/card match

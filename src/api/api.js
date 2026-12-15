@@ -94,22 +94,6 @@ const API = axios.create({
     baseURL: import.meta.env.VITE_BACKEND_URL || "/api",
 });
 
-if (typeof window !== "undefined") {
-    const existingToken = localStorage.getItem("auth_access_token");
-    if (existingToken) {
-        API.defaults.headers.common["Authorization"] = `Bearer ${existingToken}`;
-    }
-}
-export const SetAuthToken = (token) => {
-    if (token) {
-        API.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    }
-};
-
-export const ClearAuthToken = () => {
-    delete API.defaults.headers.common["Authorization"];
-};
-
 API.interceptors.request.use((config) => {
     if (typeof window === "undefined") return config;
     const token = localStorage.getItem("auth_access_token");
@@ -143,7 +127,6 @@ API.interceptors.response.use(
             localStorage.removeItem("role");
             localStorage.removeItem("avatar_url");
 
-            ClearAuthToken();
             if (typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
                 window.location.replace("/login");
             }
@@ -325,152 +308,81 @@ export const deleteProject = async (idHash) => {
 
 // ADMIN SETTINGS
 export const getApplicantRetention = async () => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.get(
-        '/admin/settings/pelamar-retention',
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get('/admin/settings/pelamar-retention');
     return response.data;
 };
 
 export const updateApplicantRetention = async (days) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.put(
-        '/admin/settings/pelamar-retention',
-        { days },
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put('/admin/settings/pelamar-retention', { days });
     return response.data;
 };
 
 export const getDefaultGeneration = async () => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.get(
-        '/admin/settings/default-generation',
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get('/admin/settings/default-generation');
     return response.data;
 };
 
 export const updateDefaultGeneration = async (generation) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.put(
-        '/admin/settings/default-generation',
-        { generation },
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put('/admin/settings/default-generation', { generation });
     return response.data;
 };
 
 // ADMIN MEMBER
 export const getKickRequests = async () => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.get(
-        '/admin/kick-requests',
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get('/admin/kick-requests');
     return response.data;
 };
 
 export const createKickRequest = async (userHashedId, reason) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.post(
-        `/admin/kick-requests/${userHashedId}`, { reason },
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    ); return response.data;
+    const response = await API.post(`/admin/kick-requests/${userHashedId}`, { reason });
+    return response.data;
 };
 
 export const getAdminMembers = async (params = undefined) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.get(
-        '/admin/members',
-        params
-            ? { params, headers: token ? { Authorization: `Bearer ${token}` } : {} }
-            : { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get('/admin/members', params ? { params } : undefined);
     return response.data;
 };
 
 export const getAdminMemberDetail = async (userHashedId) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.get(
-        `/admin/members/${userHashedId}`,
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get(`/admin/members/${userHashedId}`);
     return response.data;
 };
 
 export const updateAdminMember = async (userHashedId, payload) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.put(
-        `/admin/updateMember/${userHashedId}`,
-        payload,
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put(`/admin/updateMember/${userHashedId}`, payload);
     return response.data;
 };
 
 export const approveKickRequest = async (kickHashId) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.put(
-        `/admin/kick-requests/approve/${kickHashId}`,
-        {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put(`/admin/kick-requests/approve/${kickHashId}`, {});
     return response.data;
 };
 
 export const rejectKickRequest = async (kickHashId) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.put(
-        `/admin/kick-requests/reject/${kickHashId}`,
-        {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put(`/admin/kick-requests/reject/${kickHashId}`, {});
     return response.data;
 };
 
-
 export const uploadMemberDisplay = async (userHashedId, file) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
     const formData = new FormData();
     formData.append('display', file);
-    const response = await API.post(
-        `/admin/members/display/${userHashedId}`,
-        formData,
-        {
-            headers: Object.assign(
-                { 'Content-Type': 'multipart/form-data' },
-                token ? { Authorization: `Bearer ${token}` } : {}
-            ),
-        }
-    );
+    const response = await API.post(`/admin/members/display/${userHashedId}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    });
     return response.data;
 };
 
 export const editMemberDisplay = async (userHashedId, file) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
     const formData = new FormData();
     formData.append('display', file);
-    const response = await API.put(
-        `/admin/members/display/${userHashedId}`,
-        formData,
-        {
-            headers: Object.assign(
-                { 'Content-Type': 'multipart/form-data' },
-                token ? { Authorization: `Bearer ${token}` } : {}
-            ),
-        }
-    );
+    const response = await API.put(`/admin/members/display/${userHashedId}`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+    });
     return response.data;
 };
 
 export const deleteMemberDisplay = async (userHashedId) => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-    const response = await API.delete(
-        `/admin/members/display/${userHashedId}`,
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.delete(`/admin/members/display/${userHashedId}`);
     return response.data;
 };
 
@@ -479,56 +391,28 @@ export const getMemberDisplayPublicUrl = (filename) => {
 };
 
 // ADMIN PELAMAR
-const getAdminToken = () =>
-    typeof window !== 'undefined' ? localStorage.getItem('auth_access_token') : null;
-
 export const getAdminPelamar = async () => {
-    const token = getAdminToken();
-    const response = await API.get(
-        '/admin/pelamar',
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get('/admin/pelamar');
     return response.data;
 };
 
 export const getAdminPelamarDetail = async (idHash) => {
-    const token = getAdminToken();
-    const response = await API.get(
-        `/admin/pelamar/${idHash}`,
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.get(`/admin/pelamar/${idHash}`);
     return response.data;
 };
 
 export const getAdminPelamarCV = async (idHash) => {
-    const token = getAdminToken();
-    const response = await API.get(
-        `/admin/pelamar/${idHash}/cv`,
-        {
-            headers: token ? { Authorization: `Bearer ${token}` } : {},
-            responseType: 'blob',
-        }
-    );
+    const response = await API.get(`/admin/pelamar/${idHash}/cv`, { responseType: 'blob' });
     return response.data; // Blob
 };
 
 export const confirmPelamar = async (idHash) => {
-    const token = getAdminToken();
-    const response = await API.put(
-        `/admin/pelamar/confirm/${idHash}`,
-        {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put(`/admin/pelamar/confirm/${idHash}`, {});
     return response.data;
 };
 
 export const rejectPelamar = async (idHash) => {
-    const token = getAdminToken();
-    const response = await API.put(
-        `/admin/pelamar/reject/${idHash}`,
-        {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} }
-    );
+    const response = await API.put(`/admin/pelamar/reject/${idHash}`, {});
     return response.data;
 };
 

@@ -5,7 +5,7 @@ import Header from '../components/common/Header';
 import ProjectHeader from '../components/ourproject/detail/ProjectHeader';
 import PreviewGallery from '../components/ourproject/detail/PreviewGallery';
 import ContributorsSection from '../components/ourproject/detail/ContributorsSection';
-import { getProjectDetail, SetAuthToken, getProjectThumbnailImageUrl } from '../api/api';
+import { getProjectDetail, getProjectThumbnailImageUrl } from '../api/api';
 import { getProjectStatusMeta } from '../utils/projectStatus';
 
 export default function DetailProjectCreate() {
@@ -64,11 +64,10 @@ export default function DetailProjectCreate() {
         }
     }, [projectHashedId, navigate]);
 
-    // Set auth token + fetch on mount
+    // Fetch on mount
     useEffect(() => {
         const token = localStorage.getItem('auth_access_token');
         if (!token) { navigate('/login', { replace: true }); return; }
-        SetAuthToken(token);
         fetchProject();
     }, [fetchProject, navigate]);
 

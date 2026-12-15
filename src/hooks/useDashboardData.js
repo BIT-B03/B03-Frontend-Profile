@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { GetMyStatistics, SetAuthToken } from '../api/api';
+import { GetMyStatistics } from '../api/api';
 import { toErrorPageState } from '../utils/errorState';
 
 export default function useDashboardData() {
@@ -19,7 +19,6 @@ export default function useDashboardData() {
       navigate('/login', { replace: true });
       return;
     }
-    SetAuthToken(token);
 
     let cancelled = false;
     const run = async () => {

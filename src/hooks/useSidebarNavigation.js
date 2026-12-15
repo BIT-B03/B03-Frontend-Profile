@@ -2,6 +2,27 @@ import { useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { logoutAndRedirect } from './logout';
 
+const hasRoleAccess = (allowedRoles, currentRole) => {
+  if (!allowedRoles || allowedRoles.length === 0) return true;
+  return allowedRoles.includes(currentRole);
+};
+
+const filterMenuItems = (items, currentRole) =>
+  items.reduce((acc, item) => {
+    if (item.children) {
+      const children = filterMenuItems(item.children, currentRole);
+      if (children.length > 0) {
+        acc.push({ ...item, children });
+      }
+      return acc;
+    }
+
+    if (hasRoleAccess(item.roles, currentRole)) {
+      acc.push(item);
+    }
+    return acc;
+  }, []);
+
 export default function useSidebarNavigation({ onClose } = {}) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,30 +37,6 @@ export default function useSidebarNavigation({ onClose } = {}) {
       return 'user';
     }
   }, []);
-
-  const hasRoleAccess = useCallback((allowedRoles, currentRole) => {
-    if (!allowedRoles || allowedRoles.length === 0) return true;
-    return allowedRoles.includes(currentRole);
-  }, []);
-
-  const filterMenuItems = useCallback(
-    (items, currentRole) =>
-      items.reduce((acc, item) => {
-        if (item.children) {
-          const children = filterMenuItems(item.children, currentRole);
-          if (children.length > 0) {
-            acc.push({ ...item, children });
-          }
-          return acc;
-        }
-
-        if (hasRoleAccess(item.roles, currentRole)) {
-          acc.push(item);
-        }
-        return acc;
-      }, []),
-    [hasRoleAccess]
-  );
 
   const menuItems = useMemo(() => {
     const items = [
@@ -62,7 +59,7 @@ export default function useSidebarNavigation({ onClose } = {}) {
     ];
 
     return filterMenuItems(items, role);
-  }, [filterMenuItems, role]);
+  }, [role]);
 
   const goTo = useCallback(
     (path) => {

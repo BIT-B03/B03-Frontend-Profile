@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import useSidebarNavigation from '../../hooks/useSidebarNavigation';
 import SidebarInner from './sidebarpart/SidebarInner';
 
@@ -6,14 +6,6 @@ export default function Sidebar({ collapsed, mobileOpen = false, onMobileClose }
   const { activePath, menuItems, goTo, logout } = useSidebarNavigation({
     onClose: onMobileClose,
   });
-
-  const [isWidthTransitioning, setIsWidthTransitioning] = useState(false);
-
-  useEffect(() => {
-    setIsWidthTransitioning(true);
-    const timer = setTimeout(() => setIsWidthTransitioning(false), 220);
-    return () => clearTimeout(timer);
-  }, [collapsed]);
 
   return (
     <>
@@ -26,12 +18,6 @@ export default function Sidebar({ collapsed, mobileOpen = false, onMobileClose }
           height: '100dvh',
           overflow: 'visible',
           transition: `width 200ms cubic-bezier(0.4,0,0.2,1)`,
-          pointerEvents: isWidthTransitioning ? 'none' : 'auto',
-        }}
-        onTransitionEnd={(event) => {
-          if (event.propertyName === 'width') {
-            setIsWidthTransitioning(false);
-          }
         }}
       >
         <SidebarInner
