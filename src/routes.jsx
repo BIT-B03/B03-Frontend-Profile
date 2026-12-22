@@ -30,6 +30,7 @@ import Settings from './pages/Settings.jsx';
 import Contact from './pages/Contact.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { ADMIN_ROLES } from './constants/roles.js';
 const queryClient = new QueryClient();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -39,14 +40,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Router>
                     <Routes>
                         <Route path="/" element={<App />} />
-                        <Route element={<ProtectedRoute><AuthLayout /></ProtectedRoute>}>
-                            <Route path="dashboard" element={<Dashboard />} />
+                        <Route element={<ProtectedRoute roles={ADMIN_ROLES}><AuthLayout /></ProtectedRoute>}>
                             <Route path="member-management/kick-request" element={<KickRequests />} />
                             <Route path="member-management/kick-request/create" element={<CreateKickRequest />} />
                             <Route path="member-management/confirm-pelamar" element={<ConfirmPelamar />} />
                             <Route path="member-management/member-settings" element={<MemberSettings />} />
-                            <Route path="profile" element={<Profile />} />
                             <Route path="settings" element={<Settings />} />
+                        </Route>
+                        <Route element={<ProtectedRoute><AuthLayout /></ProtectedRoute>}>
+                            <Route path="dashboard" element={<Dashboard />} />
+                            <Route path="profile" element={<Profile />} />
                             <Route path="create-project" element={<CreateProject />} />
                             <Route path="create-project/:projectHashedId" element={<DetailProjectCreate />} />
                         </Route>

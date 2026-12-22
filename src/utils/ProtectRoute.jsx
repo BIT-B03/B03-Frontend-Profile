@@ -3,9 +3,10 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { toErrorPageState } from './errorState';
 import { useAuth } from '../context/AuthContext';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, roles }) => {
     const location = useLocation();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, role } = useAuth();
+
     if (!isAuthenticated) {
         return (
             <Navigate
@@ -23,6 +24,25 @@ const ProtectedRoute = ({ children }) => {
                         hash: location?.hash || '',
                     },
                     primaryCta: { label: 'Login', to: '/login', replace: true },
+                    allowGoBack: true,
+                })}
+            />
+        );
+    }
+
+    if (Array.isArray(roles) && roles.length > 0 && !roles.includes(role)) {
+        return (
+            <Navigate
+                to="/error"
+                replace
+                state={toErrorPageState(null, {
+                    status: 403,
+                    code: 'FORBIDDEN',
+                    context: 'RoleGuard',
+                    title: 'Akses ditolak',
+                    message: 'Anda tidak memiliki izin untuk mengakses halaman ini.',
+                    from: location,
+                    primaryCta: { label: 'Ke Dashboard', to: '/dashboard', replace: true },
                     allowGoBack: true,
                 })}
             />
