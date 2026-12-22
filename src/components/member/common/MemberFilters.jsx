@@ -9,15 +9,15 @@ const Filters = ({
     activeFilter,
     selectedGeneration,
     generations,
+    searchTerm = '',
     onApply,
 }) => {
     const {
-        searchTerm,
         applyFilter,
         applyPosition,
         applyGeneration,
         handleSearchChange,
-    } = useMemberFilters({ activeFilter, selectedGeneration, onApply });
+    } = useMemberFilters({ activeFilter, selectedGeneration, searchTerm, onApply });
 
     const getVariantClass = (variant) => (variant === 'mentor' ? '' : '');
 

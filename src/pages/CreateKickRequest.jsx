@@ -1,8 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import useSidebarCollapsed from '../hooks/useSidebarCollapsed';
-import Sidebar from '../components/common/Sidebar';
-import Header from '../components/common/Header';
-import GuestMemberBackground from '../components/layout/GuestMemberBackground';
+import React, { useCallback, useState } from 'react';
 import EmptyState from '../components/filter/EmptyState';
 import Pagination from '../components/filter/Pagination';
 import useQueryPagination from '../hooks/useQueryPagination';
@@ -17,8 +13,6 @@ import { useKickRequestModal } from '../hooks/useKickRequestModal';
 import useKickRequestsData from '../hooks/useKickRequestsData';
 
 export default function CreateKickRequest() {
-    const [collapsed, setCollapsed] = useSidebarCollapsed();
-    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [activeFilter, setActiveFilter] = useState('all');
     const [selectedGeneration, setSelectedGeneration] = useState(null);
     const [selectedPosition, setSelectedPosition] = useState(null);
@@ -55,7 +49,7 @@ export default function CreateKickRequest() {
         error,
         generations,
     } = usePagedMembersData({
-        fetchPage: (params) => getAdminMembers(params),
+        fetchPage: (params, init) => getAdminMembers(params, init),
         currentPage,
         activeFilter,
         selectedGeneration,
@@ -63,13 +57,6 @@ export default function CreateKickRequest() {
         searchTerm,
         itemsPerPage,
     });
-
-    useEffect(() => {
-        document.body.style.overflow = mobileSidebarOpen ? 'hidden' : '';
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [mobileSidebarOpen]);
 
     const handleApplyFilters = useCallback(({
         activeFilter: nextActive,
@@ -96,96 +83,76 @@ export default function CreateKickRequest() {
     const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage));
 
     return (
-        <GuestMemberBackground>
-            <div className="flex min-h-screen bg-brand-vignette overflow-x-hidden">
-                <Sidebar
-                    collapsed={collapsed}
-                    mobileOpen={mobileSidebarOpen}
-                    onMobileClose={() => setMobileSidebarOpen(false)}
+        <>
+            <section className="mt-6">
+                <MemberFilters
+                    activeFilter={activeFilter}
+                    selectedGeneration={selectedGeneration}
+                    generations={generations}
+                    searchTerm={searchTerm}
+                    onApply={handleApplyFilters}
                 />
+            </section>
 
-                <main
-                    className={`relative flex-1 min-w-0 transition-all duration-300 ${collapsed ? 'lg:ml-20' : 'lg:ml-72'
-                        }`}
-                >
-                    <div className="p-6 sm:p-8 pb-28">
-                        <Header
-                            title="Create Kick Request"
-                            onMobileMenuClick={() => setMobileSidebarOpen(true)}
-                            onDesktopMenuClick={() => setCollapsed((v) => !v)}
-                        />
-
-                        <section className="mt-6">
-                            <MemberFilters
-                                activeFilter={activeFilter}
-                                selectedGeneration={selectedGeneration}
-                                generations={generations}
-                                onApply={handleApplyFilters}
-                            />
-                        </section>
-
-                        <section className="mt-6">
-                            {loading && (
-                                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-muted-gray">
-                                    Loading members...
-                                </div>
-                            )}
-
-                            {!loading && error && (
-                                <div className="rounded-2xl border border-filter-red-border bg-filter-red-bg/20 p-6 text-filter-red-border">
-                                    {error}
-                                </div>
-                            )}
-
-                            {!error && visibleUsers.length === 0 && <EmptyState />}
-
-                            {!error && visibleUsers.length > 0 && (
-                                <div key={animationKey} className={`${isTransitioning ? 'opacity-75 pointer-events-none transition-opacity duration-300' : ''}`}>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        {visibleUsers.map((member) => (
-                                            <KickMemberCard
-                                                key={member.hashed_id}
-                                                member={member}
-                                                selected={has(member.hashed_id)}
-                                                onToggle={() => toggle(member.hashed_id)}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {!error && totalPages > 1 && (
-                                <div className="max-w-5xl mx-auto px-6 mt-6">
-                                    <Pagination
-                                        currentPage={currentPage}
-                                        totalPages={totalPages}
-                                        onPageChange={setPage}
-                                    />
-                                </div>
-                            )}
-                        </section>
+            <section className="mt-6">
+                {loading && (
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-muted-gray">
+                        Loading members...
                     </div>
+                )}
 
-                    {count > 0 && (
-                        <KickSelectionBar
-                            count={count}
-                            onCancel={clear}
-                            onConfirm={handleOpenKickModal}
+                {!loading && error && (
+                    <div className="rounded-2xl border border-filter-red-border bg-filter-red-bg/20 p-6 text-filter-red-border">
+                        {error}
+                    </div>
+                )}
+
+                {!error && visibleUsers.length === 0 && <EmptyState />}
+
+                {!error && visibleUsers.length > 0 && (
+                    <div key={animationKey} className={`${isTransitioning ? 'opacity-75 pointer-events-none transition-opacity duration-300' : ''}`}>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {visibleUsers.map((member) => (
+                                <KickMemberCard
+                                    key={member.hashed_id}
+                                    member={member}
+                                    selected={has(member.hashed_id)}
+                                    onToggle={() => toggle(member.hashed_id)}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {!error && totalPages > 1 && (
+                    <div className="max-w-5xl mx-auto px-6 mt-6">
+                        <Pagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            onPageChange={setPage}
                         />
-                    )}
+                    </div>
+                )}
+            </section>
 
-                    <KickRequestModal
-                        isOpen={isKickModalOpen}
-                        onClose={closeKickModal}
-                        onConfirm={submitKickRequest}
-                        reason={reason}
-                        onReasonChange={setReason}
-                        count={targetMembers.length}
-                        isSubmitting={isSubmitting}
-                        error={kickError}
-                    />
-                </main>
-            </div>
-        </GuestMemberBackground>
+            {count > 0 && (
+                <KickSelectionBar
+                    count={count}
+                    onCancel={clear}
+                    onConfirm={handleOpenKickModal}
+                />
+            )}
+
+            <KickRequestModal
+                isOpen={isKickModalOpen}
+                onClose={closeKickModal}
+                onConfirm={submitKickRequest}
+                reason={reason}
+                onReasonChange={setReason}
+                count={targetMembers.length}
+                isSubmitting={isSubmitting}
+                error={kickError}
+            />
+        </>
     );
 }

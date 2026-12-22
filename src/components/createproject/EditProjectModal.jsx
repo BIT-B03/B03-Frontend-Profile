@@ -8,8 +8,8 @@ import {
 } from '../../api/api'
 import ImageCropModal from '../common/ImageCropModal'
 import useEditProjectModal from '../../hooks/useEditProjectModal'
-import ContributorSelect from './editProjectModal/ContributorSelect'
-import { Field, PreviewPicker, ThumbnailPicker } from './editProjectModal/FormPieces'
+import ContributorSelect from './ContributorSelect'
+import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'
 import { INPUT_CLASS, STATUS_OPTIONS } from '../../constants/createProject/constants'
 
 export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess }) {
@@ -44,7 +44,8 @@ export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess
 
   const currentThumbSrc = thumbObjUrl || (existingThumb ? getProjectThumbnailImageUrl(existingThumb) : null)
   return (
-    <AnimatePresence>
+    <>
+      <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-6">
           <motion.div
@@ -135,6 +136,7 @@ export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess
 
                   <Field label="Contributor">
                     <ContributorSelect
+                      mode="edit"
                       users={users}
                       value={selectedContribs}
                       onChange={setSelectedContribs}
@@ -146,8 +148,9 @@ export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess
 
                   <Field label="Thumbnail">
                     <ThumbnailPicker
-                      currentThumbSrc={currentThumbSrc}
-                      thumbFile={thumbFile}
+                      mode="edit"
+                      imageSrc={currentThumbSrc}
+                      fileName={thumbFile ? thumbFile.name : 'Current thumbnail (click to replace)'}
                       onChange={handleThumbnailChange}
                       disabled={isSubmitting}
                     />
@@ -155,6 +158,7 @@ export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess
 
                   <Field label="Preview Images">
                     <PreviewPicker
+                      mode="edit"
                       existingPreviews={existingPreviews}
                       newPreviews={newPreviews}
                       previewsModified={previewsModified}
@@ -203,7 +207,8 @@ export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess
           </motion.div>
         </div>
       )}
+      </AnimatePresence>
       <ImageCropModal {...cropModalProps} />
-    </AnimatePresence>
+    </>
   )
 }

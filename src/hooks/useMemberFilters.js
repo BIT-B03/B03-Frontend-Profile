@@ -1,8 +1,6 @@
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 
-export default function useMemberFilters({ activeFilter, selectedGeneration, onApply }) {
-    const [searchTerm, setSearchTerm] = useState('');
-
+export default function useMemberFilters({ activeFilter, selectedGeneration, searchTerm = '', onApply }) {
     const processAndApply = useCallback(({
         filterType = activeFilter || 'all',
         generationValue = selectedGeneration,
@@ -14,7 +12,7 @@ export default function useMemberFilters({ activeFilter, selectedGeneration, onA
 
         const nextFilter = filterType || 'all';
         const normalizedGeneration = nextFilter === 'generation' ? generationValue ?? null : null;
-        const query = (typeof searchValue === 'string' ? searchValue : searchTerm).trim();
+        const query = typeof searchValue === 'string' ? searchValue : searchTerm;
         const resolvedPosition = typeof nextFilter === 'string' && nextFilter.startsWith('position:')
             ? (positionValue ?? nextFilter.split(':')[1])
             : positionValue;
@@ -54,7 +52,6 @@ export default function useMemberFilters({ activeFilter, selectedGeneration, onA
 
     const handleSearchChange = useCallback((event) => {
         const value = event.target.value;
-        setSearchTerm(value);
         processAndApply({
             filterType: 'all',
             generationValue: null,
@@ -66,7 +63,6 @@ export default function useMemberFilters({ activeFilter, selectedGeneration, onA
 
     return {
         searchTerm,
-        setSearchTerm,
         processAndApply,
         applyFilter,
         applyPosition,

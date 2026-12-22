@@ -195,12 +195,17 @@ export const ResetPassword = async ({ token, new_password }) => {
 };
 
 // Fetch all users public data
-export const getAllUsers = async (params = undefined) => {
+export const getAllUsers = async (params = undefined, config = undefined) => {
     try {
-        const response = await API.get('/userPublic/users', params ? { params } : undefined);
+        const response = await API.get('/userPublic/users', {
+            ...(config || {}),
+            ...(params ? { params } : {}),
+        });
         return response.data;
     } catch (error) {
-        console.error("Error fetching users data:", error);
+        if (error?.code !== 'ERR_CANCELED' && error?.name !== 'CanceledError') {
+            console.error("Error fetching users data:", error);
+        }
         throw error;
     }
 };
@@ -338,8 +343,11 @@ export const createKickRequest = async (userHashedId, reason) => {
     return response.data;
 };
 
-export const getAdminMembers = async (params = undefined) => {
-    const response = await API.get('/admin/members', params ? { params } : undefined);
+export const getAdminMembers = async (params = undefined, config = undefined) => {
+    const response = await API.get('/admin/members', {
+        ...(config || {}),
+        ...(params ? { params } : {}),
+    });
     return response.data;
 };
 

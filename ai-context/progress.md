@@ -2,6 +2,7 @@
 
 > **Baca saat:** memulai sesi kerja, memilih tugas berikutnya, atau melaporkan status.
 > Rencana detail per langkah: `.idea/big-refactor.md` (lokal, gitignored).
+> Tracker task + log commit per fase: `.idea/phases/` (lokal).
 > Aturan + trigger dokumen: `AGENTS.md`.
 
 ## 1. Status
@@ -10,13 +11,13 @@
 | --- | --- | --- |
 | Fase 0 | Dokumentasi dasar (`AGENTS.md`, `ai-context/`) | **selesai** |
 | P0 | Perbaikan aman tanpa ubah perilaku | **selesai 2026-12-15** |
-| P1 | Deduplikasi | belum (berikutnya) |
-| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | belum |
-| P3 | Infrastruktur (Vitest, CI) | belum |
+| P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
+| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | belum (next) |
+| P3 | Infrastruktur (Vitest, CI, formatter) | belum |
 | P4 | Kosmetik (rename, typo route, token tipografi) | belum |
 
-**Fase aktif:** P1 — deduplikasi.
-**Terakhir diupdate:** 2026-12-15.
+**Fase aktif:** P2 — arsitektur (next; P1 selesai).
+**Terakhir diupdate:** 2026-12-22.
 
 ## 2. Roadmap
 
@@ -33,16 +34,18 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - [x] Hapus `@types/react`, `@types/react-dom`; pindahkan `autoprefixer` ke devDependencies
 - Bukti: `npm run build` sukses; halaman `/`, `/project`, `/people` render normal di dev.
 
-### P1 — Deduplikasi
-- [ ] Satukan `DetailProject.jsx` dan `DetailProjectCreate.jsx`
-- [ ] Satukan `createProjectModal/{FormPieces,ContributorSelect}.jsx` dengan `editProjectModal/*`
-- [ ] Satukan `usePagedProjectsData.js` dan `usePagedMembersData.js`
-- [ ] Buat satu layout route terautentikasi (Sidebar + Header + scroll-lock) menggantikan boilerplate di 9 page
-- [ ] Putuskan nasib `Navbar.jsx` vs `common/Header.jsx`
-- [ ] Hapus wrapper kosong: `pages/NotFoundRedirect.jsx`, `profile/AvatarCropModal.jsx`; hapus `pages/ForgotPasswordPage.jsx` (0 importer)
-- [ ] Hapus folder kosong `components/auth/`
-- [ ] Selesaikan 2 warning `exhaustive-deps` (`usePagedProjectsData.js:129`, `useProfilePage.js:132`)
-- **Selesai bila:** tidak ada pasangan file dengan diff >50 baris yang isinya sama; tidak ada file >300 baris; tidak ada folder kosong.
+### P1 — Deduplikasi (selesai 2026-12-22)
+- [x] Satukan `DetailProject.jsx` dan `DetailProjectCreate.jsx`
+- [x] Satukan `createProjectModal/{FormPieces,ContributorSelect}.jsx` dengan `editProjectModal/*`
+- [x] Satukan `usePagedProjectsData.js` dan `usePagedMembersData.js`
+- [x] Buat satu layout route terautentikasi (Sidebar + Header + scroll-lock) menggantikan boilerplate di 9 page
+- [x] Putuskan nasib `Navbar.jsx` vs `common/Header.jsx`
+- [x] Hapus wrapper kosong: `pages/NotFoundRedirect.jsx`, `profile/AvatarCropModal.jsx`; hapus `pages/ForgotPasswordPage.jsx` (0 importer)
+- [x] Hapus folder kosong `components/auth/`
+- [x] Selesaikan 2 warning `exhaustive-deps` (`usePagedProjectsData.js:129`, `useProfilePage.js:132`)
+- Bukti implementasi 2026-12-21: `npm run lint` 0 error 0 warning; `npm run build` sukses; file >300 baris hanya `src/api/api.js` (419, pengecualian Q5); tidak ada folder kosong/wrapper 0 importer.
+- Bukti testing 2026-12-22 (retry 4 PASS): `npm run lint` 0 error 0 warning; `npm run build` sukses; CDT PASS — F1–F4 + smoke (`/dashboard`, `/profile`, `/settings`, `/create-project`, `/member-management/kick-request`); detail di `.idea/report/phase-1-dedup.md` §Retry 4.
+- **Selesai bila:** tidak ada pasangan file dengan diff >50 baris yang isinya sama; tidak ada file >300 baris (kecuali `src/api/api.js` — Q5, dipecah P2.1); tidak ada folder kosong.
 
 ### P2 — Arsitektur
 - [ ] Pecah `api.js` → `src/api/{auth,user,project,admin,assetUrl}.js`; `api.js` hanya instance + interceptor
@@ -56,7 +59,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 
 ### P3 — Infrastruktur
 - [ ] Vitest + test untuk `utils/` dan mapping response API
-- [ ] CI GitHub Actions: lint + test + build
+- [ ] CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR
 - [ ] Formatter (Prettier) atau setujui tanpa formatter secara eksplisit
 - **Selesai bila:** PR gagal otomatis bila lint/test/build merah; ≥1 test per util publik.
 
@@ -67,7 +70,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - [ ] Hapus route alias typo `registration-succes` (`routes.jsx:62-65`)
 - [ ] Hapus `QueryClientProvider` bila TanStack Query tetap tidak dipakai
 - [ ] Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`)
-- [ ] `index.html`: `lang="id"`, meta description, favicon final
+- [ ] `index.html`: favicon final (`lang="id"` + meta description selesai di P1)
 - **Selesai bila:** tidak ada nama file/folder/route yang menyimpang; token tipografi dipakai di file baru.
 
 ## 3. Keputusan
@@ -81,17 +84,28 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 | 2026-12-15 | Detail fase tetap di `.idea/big-refactor.md` (lokal) | Keputusan user; `progress.md` cukup ringkas + temuan. |
 | 2026-12-15 | `typography.md` = target, migrasi P4 | Token belum ada; 207 `text-sm` + 102 `text-xs` tidak bisa di-rename mekanis. |
 | 2026-12-15 | Backend akan dijalankan lokal (pengganti alwaysdata) | Proxy `vite.config.js` belum diubah sampai backend lokal siap; jangan ubah tanpa konfirmasi. |
+| 2026-12-15 | Task per fase dicatat di `.idea/phases/` (lokal) | User ingin tiap pengerjaan fase ter-record + urutan jelas; CI masuk P3 setelah arsitektur stabil. |
+| 2026-12-21 | P1.6 (Q4): `Navbar` publik dan `common/Header` privat dipertahankan keduanya — bukan duplikat | `Navbar` = navigasi fixed untuk 11 page publik; `Header` = header layout terautentikasi (judul `h1`, toggle sidebar, identitas user) untuk 9 page privat; keduanya dipindah ke `components/layout/` di P4. |
+| 2026-12-21 | P1 (Q1–Q3, Q5, Q6): `AuthLayout` pakai `PAGE_CONFIG` per route (background 5/4, fixed shell `KickRequests`, `relative` main), `useSidebarCollapsed` untuk semua 9 page privat; `src/api/api.js` dikecualikan dari gate >300 baris; `index.html` `lang="id"` + meta description | Visual/perilaku halaman dipertahankan; `api.js` dipecah di P2.1. |
 
 ## 4. Temuan terbuka
 
 - Role guard hanya UI; halaman admin bisa dibuka via URL oleh role apa pun (P2).
 - `QueryClientProvider` terpasang, 0 penggunaan (P4).
 - `Logout()` di `api.js:149` tidak pernah dipanggil (P2).
-- Baseline pasca-P0: 187 file JS/JSX, `api.js` 419 baris, 27 `console.*`, 44 kemunculan `localStorage`, 6 pembacaan token di luar `src/api/` (P2).
-- 2 warning `exhaustive-deps` tersisa; tunda ke P1 karena menyentuh file yang akan didedupe.
-- `pages/ForgotPasswordPage.jsx` hanya wrapper `<Navigate>` dan tidak dipakai; `components/auth/` kosong (P1).
-- 9 page merakit ulang Sidebar/Header; scroll-lock `document.body` ditulis langsung di 7 page (P1.4).
+- Baseline pasca-P0: 187 file JS/JSX, `api.js` 419 baris, 27 `console.*`, 44 kemunculan `localStorage`, 6 pembacaan token di luar `src/api/` (P2). P1 memindahkan pembacaan token `DetailProjectCreate` ke `hooks/project/useProjectDetail.js` dan `ContributorSelect` masih membaca `localStorage` (utang P2).
+- P1 selesai (2026-12-22, testing retry 4 PASS): warning `exhaustive-deps` 0, `ForgotPasswordPage.jsx`/`NotFoundRedirect.jsx`/`AvatarCropModal.jsx` dihapus, `components/auth/` dihapus, 9 page memakai `AuthLayout`, detail proyek/create-edit/pagination sudah dideduplikasi. Lint 0/0, build sukses, CDT F1–F4 + smoke PASS. Sisa utang non-blocker: F5 `KickSelectionBar` overlap ±3px di scroll maksimum; F6 admin member offline tanpa tombol Retry; F7 `GET /api/admin/kick-requests` 2× per load; F8 branch 401 publik tidak dapat direproduksi live (endpoint publik 200 untuk token invalid); F9 `vite.config.js` modified pre-existing di working tree (jangan ikut commit P1); F10 `DetailProjectCreate` 2 `h1`; F11 `/people?page=99` tidak crash tetapi pagination Prev/1/2/Next tetap tampil. Next: P2 — Arsitektur.
+- P1 temuan a11y: `DetailProjectCreate` tetap punya 2 `h1` (Header layout `AuthLayout` + `ProjectHeader`); sudah ada sebelum P1, tidak diubah di P1 (utang P2/P4).
+- P1 temuan: scroll-lock body ganda — `useBodyScrollLock` untuk drawer `AuthLayout` vs penulisan langsung `document.body.style.overflow` di `useCreateProjectForm`/`useEditProjectModal`; berisiko saling menimpa bila drawer + modal terbuka bersamaan (utang P2).
+- P1 temuan komposisi: page yang masih >100 baris setelah pangkas — `MemberSettings.jsx` 161, `Profile.jsx` 158, `CreateKickRequest.jsx` 157, `ConfirmPelamar.jsx` 154, `CreateProject.jsx` 128 (utang komposisi fase berikut).
+- P1 temuan: duplikasi crop/scroll-lock antara `useCreateProjectForm.js` dan `useEditProjectModal.js` belum disatukan (di luar scope P1, kandidat dedup berikutnya).
+- P1 catatan: `AuthLayout.PAGE_CONFIG` harus sinkron manual dengan route privat di `routes.jsx`; menambah route privat baru wajib memperbarui keduanya. `useProjectDetail` masih mempertahankan cek token `localStorage` + redirect 401 (utang P2).
+- 2 `eslint-disable-next-line` pre-existing masih ada di `PelamarDetailModal.jsx:81` dan `useCreateProjectPage.js:104` (tidak ditambah/diubah P1).
 - Tipografi: 207 `text-sm`, 102 `text-xs`, 65 `text-base`; 1 inline `fontSize` (`SidebarMenu.jsx:48`) (P4).
-- SEO/a11y: `index.html` masih `lang="en"` dan tanpa meta description.
-- `GET /api/projectPublic/projects/stats` 404 dari backend; halaman memakai empty state (blocker backend).
+- Backend lokal aktif di `127.0.0.1:5000`, proxy `vite.config.js` diarahkan user ke sana (alwaysdata di-comment). Uji 2026-12-21: login `emmamyers` sukses, dashboard/profile/project/people/detail/admin settings/kick-request/confirm-pelamar/member-settings/create-project memuat data; `GET /api/projectPublic/projects/stats` kini 200 (404 sebelumnya beres).
+- Logout UI hanya hapus token lokal + redirect `/login`; tidak memanggil `Logout()` backend (`api.js`) — terkonfirmasi tanpa request logout.
+- Navbar publik tetap menampilkan "Sign in" walau sudah login (token ada di localStorage).
+- Detail member publik (`/people/:id`) menampilkan email user (`userPublic` response / UI).
+- A11y console: login/reset/register — "No label associated with a form field", field tanpa `id`/`name` (register 5 + 4), register kurang autocomplete.
+- Belum diuji (menghindari mutasi data): create/edit project, upload avatar/CV, register baru, forgot-password kirim email (SMTP), aksi kick/confirm applicant, reset password.
 - Belum ada test/CI/formatter; jangan menulis perintah yang tidak ada.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import usePagedData from './project/usePagedData';
 import { getProjectStatusMeta } from '../utils/projectStatus';
 
 export default function usePagedProjectsData({
@@ -9,14 +9,6 @@ export default function usePagedProjectsData({
     itemsPerPage = 12,
     apiBase = '/api/projectPublic',
 }) {
-    const [projects, setProjects] = useState([]);
-    const [totalCount, setTotalCount] = useState(0);
-    const [loading, setLoading] = useState(true);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const [error, setError] = useState(null);
-
-    const cacheRef = useRef({ key: '', pages: new Map() });
-
     const mapProject = (project, idx) => {
         const statusMeta = getProjectStatusMeta(project?.status);
         const contributors = Array.isArray(project?.contributors) ? project.contributors : [];
@@ -51,86 +43,42 @@ export default function usePagedProjectsData({
         return params;
     };
 
-    const cacheKey = JSON.stringify({ activeFilter, searchTerm, itemsPerPage });
-
-    const prefetchPage = async (page, expectedKey) => {
+    const safeFetch = async (params, init) => {
         try {
-            if (cacheRef.current.pages.has(page)) return;
-            if (cacheRef.current.key !== expectedKey) return;
-
-            const response = await fetchPage(getParams(page));
-            const fetched = Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : [];
-            const mapped = fetched.map(mapProject);
-            const count = response?.meta?.total ?? response?.count ?? mapped.length;
-
-            if (cacheRef.current.key !== expectedKey) return;
-            cacheRef.current.pages.set(page, { projects: mapped, count });
-        } catch {
-            // ignore prefetch errors
-        }
-    };
-
-    const fetchProjects = async () => {
-        try {
-            if (cacheRef.current.key !== cacheKey) {
-                cacheRef.current.key = cacheKey;
-                cacheRef.current.pages = new Map();
-            }
-
-            const cached = cacheRef.current.pages.get(currentPage);
-            if (cached) {
-                setProjects(cached.projects);
-                setTotalCount(typeof cached.count === 'number' ? cached.count : cached.projects.length);
-                setError(null);
-                setLoading(false);
-                setIsTransitioning(false);
-                return;
-            }
-
-            if (projects.length === 0) {
-                setLoading(true);
-            } else {
-                setIsTransitioning(true);
-            }
-
-            const response = await fetchPage(getParams(currentPage));
-            const fetched = Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : [];
-            const mapped = fetched.map(mapProject);
-            const count = response?.meta?.total ?? response?.count ?? mapped.length;
-
-            cacheRef.current.pages.set(currentPage, { projects: mapped, count });
-            setProjects(mapped);
-            setTotalCount(count);
-            setError(null);
-
-            const totalPages = Math.max(1, Math.ceil(count / itemsPerPage));
-            const nextPage = currentPage + 1;
-            const prevPage = currentPage - 1;
-
-            if (nextPage <= totalPages && !cacheRef.current.pages.has(nextPage)) prefetchPage(nextPage, cacheKey);
-            if (prevPage >= 1 && !cacheRef.current.pages.has(prevPage)) prefetchPage(prevPage, cacheKey);
+            return await fetchPage(params, init);
         } catch (err) {
-            setError('Gagal memuat data proyek');
-            console.error(err);
-        } finally {
-            setLoading(false);
-            setIsTransitioning(false);
+            if (err?.response?.status === 404) {
+                return { data: [], meta: { total: 0 } };
+            }
+            throw err;
         }
     };
 
-    useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            void fetchProjects();
-        }, 50);
-
-        return () => {
-            clearTimeout(timeoutId);
-        };
-    }, [currentPage, activeFilter, searchTerm, itemsPerPage, fetchPage]);
-
-    const refetch = () => {
-        void fetchProjects();
-    };
+    const {
+        items: projects,
+        totalCount,
+        loading,
+        isTransitioning,
+        error,
+        refetch,
+    } = usePagedData({
+        fetchPage: safeFetch,
+        currentPage,
+        itemsPerPage,
+        cacheKeyParts: [activeFilter, searchTerm, itemsPerPage],
+        getParams,
+        mapItem: mapProject,
+        transformResponse: ({ response, mapped }) => ({
+            items: mapped,
+            count: response?.meta?.total ?? response?.count ?? mapped.length,
+            extra: null,
+        }),
+        debounceMs: 50,
+        useAbort: false,
+        inFlightDedupe: false,
+        shouldShowInitialLoading: ({ itemsCount }) => itemsCount === 0,
+        errorMessage: 'Gagal memuat data proyek',
+    });
 
     return {
         projects,

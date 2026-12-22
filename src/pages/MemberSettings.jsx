@@ -1,8 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import Sidebar from '../components/common/Sidebar';
-import Header from '../components/common/Header';
-import GuestMemberBackground from '../components/layout/GuestMemberBackground';
-import useSidebarCollapsed from '../hooks/useSidebarCollapsed';
+import React, { useCallback, useState } from 'react';
 import EmptyState from '../components/filter/EmptyState';
 import MemberFilters from '../components/member/common/MemberFilters';
 import MemberSettingsMemberCard from '../components/member-settings/MemberSettingsMemberCard';
@@ -14,8 +10,6 @@ import { getAdminMembers } from '../api/api';
 import { useMemberSettingsUpdate } from '../hooks/useMemberSettingsUpdate';
 
 export default function MemberSettings() {
-    const [collapsed, setCollapsed] = useSidebarCollapsed();
-    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const [activeMember, setActiveMember] = useState(null);
     const [formState, setFormState] = useState({ position: '', role: '', generation: '' });
     const [activeFilter, setActiveFilter] = useState('all');
@@ -34,7 +28,7 @@ export default function MemberSettings() {
         error,
         generations,
     } = usePagedMembersData({
-        fetchPage: (params) => getAdminMembers(params),
+        fetchPage: (params, init) => getAdminMembers(params, init),
         currentPage,
         activeFilter,
         selectedGeneration,
@@ -49,13 +43,6 @@ export default function MemberSettings() {
             setActiveMember(null);
         },
     });
-
-    useEffect(() => {
-        document.body.style.overflow = mobileSidebarOpen ? 'hidden' : '';
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [mobileSidebarOpen]);
 
     const handleApplyFilters = useCallback(({
         activeFilter: nextActive,
@@ -109,86 +96,67 @@ export default function MemberSettings() {
     const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage));
 
     return (
-        <GuestMemberBackground>
-            <div className="flex min-h-screen bg-brand-vignette overflow-x-hidden">
-                <Sidebar
-                    collapsed={collapsed}
-                    mobileOpen={mobileSidebarOpen}
-                    onMobileClose={() => setMobileSidebarOpen(false)}
+        <>
+            <section className="mt-6">
+                <MemberFilters
+                    activeFilter={activeFilter}
+                    selectedGeneration={selectedGeneration}
+                    generations={generations}
+                    searchTerm={searchTerm}
+                    onApply={handleApplyFilters}
                 />
+            </section>
 
-                <main
-                    className={`relative flex-1 min-w-0 transition-all duration-300 ${collapsed ? 'lg:ml-20' : 'lg:ml-72'}`}
-                >
-                    <div className="p-6 sm:p-8 pb-16">
-                        <Header
-                            title="Position & Role"
-                            onMobileMenuClick={() => setMobileSidebarOpen(true)}
-                            onDesktopMenuClick={() => setCollapsed((v) => !v)}
-                        />
-
-                        <section className="mt-6">
-                            <MemberFilters
-                                activeFilter={activeFilter}
-                                selectedGeneration={selectedGeneration}
-                                generations={generations}
-                                onApply={handleApplyFilters}
-                            />
-                        </section>
-
-                        <section className="mt-6">
-                            {loading && (
-                                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-muted-gray">
-                                    Loading members...
-                                </div>
-                            )}
-
-                            {!loading && error && (
-                                <div className="rounded-2xl border border-filter-red-border bg-filter-red-bg/20 p-6 text-filter-red-border">
-                                    {error}
-                                </div>
-                            )}
-
-                            {!error && visibleUsers.length === 0 && <EmptyState />}
-
-                            {!error && visibleUsers.length > 0 && (
-                                <div key={animationKey} className={`${isTransitioning ? 'opacity-75 pointer-events-none transition-opacity duration-300' : ''}`}>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        {visibleUsers.map((member) => (
-                                            <MemberSettingsMemberCard
-                                                key={member.hashed_id}
-                                                member={member}
-                                                onEdit={() => handleOpenEdit(member)}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {!error && totalPages > 1 && (
-                                <div className="max-w-5xl mx-auto px-6 mt-6">
-                                    <Pagination
-                                        currentPage={currentPage}
-                                        totalPages={totalPages}
-                                        onPageChange={setPage}
-                                    />
-                                </div>
-                            )}
-                        </section>
+            <section className="mt-6">
+                {loading && (
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-muted-gray">
+                        Loading members...
                     </div>
+                )}
 
-                    <MemberSettingsModal
-                        isOpen={Boolean(activeMember)}
-                        member={activeMember}
-                        formState={formState}
-                        onChange={handleChange}
-                        onClose={handleCloseModal}
-                        onSave={handleSave}
-                        isSaving={isSaving}
-                        onMemberPatched={handleMemberPatched}
-                    />
-                </main>
-            </div>
-        </GuestMemberBackground>
+                {!loading && error && (
+                    <div className="rounded-2xl border border-filter-red-border bg-filter-red-bg/20 p-6 text-filter-red-border">
+                        {error}
+                    </div>
+                )}
+
+                {!error && visibleUsers.length === 0 && <EmptyState />}
+
+                {!error && visibleUsers.length > 0 && (
+                    <div key={animationKey} className={`${isTransitioning ? 'opacity-75 pointer-events-none transition-opacity duration-300' : ''}`}>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {visibleUsers.map((member) => (
+                                <MemberSettingsMemberCard
+                                    key={member.hashed_id}
+                                    member={member}
+                                    onEdit={() => handleOpenEdit(member)}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {!error && totalPages > 1 && (
+                    <div className="max-w-5xl mx-auto px-6 mt-6">
+                        <Pagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            onPageChange={setPage}
+                        />
+                    </div>
+                )}
+            </section>
+
+            <MemberSettingsModal
+                isOpen={Boolean(activeMember)}
+                member={activeMember}
+                formState={formState}
+                onChange={handleChange}
+                onClose={handleCloseModal}
+                onSave={handleSave}
+                isSaving={isSaving}
+                onMemberPatched={handleMemberPatched}
+            />
+        </>
     );
 }

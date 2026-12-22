@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getAvatarImageUrl } from '../api/api';
 
 const resolveAvatarUrl = (value) => {
@@ -21,11 +21,11 @@ export default function useProfileAvatar({ profile, setEditSection }) {
   const resolvedAvatar = useMemo(() => resolveAvatarUrl(profile?.avatar_url), [profile]);
   const displayAvatar = avatarPreview || resolvedAvatar;
 
-  const resetAvatar = () => {
+  const resetAvatar = useCallback(() => {
     if (avatarPreview) URL.revokeObjectURL(avatarPreview);
     setAvatarPreview(null);
     setAvatarFile(null);
-  };
+  }, [avatarPreview]);
 
   const openFilePicker = () => fileInputRef.current?.click();
 

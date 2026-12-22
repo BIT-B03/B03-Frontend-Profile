@@ -4,9 +4,9 @@ import { getAvatarImageUrl } from '../../../api/api';
 import { getProjectStatusMeta } from '../../../utils/projectStatus';
 import ArrowIcon from '../../../assets/arrow.svg';
 
-const ProjectHeader = ({ title, status, creator, backPath = '/project' }) => {
+const ProjectHeader = ({ title, status, creator, backPath = '/project', statusMeta }) => {
     const navigate = useNavigate();
-    const statusMeta = getProjectStatusMeta(status);
+    const resolvedMeta = statusMeta || getProjectStatusMeta(status);
     const ownerFirstName = creator?.name ? String(creator.name).trim().split(/\s+/)[0] : null;
 
     return (
@@ -38,8 +38,8 @@ const ProjectHeader = ({ title, status, creator, backPath = '/project' }) => {
                 </h1>
 
                 {/* Status Badge - Next to Title */}
-                <span className={`ml-2 flex-shrink-0 px-1 md:px-3 py-0.5 rounded-full text-[11px] md:text-sm font-bold whitespace-nowrap ${statusMeta.badgeClass}`}>
-                    {statusMeta.label}
+                <span className={`ml-2 flex-shrink-0 px-1 md:px-3 py-0.5 rounded-full text-[11px] md:text-sm font-bold whitespace-nowrap ${resolvedMeta.badgeClass}`}>
+                    {resolvedMeta.label}
                 </span>
             </div>
 

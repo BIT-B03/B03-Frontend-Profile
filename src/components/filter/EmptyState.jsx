@@ -1,6 +1,6 @@
 import React from 'react';
 
-const EmptyState = () => (
+const EmptyState = ({ onClearFilters, showReset = false }) => (
     <div className="text-center py-16">
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand-fill border border-brand-stroke mb-6">
             <svg className="w-10 h-10 text-muted-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -17,6 +17,16 @@ const EmptyState = () => (
         <p className="text-muted-gray text-base max-w-sm mx-auto mb-6">
             We couldn't find any members matching your current filters. Try adjusting your search or filter criteria.
         </p>
+
+        {showReset && onClearFilters && (
+            <button
+                type="button"
+                onClick={onClearFilters}
+                className="px-5 py-2 rounded-xl bg-brand-24e1c9 hover:bg-brand-24e1c9/80 text-dark-bg font-semibold text-sm transition"
+            >
+                Reset filters
+            </button>
+        )}
     </div>
 );
 

@@ -15,7 +15,7 @@ import OurProject from './pages/OurProject.jsx';
 import DetailProject from './pages/DetailProject.jsx';
 import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 import ErrorHandlerPage from './pages/ErrorHandlerPage.jsx';
-import NotFoundRedirect from './pages/NotFoundRedirect.jsx';
+import NotFoundRedirect from './components/ErrorHendler/NotFoundRedirect.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import ProtectedRoute from './utils/ProtectRoute';
 import KickRequests from './pages/KickRequests.jsx';
@@ -28,6 +28,7 @@ import DetailProjectCreate from './pages/DetailProjectCreate.jsx';
 import EditProjectDescription from './pages/EditProjectDescription.jsx';
 import Settings from './pages/Settings.jsx';
 import Contact from './pages/Contact.jsx';
+import AuthLayout from './components/layout/AuthLayout.jsx';
 const queryClient = new QueryClient();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -36,16 +37,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Router>
                 <Routes>
                     <Route path="/" element={<App />} />
-                    <Route path="dashboard" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>} />
-                    <Route path="member-management/kick-request" element={<ProtectedRoute> <KickRequests /> </ProtectedRoute>} />
-                    <Route path="member-management/kick-request/create" element={<ProtectedRoute> <CreateKickRequest /> </ProtectedRoute>} />
-                    <Route path="member-management/confirm-pelamar" element={<ProtectedRoute> <ConfirmPelamar /> </ProtectedRoute>} />
-                    <Route path="member-management/member-settings" element={<ProtectedRoute> <MemberSettings /> </ProtectedRoute>} />
-                    <Route path="profile" element={<ProtectedRoute> <Profile /> </ProtectedRoute>} />
-                    <Route path="settings" element={<ProtectedRoute> <Settings /> </ProtectedRoute>} />
-                    <Route path="create-project" element={<ProtectedRoute> <CreateProject /> </ProtectedRoute>} />
-                    <Route path="create-project/:projectHashedId" element={<ProtectedRoute> <DetailProjectCreate /> </ProtectedRoute>} />
-                    <Route path="create-project/:projectHashedId/edit-description" element={<ProtectedRoute> <EditProjectDescription /> </ProtectedRoute>} />
+                    <Route element={<ProtectedRoute><AuthLayout /></ProtectedRoute>}>
+                        <Route path="dashboard" element={<Dashboard />} />
+                        <Route path="member-management/kick-request" element={<KickRequests />} />
+                        <Route path="member-management/kick-request/create" element={<CreateKickRequest />} />
+                        <Route path="member-management/confirm-pelamar" element={<ConfirmPelamar />} />
+                        <Route path="member-management/member-settings" element={<MemberSettings />} />
+                        <Route path="profile" element={<Profile />} />
+                        <Route path="settings" element={<Settings />} />
+                        <Route path="create-project" element={<CreateProject />} />
+                        <Route path="create-project/:projectHashedId" element={<DetailProjectCreate />} />
+                    </Route>
+                    <Route path="create-project/:projectHashedId/edit-description" element={<ProtectedRoute><EditProjectDescription /></ProtectedRoute>} />
 
                     <Route path="people" element={<Member />} />
                     <Route path="people/:userHashedId" element={<DetailMember />} />

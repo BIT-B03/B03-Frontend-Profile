@@ -44,7 +44,7 @@ const MemberPageContent = () => {
         generations,
         refetch,
     } = usePagedMembersData({
-        fetchPage: (params) => getAllUsers(params),
+        fetchPage: (params, init) => getAllUsers(params, init),
         currentPage,
         activeFilter,
         selectedGeneration,
@@ -82,7 +82,7 @@ const MemberPageContent = () => {
         });
     };
 
-    const isFiltered = activeFilter !== 'all' || selectedGeneration !== null;
+    const isFiltered = activeFilter !== 'all' || selectedGeneration !== null || searchTerm.trim().length > 0;
     const visibleUsers = users;
     const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage));
 
@@ -95,6 +95,7 @@ const MemberPageContent = () => {
                     activeFilter={activeFilter}
                     selectedGeneration={selectedGeneration}
                     generations={generations}
+                    searchTerm={searchTerm}
                     onApply={handleApplyFilters}
                 />
             </div>

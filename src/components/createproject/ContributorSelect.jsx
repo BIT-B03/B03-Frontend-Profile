@@ -7,10 +7,12 @@ export default function ContributorSelect({
   disabled,
   getAvatarImageUrl,
   inputClassName,
+  mode = 'create',
 }) {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
   const containerRef = useRef(null)
+  const isEdit = mode === 'edit'
 
   useEffect(() => {
     const handler = (e) => {
@@ -28,12 +30,20 @@ export default function ContributorSelect({
     const q = search.toLowerCase()
     return users.filter((u) => {
       if (u.hashed_id === myHashedId) return false
+      if (isEdit) {
+        return (
+          !q ||
+          (u.name || '').toLowerCase().includes(q) ||
+          (u.username || '').toLowerCase().includes(q) ||
+          (u.position || '').toLowerCase().includes(q)
+        )
+      }
       return (
         (u.name || '').toLowerCase().includes(q) ||
         (u.username || '').toLowerCase().includes(q)
       )
     })
-  }, [users, search, myHashedId])
+  }, [users, search, myHashedId, isEdit])
 
   const selectedLabels = useMemo(() => {
     return users
@@ -57,7 +67,7 @@ export default function ContributorSelect({
         disabled={disabled}
         className={`${inputClassName} text-left flex items-center justify-between gap-2 w-full`}
       >
-        <span className={selectedLabels.length ? 'text-white' : 'text-gray-500'}>
+        <span className={selectedLabels.length ? (isEdit ? 'text-white truncate' : 'text-white') : 'text-gray-500'}>
           {selectedLabels.length ? selectedLabels.join(', ') : 'Select contributors...'}
         </span>
         <svg
@@ -87,7 +97,7 @@ export default function ContributorSelect({
               <li className="px-3 py-2.5 text-gray-500 text-sm">No users found</li>
             )}
             {filteredUsers.map((u) => {
-              const checked = value.includes(u.hashed_id)
+              const selected = value.includes(u.hashed_id)
               const avatarUrl = u.avatar_url ? getAvatarImageUrl(u.avatar_url) : null
               const initials = (u.name || u.username || '?')[0].toUpperCase()
               return (
@@ -95,8 +105,8 @@ export default function ContributorSelect({
                   <button
                     type="button"
                     onClick={() => toggleContrib(u.hashed_id)}
-                    className={`flex items-center gap-3 w-full px-3 py-2.5 text-sm text-left transition-colors ${
-                      checked
+                    className={`flex items-center gap-3 w-full px-3 py-2.5 text-sm ${isEdit ? '' : 'text-left'} transition-colors ${
+                      selected
                         ? 'bg-white/10 text-white'
                         : 'text-gray-300 hover:bg-white/5 hover:text-white'
                     }`}
@@ -120,7 +130,7 @@ export default function ContributorSelect({
                       )}
                     </div>
 
-                    {checked && (
+                    {selected && (
                       <svg
                         className="w-4 h-4 text-brand-24e1c9 shrink-0"
                         fill="none"
@@ -137,8 +147,8 @@ export default function ContributorSelect({
                     )}
                   </button>
                 </li>
-              )}
-            )}
+              )
+            })}
           </ul>
           {value.length > 0 && (
             <div className="border-t border-gray-700 px-3 py-2 flex justify-end">

@@ -1,5 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useRef, useState } from 'react';
+import usePagedData from './project/usePagedData';
 import { sortMembers } from '../utils/members';
 
 export default function usePagedMembersData({
@@ -11,17 +10,6 @@ export default function usePagedMembersData({
     searchTerm,
     itemsPerPage = 12,
 }) {
-    const [users, setUsers] = useState([]);
-    const [totalCount, setTotalCount] = useState(0);
-    const [loading, setLoading] = useState(true);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const [error, setError] = useState(null);
-    const [generations, setGenerations] = useState([]);
-
-    const cacheRef = useRef({ key: '', pages: new Map() });
-    const abortControllerRef = useRef(null);
-    const inFlightRef = useRef(new Map());
-
     const buildGenerationList = (list) => ([...new Set(
         list
             .filter(user => user.position !== 'Mentor')
@@ -36,27 +24,6 @@ export default function usePagedMembersData({
         return [...new Set(values)].sort((a, b) => b - a);
     };
 
-    const hydrateStateFromUsers = (nextUsers, count, generationList) => {
-        const sorted = sortMembers(nextUsers);
-        setUsers(sorted);
-        setTotalCount(typeof count === 'number' ? count : sorted.length);
-
-        if (Array.isArray(generationList) && generationList.length) {
-            const normalized = normalizeGenerationList(generationList);
-            if (normalized.length) {
-                setGenerations(normalized);
-                return;
-            }
-            setGenerations(generationList);
-            return;
-        }
-
-        setGenerations((prev) => {
-            if (prev && prev.length) return prev;
-            return buildGenerationList(sorted);
-        });
-    };
-
     const getParams = (page) => {
         const params = { page, limit: itemsPerPage };
 
@@ -68,7 +35,8 @@ export default function usePagedMembersData({
             params.position = selectedPosition || activeFilter.split(':')[1];
         }
 
-        if (searchTerm) params.search = searchTerm;
+        const q = typeof searchTerm === 'string' ? searchTerm.trim() : '';
+        if (q) params.search = q;
 
         return params;
     };
@@ -93,121 +61,51 @@ export default function usePagedMembersData({
         return list.filter(nameMatch);
     };
 
-    const prefetchPage = async (page, expectedKey) => {
-        const fetchKey = JSON.stringify(getParams(page));
-        if (cacheRef.current.pages.has(page) || inFlightRef.current.has(fetchKey)) return;
-        if (cacheRef.current.key !== expectedKey) return;
+    const {
+        items: users,
+        totalCount,
+        loading,
+        isTransitioning,
+        error,
+        extra: generations,
+        refetch,
+    } = usePagedData({
+        fetchPage,
+        currentPage,
+        itemsPerPage,
+        cacheKeyParts: [activeFilter, selectedGeneration, selectedPosition, searchTerm, itemsPerPage],
+        getParams,
+        mapItem: (user) => user,
+        transformResponse: ({ response, mapped, previousExtra, isPrefetch }) => {
+            const filtered = applyClientSearchFilter(mapped);
+            const sorted = sortMembers(filtered);
 
-        const prefetchPromise = (async () => {
-            try {
-                const response = await fetchPage(getParams(page));
-                const fetched = Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : [];
-                const filtered = applyClientSearchFilter(fetched);
-                const count = typeof response?.count === 'number' ? response.count : filtered.length;
-                const generationList = response?.generations ?? response?.meta?.generations ?? null;
+            const count = isPrefetch
+                ? (typeof response?.count === 'number' ? response.count : filtered.length)
+                : (searchTerm.trim()
+                    ? filtered.length
+                    : (typeof response?.count === 'number' ? response.count : filtered.length));
 
-                if (cacheRef.current.key === expectedKey) {
-                    cacheRef.current.pages.set(page, { users: filtered, count, generationList });
-                }
-            } catch {
-                // ignore prefetch errors
-            } finally {
-                inFlightRef.current.delete(fetchKey);
-            }
-        })();
-        inFlightRef.current.set(fetchKey, prefetchPromise);
-    };
-
-    const cacheKey = JSON.stringify({ activeFilter, selectedGeneration, selectedPosition, searchTerm, itemsPerPage });
-
-    const fetchUsers = async () => {
-        try {
-            if (abortControllerRef.current) abortControllerRef.current.abort();
-            abortControllerRef.current = new AbortController();
-            const signal = abortControllerRef.current.signal;
-
-            if (cacheRef.current.key !== cacheKey) {
-                cacheRef.current.key = cacheKey;
-                cacheRef.current.pages = new Map();
-            }
-
-            const cached = cacheRef.current.pages.get(currentPage);
-            if (cached) {
-                hydrateStateFromUsers(cached.users, cached.count, cached.generationList);
-                setError(null);
-                setLoading(false);
-                setIsTransitioning(false);
-                abortControllerRef.current = null;
-                return;
-            }
-
-            // Only show loading for completely empty state, use transition for filter changes
-            if (users.length === 0 && !cacheRef.current.pages.size) {
-                setLoading(true);
-                setIsTransitioning(false);
-            } else {
-                setLoading(false);
-                setIsTransitioning(true);
-            }
-
-            const fetchKey = JSON.stringify(getParams(currentPage));
-            let responsePromise = inFlightRef.current.get(fetchKey);
-
-            if (!responsePromise) {
-                responsePromise = (async () => {
-                    try {
-                        // Pass signal to the actual fetch function if it supports it
-                        return await fetchPage(getParams(currentPage), { signal });
-                    } finally {
-                        inFlightRef.current.delete(fetchKey);
-                    }
-                })();
-                inFlightRef.current.set(fetchKey, responsePromise);
-            }
-
-            const response = await responsePromise;
-            if (signal.aborted) return;
-
-            const fetchedUsers = Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : [];
-            const filteredUsers = applyClientSearchFilter(fetchedUsers);
-            const count = searchTerm && searchTerm.trim().length > 0
-                ? filteredUsers.length
-                : (typeof response?.count === 'number' ? response.count : filteredUsers.length);
             const generationList = response?.generations ?? response?.meta?.generations ?? null;
+            let extra;
+            if (Array.isArray(generationList) && generationList.length) {
+                const normalized = normalizeGenerationList(generationList);
+                extra = normalized.length ? normalized : generationList;
+            } else if (Array.isArray(previousExtra) && previousExtra.length) {
+                extra = previousExtra;
+            } else {
+                extra = buildGenerationList(sorted);
+            }
 
-            cacheRef.current.pages.set(currentPage, { users: filteredUsers, count, generationList });
-            hydrateStateFromUsers(filteredUsers, count, generationList);
-            setError(null);
-
-            const cachedCount = cacheRef.current.pages.get(currentPage)?.count ?? totalCount;
-            const totalPages = Math.max(1, Math.ceil(cachedCount / itemsPerPage));
-            const nextPage = currentPage + 1;
-            const prevPage = currentPage - 1;
-
-            if (nextPage <= totalPages && !cacheRef.current.pages.has(nextPage)) prefetchPage(nextPage, cacheKey);
-            if (prevPage >= 1 && !cacheRef.current.pages.has(prevPage)) prefetchPage(prevPage, cacheKey);
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            setError('Failed to load members data');
-            console.error(err);
-        } finally {
-            setLoading(false);
-            setIsTransitioning(false);
-            abortControllerRef.current = null;
-        }
-    };
-
-    useEffect(() => {
-        void fetchUsers();
-
-        return () => {
-            if (abortControllerRef.current) abortControllerRef.current.abort();
-        };
-    }, [currentPage, activeFilter, selectedGeneration, selectedPosition, searchTerm]);
-
-    const refetch = () => {
-        void fetchUsers();
-    };
+            return { items: sorted, count, extra };
+        },
+        initialExtra: [],
+        debounceMs: 0,
+        useAbort: true,
+        inFlightDedupe: true,
+        shouldShowInitialLoading: ({ itemsCount, cacheSize }) => itemsCount === 0 && cacheSize === 0,
+        errorMessage: 'Failed to load members data',
+    });
 
     return {
         users,

@@ -49,7 +49,6 @@ export default function useProfilePage() {
     setRawImage,
     displayAvatar,
     avatarFile,
-    avatarPreview,
     openFilePicker,
     onFileChange,
     onCropSave,
@@ -129,7 +128,7 @@ export default function useProfilePage() {
     } finally {
       setSavingSection(null);
     }
-  }, [form, socialsDraftFilled, avatarFile, avatarPreview, refetch]);
+  }, [form, socialsDraftFilled, avatarFile, resetAvatar, refetch]);
 
   const isEditing = (key) => editSection === key;
   const isOtherEditing = (key) => !!editSection && editSection !== key && editSection !== 'avatar-pending';

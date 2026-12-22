@@ -8,9 +8,6 @@ import {
 import { normalizeProject } from '../utils/projectTransform';
 
 export default function useCreateProjectPage({ navigate }) {
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-
   const [ownerFilter, setOwnerFilter] = useState('my');
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -25,13 +22,6 @@ export default function useCreateProjectPage({ navigate }) {
   const [deletingId, setDeletingId] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
   const [descriptionPrompt, setDescriptionPrompt] = useState({ open: false, projectId: null });
-
-  useEffect(() => {
-    document.body.style.overflow = mobileSidebarOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileSidebarOpen]);
 
   const fetchProjects = useCallback(
     async (hashedId) => {
@@ -170,10 +160,6 @@ export default function useCreateProjectPage({ navigate }) {
   });
 
   return {
-    collapsed,
-    setCollapsed,
-    mobileSidebarOpen,
-    setMobileSidebarOpen,
     ownerFilter,
     setOwnerFilter,
     statusFilter,

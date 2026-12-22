@@ -2,8 +2,8 @@ import React from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { getAvatarImageUrl } from '../../api/api'
 import ImageCropModal from '../common/ImageCropModal'
-import ContributorSelect from './createProjectModal/ContributorSelect'
-import { Field, PreviewPicker, ThumbnailPicker } from './createProjectModal/FormPieces'
+import ContributorSelect from './ContributorSelect'
+import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'
 import { INPUT_CLASS, STATUS_OPTIONS } from '../../constants/createProject/constants'
 import useCreateProjectForm from '../../hooks/useCreateProjectForm'
 
@@ -32,7 +32,8 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
   } = useCreateProjectForm({ isOpen, onClose, onSuccess })
 
   return (
-    <AnimatePresence>
+    <>
+      <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-6">
           <motion.div
@@ -103,6 +104,7 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
                 {/* Contributors */}
                 <Field label="Contributor">
                   <ContributorSelect
+                    mode="create"
                     users={users}
                     value={selectedContribs}
                     onChange={setSelectedContribs}
@@ -115,8 +117,9 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
                 {/* Thumbnail */}
                 <Field label="Thumbnail">
                   <ThumbnailPicker
-                    file={thumbnail}
-                    previewUrl={thumbnailPreview}
+                    mode="create"
+                    imageSrc={thumbnailPreview}
+                    fileName={thumbnail?.name}
                     onChange={handleThumbnailChange}
                     disabled={isSubmitting}
                   />
@@ -125,6 +128,7 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
                 {/* Preview images */}
                 <Field label="Preview">
                   <PreviewPicker
+                    mode="create"
                     previewUrls={previewUrls}
                     onAddFiles={addPreviewFiles}
                     onRemove={removePreview}
@@ -160,7 +164,8 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
           </motion.div>
         </div>
       )}
+      </AnimatePresence>
       <ImageCropModal {...cropModalProps} />
-    </AnimatePresence>
+    </>
   )
 }

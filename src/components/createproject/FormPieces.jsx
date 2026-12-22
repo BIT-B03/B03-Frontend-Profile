@@ -12,8 +12,9 @@ export function Field({ label, required, children }) {
   )
 }
 
-export function ThumbnailPicker({ file, previewUrl, onChange, disabled }) {
+export function ThumbnailPicker({ mode = 'create', imageSrc, fileName, onChange, disabled }) {
   const inputRef = useRef(null)
+  const isEdit = mode === 'edit'
 
   const handleFileChange = (nextFile) => {
     if (!nextFile) return
@@ -41,9 +42,9 @@ export function ThumbnailPicker({ file, previewUrl, onChange, disabled }) {
         onClick={() => inputRef.current?.click()}
         className="flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-dashed border-gray-700 bg-gray-800/50 cursor-pointer hover:border-gray-500 transition"
       >
-        {previewUrl ? (
+        {imageSrc ? (
           <img
-            src={previewUrl}
+            src={imageSrc}
             alt="thumbnail"
             className="w-14 h-14 rounded-lg object-cover shrink-0"
           />
@@ -61,16 +62,18 @@ export function ThumbnailPicker({ file, previewUrl, onChange, disabled }) {
         )}
         <div className="flex-1 min-w-0">
           <p className="text-xs text-gray-400">
-            {previewUrl ? (
-              <span className="text-white">{file?.name}</span>
+            {imageSrc ? (
+              <span className="text-white">{fileName}</span>
             ) : (
               <>
-                <span className="text-white font-medium">Drop JPG here</span> or{' '}
+                <span className="text-white font-medium">{isEdit ? 'Drop image here' : 'Drop JPG here'}</span> or{' '}
                 <span className="text-brand-24e1c9">browse</span>
               </>
             )}
           </p>
-          <p className="text-[10px] text-gray-600 mt-0.5">Only JPG, PNG files are allowed</p>
+          <p className="text-[10px] text-gray-600 mt-0.5">
+            {isEdit ? 'JPG, PNG, WebP supported' : 'Only JPG, PNG files are allowed'}
+          </p>
         </div>
         <button
           type="button"
@@ -80,15 +83,28 @@ export function ThumbnailPicker({ file, previewUrl, onChange, disabled }) {
           }}
           className="shrink-0 px-3 py-1.5 bg-brand-24e1c9 hover:bg-brand-24e1c9/80 text-gray-900 text-xs font-semibold rounded-lg transition whitespace-nowrap"
         >
-          Choose JPG
+          {isEdit ? (imageSrc ? 'Replace' : 'Choose') : 'Choose JPG'}
         </button>
       </div>
     </>
   )
 }
 
-export function PreviewPicker({ previewUrls, onAddFiles, onRemove, disabled }) {
+export function PreviewPicker({
+  mode = 'create',
+  previewUrls,
+  existingPreviews,
+  newPreviews,
+  previewsModified,
+  onAddFiles,
+  onRemove,
+  onRemoveExisting,
+  onRemoveNew,
+  disabled,
+  getProjectPreviewImageUrl,
+}) {
   const inputRef = useRef(null)
+  const isEdit = mode === 'edit'
 
   const handleAddFiles = (files) => {
     if (!files?.length) return
@@ -129,10 +145,16 @@ export function PreviewPicker({ previewUrls, onAddFiles, onRemove, disabled }) {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-xs text-gray-400">
-            <span className="text-white font-medium">Drop JPG here</span> or{' '}
+            <span className="text-white font-medium">{isEdit ? 'Drop images here' : 'Drop JPG here'}</span> or{' '}
             <span className="text-brand-24e1c9">browse</span>
           </p>
-          <p className="text-[10px] text-gray-600 mt-0.5">Only JPG, PNG files are allowed</p>
+          <p className="text-[10px] text-gray-600 mt-0.5">
+            {isEdit
+              ? (previewsModified
+                ? 'Previews will be replaced on save'
+                : 'Add new previews - existing ones are preserved')
+              : 'Only JPG, PNG files are allowed'}
+          </p>
         </div>
         <button
           type="button"
@@ -142,11 +164,11 @@ export function PreviewPicker({ previewUrls, onAddFiles, onRemove, disabled }) {
           }}
           className="shrink-0 px-3 py-1.5 bg-brand-24e1c9 hover:bg-brand-24e1c9/80 text-gray-900 text-xs font-semibold rounded-lg transition whitespace-nowrap"
         >
-          Choose JPG
+          {isEdit ? 'Add' : 'Choose JPG'}
         </button>
       </div>
 
-      {previewUrls.length > 0 && (
+      {!isEdit && previewUrls.length > 0 && (
         <div className="mt-2 grid grid-cols-4 gap-2">
           {previewUrls.map((url, idx) => (
             <div key={idx} className="relative group">
@@ -160,6 +182,54 @@ export function PreviewPicker({ previewUrls, onAddFiles, onRemove, disabled }) {
               </button>
             </div>
           ))}
+        </div>
+      )}
+
+      {isEdit && existingPreviews.length > 0 && (
+        <div className="mt-2">
+          <p className="text-[10px] text-gray-500 mb-1.5">Current previews</p>
+          <div className="grid grid-cols-4 gap-2">
+            {existingPreviews.map((filename, idx) => (
+              <div key={idx} className="relative group">
+                <img
+                  src={getProjectPreviewImageUrl(filename)}
+                  alt={`existing-preview-${idx}`}
+                  className="w-full aspect-square object-cover rounded-lg opacity-80"
+                />
+                <button
+                  type="button"
+                  onClick={() => onRemoveExisting(idx)}
+                  className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
+                >
+                  x
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {isEdit && newPreviews.length > 0 && (
+        <div className="mt-2">
+          <p className="text-[10px] text-gray-500 mb-1.5">New previews</p>
+          <div className="grid grid-cols-4 gap-2">
+            {newPreviews.map(({ url }, idx) => (
+              <div key={idx} className="relative group">
+                <img
+                  src={url}
+                  alt={`new-preview-${idx}`}
+                  className="w-full aspect-square object-cover rounded-lg"
+                />
+                <button
+                  type="button"
+                  onClick={() => onRemoveNew(idx)}
+                  className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
+                >
+                  x
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </>
