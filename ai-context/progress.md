@@ -87,6 +87,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 | 2026-12-15 | Task per fase dicatat di `.idea/phases/` (lokal) | User ingin tiap pengerjaan fase ter-record + urutan jelas; CI masuk P3 setelah arsitektur stabil. |
 | 2026-12-21 | P1.6 (Q4): `Navbar` publik dan `common/Header` privat dipertahankan keduanya — bukan duplikat | `Navbar` = navigasi fixed untuk 11 page publik; `Header` = header layout terautentikasi (judul `h1`, toggle sidebar, identitas user) untuk 9 page privat; keduanya dipindah ke `components/layout/` di P4. |
 | 2026-12-21 | P1 (Q1–Q3, Q5, Q6): `AuthLayout` pakai `PAGE_CONFIG` per route (background 5/4, fixed shell `KickRequests`, `relative` main), `useSidebarCollapsed` untuk semua 9 page privat; `src/api/api.js` dikecualikan dari gate >300 baris; `index.html` `lang="id"` + meta description | Visual/perilaku halaman dipertahankan; `api.js` dipecah di P2.1. |
+| 2026-12-22 | P2.3 (Q3 A): sesi auth (6 kunci: `auth_access_token`, `username`, `hashed_id`, `role`, `position`, `avatar_url`) pindah ke `sessionStorage`; key lama di `localStorage` dimigrasi sekali ke `sessionStorage` lalu dihapus saat modul `authSession.js` dimuat; tab baru/tab ditutup harus login ulang; `auth_expired_message` tetap `sessionStorage`; `localStorage['sidebarCollapsed']` tetap | Mengurangi paparan token persisten; backend stateless tanpa refresh token sehingga sesi per-tab cukup. |
 
 ## 4. Temuan terbuka
 

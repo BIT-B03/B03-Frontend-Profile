@@ -9,7 +9,24 @@ const STORAGE_KEYS = {
 
 const EXPIRED_MESSAGE_KEY = 'auth_expired_message';
 
-const storage = () => localStorage;
+const storage = () => sessionStorage;
+
+export const migrateLegacyAuthSession = () => {
+  try {
+    Object.values(STORAGE_KEYS).forEach((key) => {
+      const legacy = localStorage.getItem(key);
+      if (legacy == null) return;
+      if (sessionStorage.getItem(key) == null) {
+        sessionStorage.setItem(key, legacy);
+      }
+      localStorage.removeItem(key);
+    });
+  } catch {
+    // ignore storage errors
+  }
+};
+
+migrateLegacyAuthSession();
 
 export const readAuthSession = () => {
   try {
@@ -55,6 +72,11 @@ export const clearAuthSession = () => {
   try {
     const store = storage();
     Object.values(STORAGE_KEYS).forEach((key) => store.removeItem(key));
+  } catch {
+    // ignore storage errors
+  }
+  try {
+    Object.values(STORAGE_KEYS).forEach((key) => localStorage.removeItem(key));
   } catch {
     // ignore storage errors
   }
