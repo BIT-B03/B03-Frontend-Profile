@@ -1,4 +1,4 @@
-import { getProjectThumbnailImageUrl } from '../api/api';
+import { getProjectThumbnailImageUrl } from '../api/assetUrl';
 
 export const normalizeStatus = (raw = '') => {
   const s = raw.toLowerCase();

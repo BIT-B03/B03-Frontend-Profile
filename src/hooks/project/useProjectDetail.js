@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getProjectThumbnailImageUrl } from '../../api/api';
+import { getProjectThumbnailImageUrl } from '../../api/assetUrl';
 import { getProjectStatusMeta } from '../../utils/projectStatus';
 
 export default function useProjectDetail({

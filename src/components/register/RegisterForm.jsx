@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Register } from '../../api/api';
+import { Register } from '../../api/auth';
 import FormCv from './FormCv';
 import { MarkRegistrationSuccess } from '../../utils/registrationSuccessGate';
 import PasswordInput from '../common/PasswordInput';

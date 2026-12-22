@@ -6,10 +6,9 @@ import {
     deleteMemberDisplay,
     editMemberDisplay,
     getAdminMemberDetail,
-    getAvatarImageUrl,
-    getMemberDisplayPublicUrl,
     uploadMemberDisplay,
-} from '../../api/api';
+} from '../../api/admin';
+import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../api/assetUrl';
 
 export default function MemberSettingsModal({ isOpen, member, formState, onChange, onClose, onSave, isSaving, onMemberPatched }) {
     const [profile, setProfile] = useState(null);

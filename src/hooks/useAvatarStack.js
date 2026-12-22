@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getAvatarImageUrl } from '../api/api';
+import { getAvatarImageUrl } from '../api/assetUrl';
 
 const AVATAR_BG_PALETTE = [
 	// Keep these aligned with tailwind.config.js palette

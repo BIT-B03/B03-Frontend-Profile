@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { GetMyProfile } from '../api/api';
+import { GetMyProfile } from '../api/user';
 
 const resolveProfilePayload = (payload) => {
   if (!payload) return null;

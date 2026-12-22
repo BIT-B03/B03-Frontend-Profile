@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { GetMyStatistics } from '../api/api';
+import { GetMyStatistics } from '../api/user';
 import { toErrorPageState } from '../utils/errorState';
 
 export default function useDashboardData() {

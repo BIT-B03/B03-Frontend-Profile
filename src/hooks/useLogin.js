@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Login } from '../api/api';
+import { Login } from '../api/auth';
 
 const AUTH_TOKEN_KEY = 'auth_access_token';
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { getAvatarImageUrl } from '../../api/api'
+import { getAvatarImageUrl } from '../../api/assetUrl'
 import { getProjectStatusMeta } from '../../utils/projectStatus'
 
 export default function ProjectCardCreate({ project, onViewDetail, onEdit, onDelete, maxDescriptionWords = 50 }) {

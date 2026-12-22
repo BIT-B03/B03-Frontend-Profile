@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import ProjectDetailView from '../components/ourproject/detail/ProjectDetailView';
 import useProjectDetail from '../hooks/project/useProjectDetail';
-import { getProjectPublicData } from '../api/api';
+import { getProjectPublicData } from '../api/project';
 
 function DetailProject() {
     const navItems = [

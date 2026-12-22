@@ -3,7 +3,7 @@ import EmptyState from '../components/filter/EmptyState';
 import Pagination from '../components/filter/Pagination';
 import useQueryPagination from '../hooks/useQueryPagination';
 import usePagedMembersData from '../hooks/usePagedMembersData';
-import { getAdminMembers } from '../api/api';
+import { getAdminMembers } from '../api/admin';
 import useSelection from '../hooks/useSelectionKick';
 import MemberFilters from '../components/member/common/MemberFilters';
 import KickMemberCard from '../components/kick-request/KickMemberCard';

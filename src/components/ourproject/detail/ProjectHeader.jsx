@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getAvatarImageUrl } from '../../../api/api';
+import { getAvatarImageUrl } from '../../../api/assetUrl';
 import { getProjectStatusMeta } from '../../../utils/projectStatus';
 import ArrowIcon from '../../../assets/arrow.svg';
 

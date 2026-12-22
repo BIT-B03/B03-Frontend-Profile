@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ImageWithSkeleton from './ImageWithSkeleton';
-import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../../api/api';
+import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../../api/assetUrl';
 
 const MemberCard = ({ member }) => {
     const navigate = useNavigate();

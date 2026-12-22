@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getProjectThumbnailImageUrl } from '../../../api/api';
+import { getProjectThumbnailImageUrl } from '../../../api/assetUrl';
 import { ourProjectIconMap } from '../../../utils/icon';
 
 const ProjectPreviewCard = ({ thumbnail, title }) => {

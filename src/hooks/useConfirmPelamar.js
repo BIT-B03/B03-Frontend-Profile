@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { confirmPelamar, rejectPelamar } from '../api/api';
+import { confirmPelamar, rejectPelamar } from '../api/admin';
 
 export function useConfirmPelamarModal({ onSuccess } = {}) {
     const [isOpen, setIsOpen] = useState(false);

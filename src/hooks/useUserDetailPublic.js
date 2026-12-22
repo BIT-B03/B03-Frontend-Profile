@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { getUserPublicData } from '../api/api';
+import { getUserPublicData } from '../api/user';
 
 export default function useUserPublicData(userId = {}) {
     const [userData, setUserData] = useState(null);

@@ -4,7 +4,7 @@ import {
     updateApplicantRetention,
     getDefaultGeneration,
     updateDefaultGeneration,
-} from '../api/api';
+} from '../api/admin';
 
 const getRetentionValue = (payload) => {
     if (payload?.days !== undefined) return payload.days;

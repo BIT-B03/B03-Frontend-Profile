@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import useMyProfile from './useMyProfile';
 import useProfileAvatar from './useProfileAvatar';
 import useProfileStats from './useProfileStats';
-import { UpdateMyProfile } from '../api/api';
+import { UpdateMyProfile } from '../api/user';
 
 const SOCIAL_OPTIONS = ['github', 'linkedin', 'instagram', 'facebook', 'youtube'];
 

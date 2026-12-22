@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getKickRequests } from '../api/api';
+import { getKickRequests } from '../api/admin';
 
 const sortByCreatedAtDesc = (list) => {
     return [...list].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));

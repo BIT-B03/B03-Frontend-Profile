@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import EmptyState from '../components/filter/EmptyState';
-import { getAdminPelamar } from '../api/api';
+import { getAdminPelamar } from '../api/admin';
 import PelamarCard from '../components/confirm-pelamar/PelamarCard';
 import ConfirmPelamarModal from '../components/confirm-pelamar/ConfirmPelamarModal';
 import PelamarDetailModal from '../components/confirm-pelamar/PelamarDetailModal';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { getAvatarImageUrl } from '../../api/api';
+import { getAvatarImageUrl } from '../../api/assetUrl';
 
 function getMemberInitials(name) {
     if (!name) return '?';

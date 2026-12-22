@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { createKickRequest } from '../api/api';
+import { createKickRequest } from '../api/admin';
 
 const extractTargetMemberId = (request) => {
     if (!request || typeof request !== 'object') return null;

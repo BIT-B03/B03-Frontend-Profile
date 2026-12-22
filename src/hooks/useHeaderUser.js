@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GetMyProfile } from '../api/api';
+import { GetMyProfile } from '../api/user';
 
 /**
  * Returns inline style for the position badge based on role hierarchy.

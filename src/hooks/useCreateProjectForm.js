@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createProject, getAllUsers } from '../api/api';
+import { createProject } from '../api/project';
+import { getAllUsers } from '../api/user';
 import { buildObjectUrl } from '../utils/createprojectmodal';
 import useImageCropQueue from './useImageCropQueue';
 

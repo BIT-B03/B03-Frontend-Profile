@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getPublicProjects } from '../api/api';
+import { getPublicProjects } from '../api/project';
 import { getProjectStatusMeta } from '../utils/projectStatus';
 
 /**

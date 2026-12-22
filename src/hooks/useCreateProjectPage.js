@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   deleteProject,
-  getAllUsers,
   getInvitedProjects,
   getProjectsByCreator,
-} from '../api/api';
+} from '../api/project';
+import { getAllUsers } from '../api/user';
 import { normalizeProject } from '../utils/projectTransform';
 
 export default function useCreateProjectPage({ navigate }) {

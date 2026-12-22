@@ -1,6 +1,6 @@
 import React from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { getAvatarImageUrl } from '../../api/api'
+import { getAvatarImageUrl } from '../../api/assetUrl'
 import ImageCropModal from '../common/ImageCropModal'
 import ContributorSelect from './ContributorSelect'
 import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'

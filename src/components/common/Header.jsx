@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useHeaderUser, { getPositionStyle } from '../../hooks/useHeaderUser';
-import { getAvatarImageUrl } from '../../api/api';
+import { getAvatarImageUrl } from '../../api/assetUrl';
 
 const HamburgerIcon = ({ className = 'w-5 h-5' }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

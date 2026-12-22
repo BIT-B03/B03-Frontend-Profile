@@ -3,7 +3,7 @@ import '../styles/index.css';
 import Navbar from '../components/Navbar';
 import React, { useState } from 'react';
 import usePagedMembersData from '../hooks/usePagedMembersData';
-import { getAllUsers } from '../api/api';
+import { getAllUsers } from '../api/user';
 import { motion, AnimatePresence } from 'framer-motion';
 import MemberCard from '../components/member/common/MemberCard';
 import TitleSection from '../components/member/common/TitleSection';

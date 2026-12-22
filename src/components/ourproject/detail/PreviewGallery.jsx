@@ -6,7 +6,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/free-mode';
 import 'swiper/css/thumbs';
-import { getProjectPreviewImageUrl } from '../../../api/api';
+import { getProjectPreviewImageUrl } from '../../../api/assetUrl';
 import { ourProjectIconMap } from '../../../utils/icon';
 
 const PreviewGallery = ({ previews = [], title, description, showTitleAndDescription = false, creator = null }) => {

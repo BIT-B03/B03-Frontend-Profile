@@ -5,7 +5,7 @@ import StarterKit from '@tiptap/starter-kit';
 import TextAlign from '@tiptap/extension-text-align';
 import DOMPurify from 'dompurify';
 import { getToolbarItems } from '../utils/icon';
-import { editProject, getProjectDetail } from '../api/api';
+import { editProject, getProjectDetail } from '../api/project';
 
 const normalizeStatusValue = (raw = '') => {
     const s = raw.toLowerCase();

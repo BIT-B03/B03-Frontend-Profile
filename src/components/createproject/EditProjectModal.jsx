@@ -5,7 +5,7 @@ import {
   getProjectThumbnailImageUrl,
   getProjectPreviewImageUrl,
   getAvatarImageUrl,
-} from '../../api/api'
+} from '../../api/assetUrl'
 import ImageCropModal from '../common/ImageCropModal'
 import useEditProjectModal from '../../hooks/useEditProjectModal'
 import ContributorSelect from './ContributorSelect'
