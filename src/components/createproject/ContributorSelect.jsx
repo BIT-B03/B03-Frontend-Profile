@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from '../../context/AuthContext'
 
 export default function ContributorSelect({
   users,
@@ -9,6 +10,7 @@ export default function ContributorSelect({
   inputClassName,
   mode = 'create',
 }) {
+  const { user } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
   const containerRef = useRef(null)
@@ -24,7 +26,7 @@ export default function ContributorSelect({
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const myHashedId = localStorage.getItem('hashed_id') || ''
+  const myHashedId = user.hashedId || ''
 
   const filteredUsers = useMemo(() => {
     const q = search.toLowerCase()

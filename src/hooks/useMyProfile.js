@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GetMyProfile } from '../api/user';
+import { useAuth } from '../context/AuthContext';
 
 const resolveProfilePayload = (payload) => {
   if (!payload) return null;
@@ -8,6 +9,7 @@ const resolveProfilePayload = (payload) => {
 };
 
 export default function useMyProfile() {
+  const { updateUser } = useAuth();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,14 +21,7 @@ export default function useMyProfile() {
       const resp = await GetMyProfile();
       const data = resolveProfilePayload(resp);
       setProfile(data);
-      if (typeof window !== 'undefined') {
-        if (data?.avatar_url) {
-          localStorage.setItem('avatar_url', data.avatar_url);
-        } else {
-          localStorage.removeItem('avatar_url');
-        }
-        window.dispatchEvent(new Event('user-updated'));
-      }
+      updateUser({ avatarUrl: data?.avatar_url || null });
       return data;
     } catch (err) {
       console.error(err);
@@ -35,7 +30,7 @@ export default function useMyProfile() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [updateUser]);
 
   useEffect(() => {
     let isMounted = true;

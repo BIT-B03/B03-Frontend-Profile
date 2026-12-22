@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { logoutAndRedirect } from './logout';
+import { useAuth } from '../context/AuthContext';
 
 const hasRoleAccess = (allowedRoles, currentRole) => {
   if (!allowedRoles || allowedRoles.length === 0) return true;
@@ -26,17 +26,11 @@ const filterMenuItems = (items, currentRole) =>
 export default function useSidebarNavigation({ onClose } = {}) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { role: authRole, logout: authLogout } = useAuth();
 
   const activePath = location.pathname;
 
-  const role = useMemo(() => {
-    try {
-      const stored = localStorage.getItem('role');
-      return (stored || 'user').toString().toLowerCase();
-    } catch {
-      return 'user';
-    }
-  }, []);
+  const role = (authRole || 'user').toLowerCase();
 
   const menuItems = useMemo(() => {
     const items = [
@@ -70,8 +64,10 @@ export default function useSidebarNavigation({ onClose } = {}) {
   );
 
   const logout = useCallback(() => {
-    logoutAndRedirect({ navigate, onClose });
-  }, [navigate, onClose]);
+    authLogout();
+    onClose?.();
+    navigate('/login', { replace: true });
+  }, [authLogout, navigate, onClose]);
 
   return {
     activePath,

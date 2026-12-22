@@ -6,8 +6,10 @@ import {
 } from '../api/project';
 import { getAllUsers } from '../api/user';
 import { normalizeProject } from '../utils/projectTransform';
+import { useAuth } from '../context/AuthContext';
 
 export default function useCreateProjectPage({ navigate }) {
+  const { isAuthenticated, user, updateUser } = useAuth();
   const [ownerFilter, setOwnerFilter] = useState('my');
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -54,14 +56,13 @@ export default function useCreateProjectPage({ navigate }) {
   );
 
   useEffect(() => {
-    const token = localStorage.getItem('auth_access_token');
-    if (!token) {
+    if (!isAuthenticated) {
       navigate('/login', { replace: true });
       return;
     }
 
-    const storedUsername = localStorage.getItem('username') || '';
-    const storedHashedId = localStorage.getItem('hashed_id') || null;
+    const storedUsername = user.username || '';
+    const storedHashedId = user.hashedId || null;
 
     if (storedHashedId) {
       setMyHashedId(storedHashedId);
@@ -86,11 +87,7 @@ export default function useCreateProjectPage({ navigate }) {
           setLoading(false);
           return;
         }
-        try {
-          localStorage.setItem('hashed_id', hashedId);
-        } catch {
-          // ignore storage errors
-        }
+        updateUser({ hashedId });
         setMyHashedId(hashedId);
         fetchProjects(hashedId);
       } catch {
@@ -101,7 +98,7 @@ export default function useCreateProjectPage({ navigate }) {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- init-only; refetch per filter ditangani effect fetchProjects
   }, [navigate]);
 
   const handleDeleteClick = useCallback(

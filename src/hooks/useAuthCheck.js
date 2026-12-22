@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-const AUTH_TOKEN_KEY = 'auth_access_token';
+import { useAuth } from '../context/AuthContext';
 
 /**
  * Hook untuk mengecek dan redirect jika user sudah login
@@ -9,11 +8,11 @@ const AUTH_TOKEN_KEY = 'auth_access_token';
  */
 export default function useAuthCheck(redirectTo = '/dashboard') {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    const token = localStorage.getItem(AUTH_TOKEN_KEY);
-    if (token) {
+    if (isAuthenticated) {
       navigate(redirectTo, { replace: true });
     }
-  }, [navigate, redirectTo]);
+  }, [isAuthenticated, navigate, redirectTo]);
 }

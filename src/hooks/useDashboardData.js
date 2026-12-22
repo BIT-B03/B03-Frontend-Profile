@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { GetMyStatistics } from '../api/user';
 import { toErrorPageState } from '../utils/errorState';
+import { useAuth } from '../context/AuthContext';
 
 export default function useDashboardData() {
+  const { isAuthenticated, role } = useAuth();
   const [loading, setLoading] = useState(true);
   const [statsPayload, setStatsPayload] = useState(null);
 
@@ -13,9 +15,7 @@ export default function useDashboardData() {
   const stats = useMemo(() => statsPayload?.data || null, [statsPayload]);
 
   useEffect(() => {
-    const token = localStorage.getItem('auth_access_token');
-    const role = (localStorage.getItem('role') || '').toString().toLowerCase();
-    if (!token) {
+    if (!isAuthenticated) {
       navigate('/login', { replace: true });
       return;
     }
@@ -59,7 +59,7 @@ export default function useDashboardData() {
     return () => {
       cancelled = true;
     };
-  }, [location, navigate]);
+  }, [isAuthenticated, role, location, navigate]);
 
   return { loading, stats };
 }

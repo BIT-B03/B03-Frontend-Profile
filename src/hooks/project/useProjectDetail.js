@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getProjectThumbnailImageUrl } from '../../api/assetUrl';
 import { getProjectStatusMeta } from '../../utils/projectStatus';
+import { useAuth } from '../../context/AuthContext';
 
 export default function useProjectDetail({
   projectHashedId,
@@ -13,13 +14,14 @@ export default function useProjectDetail({
   statusFallbackToProject = false,
 }) {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const [projectData, setProjectData] = useState(null);
   const [statusMeta, setStatusMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const load = useCallback(async () => {
-    if (requireToken && !localStorage.getItem('auth_access_token')) {
+    if (requireToken && !isAuthenticated) {
       navigate('/login', { replace: true });
       return;
     }
@@ -68,6 +70,7 @@ export default function useProjectDetail({
     errorMessage,
     redirectOnUnauthorized,
     requireToken,
+    isAuthenticated,
     normalizeThumbnail,
     statusFallbackToProject,
     navigate,

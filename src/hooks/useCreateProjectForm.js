@@ -3,8 +3,11 @@ import { createProject } from '../api/project';
 import { getAllUsers } from '../api/user';
 import { buildObjectUrl } from '../utils/createprojectmodal';
 import useImageCropQueue from './useImageCropQueue';
+import { useAuth } from '../context/AuthContext';
 
 export default function useCreateProjectForm({ isOpen, onClose, onSuccess }) {
+  const { user } = useAuth();
+  const myHashedId = user.hashedId || '';
   const [title, setTitle] = useState('');
   const [shortDescription, setShortDescription] = useState('');
   const [status, setStatus] = useState('on_progress');
@@ -131,7 +134,7 @@ export default function useCreateProjectForm({ isOpen, onClose, onSuccess }) {
     if (!thumbnail) { setError('Thumbnail wajib diisi.'); return; }
     if (previews.length === 0) { setError('Minimal 1 gambar preview wajib diisi.'); return; }
 
-    const creatorHashedId = localStorage.getItem('hashed_id') || '';
+    const creatorHashedId = myHashedId;
     if (!creatorHashedId) {
       setError('Tidak dapat menemukan data pengguna aktif. Silakan login ulang.');
       return;
@@ -168,6 +171,7 @@ export default function useCreateProjectForm({ isOpen, onClose, onSuccess }) {
       setIsSubmitting(false);
     }
   }, [
+    myHashedId,
     onClose,
     onSuccess,
     previews,

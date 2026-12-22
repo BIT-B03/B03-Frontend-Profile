@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Login } from '../api/auth';
-
-const AUTH_TOKEN_KEY = 'auth_access_token';
+import { useAuth } from '../context/AuthContext';
 
 export default function useLogin() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { login } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -54,24 +54,13 @@ export default function useLogin() {
       const loginUsername = res?.data?.username ?? res?.username ?? username.trim();
       const loginHashedId = res?.data?.hashed_id ?? res?.hashed_id ?? null;
       if (token) {
-        try {
-          localStorage.setItem(AUTH_TOKEN_KEY, token);
-          if (loginUsername) {
-            localStorage.setItem('username', loginUsername);
-          }
-          if (loginHashedId) {
-            localStorage.setItem('hashed_id', loginHashedId);
-          }
-          if (role) {
-            localStorage.setItem('role', role);
-          }
-          if (position) {
-            localStorage.setItem('position', position);
-          }
-          window.dispatchEvent(new Event('user-updated'));
-        } catch {
-          // ignore storage errors
-        }
+        login({
+          token,
+          username: loginUsername,
+          hashedId: loginHashedId,
+          role,
+          position,
+        });
       }
 
       navigate('/dashboard', { replace: true });

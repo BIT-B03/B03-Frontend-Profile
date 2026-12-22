@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { GetMyProfile } from '../api/user';
+import { useAuth } from '../context/AuthContext';
 
 /**
  * Returns inline style for the position badge based on role hierarchy.
@@ -37,43 +38,15 @@ export const getPositionStyle = (position) => {
   };
 };
 
-const readHeaderUser = () => ({
-  username: localStorage.getItem('username') || 'User',
-  position: localStorage.getItem('position') || null,
-  avatarUrl: localStorage.getItem('avatar_url') || null,
-});
-
 export default function useHeaderUser() {
-  const [user, setUser] = useState(readHeaderUser);
+  const { isAuthenticated, user, updateUser } = useAuth();
   const hasRequestedProfile = useRef(false);
-  const lastTokenRef = useRef(null);
 
   useEffect(() => {
-    const handleStorage = (event) => {
-      if (!event || (event.key !== 'username' && event.key !== 'position' && event.key !== 'avatar_url')) return;
-      setUser(readHeaderUser());
-    };
-
-    const handleUserUpdated = () => {
-      setUser(readHeaderUser());
-    };
-
-    window.addEventListener('storage', handleStorage);
-    window.addEventListener('user-updated', handleUserUpdated);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('user-updated', handleUserUpdated);
-    };
-  }, []);
-
-  useEffect(() => {
-    const token = localStorage.getItem('auth_access_token');
-    if (token !== lastTokenRef.current) {
-      lastTokenRef.current = token;
+    if (!isAuthenticated) {
       hasRequestedProfile.current = false;
+      return;
     }
-
-    if (!token) return;
     if (hasRequestedProfile.current) return;
     if (user?.avatarUrl) return;
 
@@ -87,19 +60,12 @@ export default function useHeaderUser() {
         const nextUsername = data?.username || data?.name || null;
         const nextPosition = data?.position || null;
 
-        if (nextAvatar) {
-          localStorage.setItem('avatar_url', nextAvatar);
-        }
-        if (nextUsername) {
-          localStorage.setItem('username', nextUsername);
-        }
-        if (nextPosition) {
-          localStorage.setItem('position', nextPosition);
-        }
-
         if (nextAvatar || nextUsername || nextPosition) {
-          setUser(readHeaderUser());
-          window.dispatchEvent(new Event('user-updated'));
+          updateUser({
+            ...(nextAvatar ? { avatarUrl: nextAvatar } : {}),
+            ...(nextUsername ? { username: nextUsername } : {}),
+            ...(nextPosition ? { position: nextPosition } : {}),
+          });
         }
       } catch {
         // silent: keep header usable even if profile fetch fails
@@ -107,7 +73,11 @@ export default function useHeaderUser() {
     };
 
     run();
-  }, [user?.avatarUrl]);
+  }, [isAuthenticated, user?.avatarUrl, updateUser]);
 
-  return user;
+  return {
+    username: user.username || 'User',
+    position: user.position || null,
+    avatarUrl: user.avatarUrl || null,
+  };
 }

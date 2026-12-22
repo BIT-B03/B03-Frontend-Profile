@@ -29,46 +29,49 @@ import EditProjectDescription from './pages/EditProjectDescription.jsx';
 import Settings from './pages/Settings.jsx';
 import Contact from './pages/Contact.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 const queryClient = new QueryClient();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
         <QueryClientProvider client={queryClient}>
-            <Router>
-                <Routes>
-                    <Route path="/" element={<App />} />
-                    <Route element={<ProtectedRoute><AuthLayout /></ProtectedRoute>}>
-                        <Route path="dashboard" element={<Dashboard />} />
-                        <Route path="member-management/kick-request" element={<KickRequests />} />
-                        <Route path="member-management/kick-request/create" element={<CreateKickRequest />} />
-                        <Route path="member-management/confirm-pelamar" element={<ConfirmPelamar />} />
-                        <Route path="member-management/member-settings" element={<MemberSettings />} />
-                        <Route path="profile" element={<Profile />} />
-                        <Route path="settings" element={<Settings />} />
-                        <Route path="create-project" element={<CreateProject />} />
-                        <Route path="create-project/:projectHashedId" element={<DetailProjectCreate />} />
-                    </Route>
-                    <Route path="create-project/:projectHashedId/edit-description" element={<ProtectedRoute><EditProjectDescription /></ProtectedRoute>} />
+            <AuthProvider>
+                <Router>
+                    <Routes>
+                        <Route path="/" element={<App />} />
+                        <Route element={<ProtectedRoute><AuthLayout /></ProtectedRoute>}>
+                            <Route path="dashboard" element={<Dashboard />} />
+                            <Route path="member-management/kick-request" element={<KickRequests />} />
+                            <Route path="member-management/kick-request/create" element={<CreateKickRequest />} />
+                            <Route path="member-management/confirm-pelamar" element={<ConfirmPelamar />} />
+                            <Route path="member-management/member-settings" element={<MemberSettings />} />
+                            <Route path="profile" element={<Profile />} />
+                            <Route path="settings" element={<Settings />} />
+                            <Route path="create-project" element={<CreateProject />} />
+                            <Route path="create-project/:projectHashedId" element={<DetailProjectCreate />} />
+                        </Route>
+                        <Route path="create-project/:projectHashedId/edit-description" element={<ProtectedRoute><EditProjectDescription /></ProtectedRoute>} />
 
-                    <Route path="people" element={<Member />} />
-                    <Route path="people/:userHashedId" element={<DetailMember />} />
-                    <Route path="register" element={<Register />} />
-                    <Route path="login" element={<LoginPage />} />
-                    <Route path="project" element={<OurProject />} />
-                    <Route path="projects/:projectHashedId" element={<DetailProject />} />
-                    <Route path="contact" element={<Contact />} />
-                    <Route path="about" element={<AboutPage />} />
-                    <Route path="reset-password" element={<ResetPasswordPage />} />
-                    <Route path="forgot-password" element={<Navigate to="/reset-password" replace />} />
-                    <Route path="error" element={<ErrorHandlerPage />} />
-                    <Route path="registration-success" element={<RegistrationSuccess />} />
-                    <Route
-                        path="registration-succes"
-                        element={<Navigate to="/registration-success" replace />}
-                    />
-                    <Route path="*" element={<NotFoundRedirect />} />
-                </Routes>
-            </Router>
+                        <Route path="people" element={<Member />} />
+                        <Route path="people/:userHashedId" element={<DetailMember />} />
+                        <Route path="register" element={<Register />} />
+                        <Route path="login" element={<LoginPage />} />
+                        <Route path="project" element={<OurProject />} />
+                        <Route path="projects/:projectHashedId" element={<DetailProject />} />
+                        <Route path="contact" element={<Contact />} />
+                        <Route path="about" element={<AboutPage />} />
+                        <Route path="reset-password" element={<ResetPasswordPage />} />
+                        <Route path="forgot-password" element={<Navigate to="/reset-password" replace />} />
+                        <Route path="error" element={<ErrorHandlerPage />} />
+                        <Route path="registration-success" element={<RegistrationSuccess />} />
+                        <Route
+                            path="registration-succes"
+                            element={<Navigate to="/registration-success" replace />}
+                        />
+                        <Route path="*" element={<NotFoundRedirect />} />
+                    </Routes>
+                </Router>
+            </AuthProvider>
         </QueryClientProvider>
     </React.StrictMode>
 );

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { getAvatarImageUrl } from '../api/assetUrl';
+import { useAuth } from '../context/AuthContext';
 
 const parseApprovedBy = (value) => {
     if (Array.isArray(value)) return value;
@@ -42,13 +43,14 @@ const summarizeReason = (reason) => {
 };
 
 export default function useKickRequestCardMeta(request) {
+    const { user } = useAuth();
     const approvedBy = useMemo(() => parseApprovedBy(request?.approved_by), [request?.approved_by]);
     const rejectedBy = useMemo(() => parseApprovedBy(request?.rejected_by), [request?.rejected_by]);
 
-    const normalizedCurrentUser = useMemo(() => {
-        if (typeof window === 'undefined') return '';
-        return String(localStorage.getItem('username') || '').trim().toLowerCase();
-    }, []);
+    const normalizedCurrentUser = useMemo(
+        () => String(user.username || '').trim().toLowerCase(),
+        [user.username]
+    );
     const approversLower = useMemo(
         () => approvedBy.map((name) => String(name || '').trim().toLowerCase()),
         [approvedBy]

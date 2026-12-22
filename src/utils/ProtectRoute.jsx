@@ -1,10 +1,11 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { toErrorPageState } from './errorState';
+import { useAuth } from '../context/AuthContext';
 
 const ProtectedRoute = ({ children }) => {
     const location = useLocation();
-    const isAuthenticated = !!localStorage.getItem('auth_access_token');
+    const { isAuthenticated } = useAuth();
     if (!isAuthenticated) {
         return (
             <Navigate
