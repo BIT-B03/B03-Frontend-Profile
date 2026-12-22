@@ -1,31 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { getProjectThumbnailImageUrl } from '../../api/assetUrl';
 import { getProjectStatusMeta } from '../../utils/projectStatus';
-import { useAuth } from '../../context/AuthContext';
 
 export default function useProjectDetail({
   projectHashedId,
   fetchProject,
   errorMessage,
-  redirectOnUnauthorized = false,
-  requireToken = false,
   normalizeThumbnail = false,
   statusFallbackToProject = false,
 }) {
-  const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
   const [projectData, setProjectData] = useState(null);
   const [statusMeta, setStatusMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const load = useCallback(async () => {
-    if (requireToken && !isAuthenticated) {
-      navigate('/login', { replace: true });
-      return;
-    }
-
     try {
       setLoading(true);
       setError(null);
@@ -55,10 +44,6 @@ export default function useProjectDetail({
       setProjectData(normalized);
       setStatusMeta(meta);
     } catch (err) {
-      if (err?.response?.status === 401 && redirectOnUnauthorized) {
-        navigate('/login', { replace: true });
-        return;
-      }
       setError(errorMessage);
       console.error(err);
     } finally {
@@ -68,12 +53,8 @@ export default function useProjectDetail({
     projectHashedId,
     fetchProject,
     errorMessage,
-    redirectOnUnauthorized,
-    requireToken,
-    isAuthenticated,
     normalizeThumbnail,
     statusFallbackToProject,
-    navigate,
   ]);
 
   useEffect(() => {

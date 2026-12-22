@@ -5,7 +5,7 @@ import { toErrorPageState } from '../utils/errorState';
 import { useAuth } from '../context/AuthContext';
 
 export default function useDashboardData() {
-  const { isAuthenticated, role } = useAuth();
+  const { role } = useAuth();
   const [loading, setLoading] = useState(true);
   const [statsPayload, setStatsPayload] = useState(null);
 
@@ -15,11 +15,6 @@ export default function useDashboardData() {
   const stats = useMemo(() => statsPayload?.data || null, [statsPayload]);
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/login', { replace: true });
-      return;
-    }
-
     let cancelled = false;
     const run = async () => {
       try {
@@ -44,10 +39,6 @@ export default function useDashboardData() {
             context: 'Dashboard statistik',
             from: location,
             status,
-            primaryCta:
-              status === 401
-                ? { label: 'Login', to: '/login', replace: true }
-                : { label: 'Ke Beranda', to: '/', replace: true },
           }),
         });
       } finally {
@@ -59,7 +50,7 @@ export default function useDashboardData() {
     return () => {
       cancelled = true;
     };
-  }, [isAuthenticated, role, location, navigate]);
+  }, [role, location, navigate]);
 
   return { loading, stats };
 }

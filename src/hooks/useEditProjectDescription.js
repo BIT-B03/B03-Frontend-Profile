@@ -6,7 +6,6 @@ import TextAlign from '@tiptap/extension-text-align';
 import DOMPurify from 'dompurify';
 import { getToolbarItems } from '../utils/icon';
 import { editProject, getProjectDetail } from '../api/project';
-import { useAuth } from '../context/AuthContext';
 
 const normalizeStatusValue = (raw = '') => {
     const s = raw.toLowerCase();
@@ -30,7 +29,6 @@ const extractContributorIds = (project) => {
 
 export default function useEditProjectDescription({ projectHashedId }) {
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth();
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -80,22 +78,16 @@ export default function useEditProjectDescription({ projectHashedId }) {
                 editor.commands.setContent(nextDescription || '', false);
             }
         } catch (err) {
-            const statusCode = err?.response?.status;
-            if (statusCode === 401) {
-                navigate('/login', { replace: true });
-                return;
-            }
             setError('Gagal memuat data proyek');
             console.error(err);
         } finally {
             setLoading(false);
         }
-    }, [projectHashedId, navigate, editor]);
+    }, [projectHashedId, editor]);
 
     useEffect(() => {
-        if (!isAuthenticated) { navigate('/login', { replace: true }); return; }
         fetchProject();
-    }, [fetchProject, navigate, isAuthenticated]);
+    }, [fetchProject]);
 
     const handleSave = useCallback(async () => {
         if (!projectHashedId) return;

@@ -9,7 +9,7 @@ import { normalizeProject } from '../utils/projectTransform';
 import { useAuth } from '../context/AuthContext';
 
 export default function useCreateProjectPage({ navigate }) {
-  const { isAuthenticated, user, updateUser } = useAuth();
+  const { user, updateUser } = useAuth();
   const [ownerFilter, setOwnerFilter] = useState('my');
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -39,10 +39,6 @@ export default function useCreateProjectPage({ navigate }) {
         setProjects(raw.map(normalizeProject));
       } catch (err) {
         const status = err?.response?.status;
-        if (status === 401) {
-          navigate('/login', { replace: true });
-          return;
-        }
         if (status) {
           setProjects([]);
           return;
@@ -52,15 +48,10 @@ export default function useCreateProjectPage({ navigate }) {
         setLoading(false);
       }
     },
-    [ownerFilter, navigate]
+    [ownerFilter]
   );
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/login', { replace: true });
-      return;
-    }
-
     const storedUsername = user.username || '';
     const storedHashedId = user.hashedId || null;
 

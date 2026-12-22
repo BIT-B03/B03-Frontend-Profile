@@ -12,11 +12,11 @@
 | Fase 0 | Dokumentasi dasar (`AGENTS.md`, `ai-context/`) | **selesai** |
 | P0 | Perbaikan aman tanpa ubah perilaku | **selesai 2026-12-15** |
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
-| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | belum (next) |
+| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **implementasi selesai 2026-12-22** (menunggu testing) |
 | P3 | Infrastruktur (Vitest, CI, formatter) | belum |
 | P4 | Kosmetik (rename, typo route, token tipografi) | belum |
 
-**Fase aktif:** P2 — arsitektur (next; P1 selesai).
+**Fase aktif:** P2 — arsitektur (implementasi selesai; menunggu testing).
 **Terakhir diupdate:** 2026-12-22.
 
 ## 2. Roadmap
@@ -48,13 +48,14 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - **Selesai bila:** tidak ada pasangan file dengan diff >50 baris yang isinya sama; tidak ada file >300 baris (kecuali `src/api/api.js` — Q5, dipecah P2.1); tidak ada folder kosong.
 
 ### P2 — Arsitektur
-- [ ] Pecah `api.js` → `src/api/{auth,user,project,admin,assetUrl}.js`; `api.js` hanya instance + interceptor
-- [ ] `AuthContext` sebagai satu-satunya sumber auth state; hapus pembacaan `localStorage` di page/hook
-- [ ] Pindah token dari `localStorage` ke `sessionStorage` (atau httpOnly cookie bila backend mendukung)
-- [ ] `ErrorBoundary` di root route
-- [ ] Guard berbasis role untuk route admin
-- [ ] Panggil `Logout()` backend saat logout (atau hapus fungsi yang tidak dipakai)
-- [ ] Normalisasi error: satu handler, hapus penanganan 401 ganda per halaman
+- [x] Pecah `api.js` → `src/api/{auth,user,project,admin,assetUrl}.js`; `api.js` hanya instance + interceptor
+- [x] `AuthContext` sebagai satu-satunya sumber auth state; hapus pembacaan `localStorage` di page/hook
+- [x] Pindah token dari `localStorage` ke `sessionStorage` (atau httpOnly cookie bila backend mendukung)
+- [x] `ErrorBoundary` di root route
+- [x] Guard berbasis role untuk route admin
+- [x] Panggil `Logout()` backend saat logout (atau hapus fungsi yang tidak dipakai)
+- [x] Normalisasi error: satu handler, hapus penanganan 401 ganda per halaman
+- Bukti implementasi 2026-12-22: `api.js` <150 baris; `AuthContext` + `authSession.js` (`sessionStorage`); `ErrorBoundary` di root; guard `ADMIN_ROLES` untuk `/settings` + `/member-management/*`; 0 pembacaan token di luar `src/api/`; `Logout()` dihapus (Q1). Testing belum dijalankan (sub-session 4).
 - **Selesai bila:** `api.js` <150 baris; grep `localStorage.getItem('auth_access_token')` = 0 di luar `src/api/`; halaman admin menolak role non-admin.
 
 ### P3 — Infrastruktur
@@ -91,16 +92,21 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 
 ## 4. Temuan terbuka
 
-- Role guard hanya UI; halaman admin bisa dibuka via URL oleh role apa pun (P2).
+- P2: folder baru `src/context/` (AuthContext) — struktur target final menunggu P4.
+- P2: guard role membaca data auth tersimpan (login/`/me`), bukan claim JWT; perubahan role oleh admin baru berlaku setelah user re-login, backend tetap otoritas akhir (403).
+- P2: superuser di `/member-management/kick-request*` lolos guard tetapi backend 403 (perilaku disengaja, Q2).
+- P2: `utils/projectTransform.js` mengimpor builder URL dari `src/api/assetUrl.js` (pelanggaran layer pre-existing; tidak diperluas, kandidat utang P4).
+- P2: `ErrorBoundary` hanya menangkap error render/lifecycle, bukan error async/event handler (ditangani hook/error state).
+- P2: role guard sebelumnya hanya UI (sudah ditangani di P2.4; tetap bukan batas keamanan API).
 - `QueryClientProvider` terpasang, 0 penggunaan (P4).
-- `Logout()` di `api.js:149` tidak pernah dipanggil (P2).
+- `Logout()` di `api.js` sudah dihapus (P2.1, Q1); logout tidak memanggil backend.
 - Baseline pasca-P0: 187 file JS/JSX, `api.js` 419 baris, 27 `console.*`, 44 kemunculan `localStorage`, 6 pembacaan token di luar `src/api/` (P2). P1 memindahkan pembacaan token `DetailProjectCreate` ke `hooks/project/useProjectDetail.js` dan `ContributorSelect` masih membaca `localStorage` (utang P2).
 - P1 selesai (2026-12-22, testing retry 4 PASS): warning `exhaustive-deps` 0, `ForgotPasswordPage.jsx`/`NotFoundRedirect.jsx`/`AvatarCropModal.jsx` dihapus, `components/auth/` dihapus, 9 page memakai `AuthLayout`, detail proyek/create-edit/pagination sudah dideduplikasi. Lint 0/0, build sukses, CDT F1–F4 + smoke PASS. Sisa utang non-blocker: F5 `KickSelectionBar` overlap ±3px di scroll maksimum; F6 admin member offline tanpa tombol Retry; F7 `GET /api/admin/kick-requests` 2× per load; F8 branch 401 publik tidak dapat direproduksi live (endpoint publik 200 untuk token invalid); F9 `vite.config.js` modified pre-existing di working tree (jangan ikut commit P1); F10 `DetailProjectCreate` 2 `h1`; F11 `/people?page=99` tidak crash tetapi pagination Prev/1/2/Next tetap tampil. Next: P2 — Arsitektur.
 - P1 temuan a11y: `DetailProjectCreate` tetap punya 2 `h1` (Header layout `AuthLayout` + `ProjectHeader`); sudah ada sebelum P1, tidak diubah di P1 (utang P2/P4).
 - P1 temuan: scroll-lock body ganda — `useBodyScrollLock` untuk drawer `AuthLayout` vs penulisan langsung `document.body.style.overflow` di `useCreateProjectForm`/`useEditProjectModal`; berisiko saling menimpa bila drawer + modal terbuka bersamaan (utang P2).
 - P1 temuan komposisi: page yang masih >100 baris setelah pangkas — `MemberSettings.jsx` 161, `Profile.jsx` 158, `CreateKickRequest.jsx` 157, `ConfirmPelamar.jsx` 154, `CreateProject.jsx` 128 (utang komposisi fase berikut).
 - P1 temuan: duplikasi crop/scroll-lock antara `useCreateProjectForm.js` dan `useEditProjectModal.js` belum disatukan (di luar scope P1, kandidat dedup berikutnya).
-- P1 catatan: `AuthLayout.PAGE_CONFIG` harus sinkron manual dengan route privat di `routes.jsx`; menambah route privat baru wajib memperbarui keduanya. `useProjectDetail` masih mempertahankan cek token `localStorage` + redirect 401 (utang P2).
+- P1 catatan: `AuthLayout.PAGE_CONFIG` harus sinkron manual dengan route privat di `routes.jsx`; menambah route privat baru wajib memperbarui keduanya. (P2: cek token/redirect 401 di `useProjectDetail` sudah dihapus.)
 - 2 `eslint-disable-next-line` pre-existing masih ada di `PelamarDetailModal.jsx:81` dan `useCreateProjectPage.js:104` (tidak ditambah/diubah P1).
 - Tipografi: 207 `text-sm`, 102 `text-xs`, 65 `text-base`; 1 inline `fontSize` (`SidebarMenu.jsx:48`) (P4).
 - Backend lokal aktif di `127.0.0.1:5000`, proxy `vite.config.js` diarahkan user ke sana (alwaysdata di-comment). Uji 2026-12-21: login `emmamyers` sukses, dashboard/profile/project/people/detail/admin settings/kick-request/confirm-pelamar/member-settings/create-project memuat data; `GET /api/projectPublic/projects/stats` kini 200 (404 sebelumnya beres).

@@ -10,8 +10,6 @@ export default function DetailProjectCreate() {
         projectHashedId,
         fetchProject: getProjectDetail,
         errorMessage: 'Gagal memuat data proyek',
-        redirectOnUnauthorized: true,
-        requireToken: true,
         normalizeThumbnail: true,
     });
 
