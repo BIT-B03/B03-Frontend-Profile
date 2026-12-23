@@ -12,12 +12,12 @@
 | Fase 0 | Dokumentasi dasar (`AGENTS.md`, `ai-context/`) | **selesai** |
 | P0 | Perbaikan aman tanpa ubah perilaku | **selesai 2026-12-15** |
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
-| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **implementasi selesai 2026-12-22** (menunggu testing) |
+| P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **selesai 2026-12-23** (testing retry 3 PASS) |
 | P3 | Infrastruktur (Vitest, CI, formatter) | belum |
 | P4 | Kosmetik (rename, typo route, token tipografi) | belum |
 
-**Fase aktif:** P2 — arsitektur (implementasi selesai; menunggu testing).
-**Terakhir diupdate:** 2026-12-22.
+**Fase aktif:** tidak ada — P2 selesai; berikutnya P3 — Infrastruktur.
+**Terakhir diupdate:** 2026-12-23.
 
 ## 2. Roadmap
 
@@ -55,8 +55,9 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - [x] Guard berbasis role untuk route admin
 - [x] Panggil `Logout()` backend saat logout (atau hapus fungsi yang tidak dipakai)
 - [x] Normalisasi error: satu handler, hapus penanganan 401 ganda per halaman
-- Bukti implementasi 2026-12-22: `api.js` <150 baris; `AuthContext` + `authSession.js` (`sessionStorage`); `ErrorBoundary` di root; guard `ADMIN_ROLES` untuk `/settings` + `/member-management/*`; 0 pembacaan token di luar `src/api/`; `Logout()` dihapus (Q1). Testing belum dijalankan (sub-session 4).
-- **Selesai bila:** `api.js` <150 baris; grep `localStorage.getItem('auth_access_token')` = 0 di luar `src/api/`; halaman admin menolak role non-admin.
+- Bukti implementasi 2026-12-22: `api.js` <150 baris; `AuthContext` + `authSession.js` (`sessionStorage`); `ErrorBoundary` di root; guard `ADMIN_ROLES` untuk `/settings` + `/member-management/*`; 0 pembacaan token di luar `src/api/`; `Logout()` dihapus (Q1). 
+- Bukti testing 2026-12-23 (retry 3 PASS): `npm run lint` 0 error 0 warning; `npm run build` sukses (852 modules); CDT PASS — logout via Sidebar sampling 5ms + `pagehide` tidak pernah `/error`, final `/login`, session auth kosong, tanpa `/auth/logout`; regresi 401/403 guard, refresh, tab baru, 401 flow, migrasi legacy, SPA nav, smoke `/`, `/project`, `/people`. Detail: `.idea/report/phase-2-architecture.md` §Retry 3.
+- **Selesai bila:** `api.js` <150 baris; grep `localStorage.getItem('auth_access_token')` = 0 di luar `src/api/`; halaman admin menolak role non-admin. (Terpenuhi; login nyata 3 role tidak tersedia — sesi disuntik token dummy via `sessionStorage`.)
 
 ### P3 — Infrastruktur
 - [ ] Vitest + test untuk `utils/` dan mapping response API
