@@ -67,7 +67,6 @@ export default function useSidebarNavigation({ onClose } = {}) {
   const logout = useCallback(() => {
     authLogout();
     onClose?.();
-    window.location.replace('/login');
   }, [authLogout, onClose]);
 
   return {

@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     clearAuthSession();
-    setSession(readAuthSession());
+    window.location.replace('/login');
   }, []);
 
   const updateUser = useCallback((patch) => {
