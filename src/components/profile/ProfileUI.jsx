@@ -82,7 +82,7 @@ export const SectionActions = ({ onSave, onCancel, saving, saveLabel = 'Save Cha
 /** Field label wrapper */
 export const Field = ({ label, children }) => (
   <div className="space-y-1.5">
-    <label className="block text-[11px] font-semibold text-pure-white/65 uppercase tracking-widest">{label}</label>
+    <label className="block text-micro font-semibold text-pure-white/65 uppercase tracking-widest">{label}</label>
     {children}
   </div>
 );

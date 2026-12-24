@@ -124,7 +124,7 @@ export default function RecentProject({ projects }) {
 									<div className="min-w-0">
 										<div className="flex items-center gap-2 min-w-0">
 											<div className="text-pure-white font-semibold truncate">{p?.title || 'Untitled project'}</div>
-											<span className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] ${meta.pill}`}>
+											<span className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-micro ${meta.pill}`}>
 												{meta.label}
 											</span>
 										</div>

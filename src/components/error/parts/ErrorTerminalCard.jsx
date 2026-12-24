@@ -70,7 +70,7 @@ export default function ErrorTerminalCard({
         <div className="mt-3 text-brand-24e1c9">&gt; {actionLine}</div>
 
         {/* Keep old metaLine available as a compact string (optional) */}
-        {metaLine && <div className="mt-2 text-muted-gray/80 text-[11px] sm:text-xs">{metaLine}</div>}
+        {metaLine && <div className="mt-2 text-muted-gray/80 text-micro sm:text-xs">{metaLine}</div>}
       </div>
     </div>
   );

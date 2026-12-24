@@ -29,7 +29,7 @@ export default function TeamValuesSection() {
     <section className="relative py-16 sm:py-20 md:py-24 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full border border-[#24E1C9]/30 bg-[#24E1C9]/5 text-[11px] tracking-widest text-[#24E1C9]/90 uppercase font-medium">
+        <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full border border-[#24E1C9]/30 bg-[#24E1C9]/5 text-micro tracking-widest text-[#24E1C9]/90 uppercase font-medium">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full rounded-full bg-[#24E1C9]/60 animate-ping" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#24E1C9]" />

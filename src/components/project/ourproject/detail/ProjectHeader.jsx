@@ -38,7 +38,7 @@ const ProjectHeader = ({ title, status, creator, backPath = '/project', statusMe
                 </h1>
 
                 {/* Status Badge - Next to Title */}
-                <span className={`ml-2 flex-shrink-0 px-1 md:px-3 py-0.5 rounded-full text-[11px] md:text-sm font-bold whitespace-nowrap ${resolvedMeta.badgeClass}`}>
+                <span className={`ml-2 flex-shrink-0 px-1 md:px-3 py-0.5 rounded-full text-micro md:text-sm font-bold whitespace-nowrap ${resolvedMeta.badgeClass}`}>
                     {resolvedMeta.label}
                 </span>
             </div>

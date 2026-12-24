@@ -36,7 +36,7 @@ export default function AboutHeroSection() {
       {/* Content */}
       <div className="relative z-10 w-full">
         <div className="max-w-4xl mx-auto text-center px-6">
-          <span className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full border border-[#24E1C9]/40 bg-[#24E1C9]/10 text-[12px] tracking-widest text-[#24E1C9] uppercase font-medium">
+          <span className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full border border-[#24E1C9]/40 bg-[#24E1C9]/10 text-caption tracking-widest text-[#24E1C9] uppercase font-medium">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#24E1C9]/60 animate-ping" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#24E1C9]" />

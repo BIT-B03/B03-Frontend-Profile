@@ -48,7 +48,7 @@ const StatItem = ({ label, value, icon: Icon, iconColor, accent, border, iconBg 
     style={{ background: accent, border: `1px solid ${border}` }}
   >
     <div className="flex items-center justify-between">
-      <span className="text-[11px] uppercase tracking-[0.18em] font-medium" style={{ color: iconColor, opacity: 0.85 }}>
+      <span className="text-micro uppercase tracking-[0.18em] font-medium" style={{ color: iconColor, opacity: 0.85 }}>
         {label}
       </span>
       <span className="flex items-center justify-center w-7 h-7 rounded-lg" style={{ background: iconBg }}>

@@ -87,21 +87,21 @@ export default function StatisticCard({
 
 					<div className="text-right">
 						<div className={`${v.percent} font-bold text-lg`}>{Math.round(rate)}%</div>
-						<div className="text-[11px] text-muted-gray">completion</div>
+						<div className="text-micro text-muted-gray">completion</div>
 					</div>
 				</div>
 
 				<div className="mt-4 grid grid-cols-3 gap-2">
 					<div className={`rounded-xl p-3 ${v.boxBorder || 'border-b border-white/10'} bg-black/10`}>
-						<div className="text-[11px] text-muted-gray">Completed</div>
+						<div className="text-micro text-muted-gray">Completed</div>
 						<div className="text-pure-white font-semibold">{completed}</div>
 					</div>
 					<div className={`rounded-xl p-3 ${v.boxBorder || 'border-b border-white/10'} bg-black/10`}>
-						<div className="text-[11px] text-muted-gray">On progress</div>
+						<div className="text-micro text-muted-gray">On progress</div>
 						<div className="text-pure-white font-semibold">{onProgress}</div>
 					</div>
 					<div className={`rounded-xl p-3 ${v.boxBorder || 'border-b border-white/10'} bg-black/10`}>
-						<div className="text-[11px] text-muted-gray">Total</div>
+						<div className="text-micro text-muted-gray">Total</div>
 						<div className="text-pure-white font-semibold">{total}</div>
 					</div>
 				</div>

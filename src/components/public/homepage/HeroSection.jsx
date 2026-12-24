@@ -83,9 +83,9 @@ export default function HeroSection() {
                 <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-300/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-300/70" />
-                <span className="ml-2 text-[10px] sm:text-[11px] tracking-widest text-slate-200/70">LIBRARY TECH CONSOLE</span>
+                <span className="ml-2 text-[10px] sm:text-micro tracking-widest text-slate-200/70">LIBRARY TECH CONSOLE</span>
               </div>
-              <div className="flex items-center gap-2 text-[10px] sm:text-[11px] text-slate-200/70">
+              <div className="flex items-center gap-2 text-[10px] sm:text-micro text-slate-200/70">
                 <span className="inline-flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-300/40 animate-ping" />
@@ -99,7 +99,7 @@ export default function HeroSection() {
             <div className="relative rounded-xl bg-black/35 border border-white/10 overflow-hidden">
               <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,0.10) 1px, transparent 1px)', backgroundSize: '100% 22px' }} />
               <div className="absolute -inset-x-10 top-0 h-10 bg-gradient-to-r from-transparent via-cyan-300/20 to-transparent animate-scanline" />
-              <pre className="relative p-4 sm:p-5 text-[12px] sm:text-[13px] leading-relaxed text-slate-100/80 font-mono whitespace-pre-wrap">
+              <pre className="relative p-4 sm:p-5 text-caption sm:text-[13px] leading-relaxed text-slate-100/80 font-mono whitespace-pre-wrap">
 {`> init knowledge-graph --mode=community
 ✔ indexing collections…
 ✔ connecting people ↔ projects ↔ ideas
