@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getAvatarImageUrl } from '../api/assetUrl';
+import { getAvatarImageUrl } from '../../api/assetUrl';
 
 const resolveAvatarUrl = (value) => {
   if (!value) return null;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { GetMyProfile } from '../api/user';
-import { useAuth } from '../context/AuthContext';
+import { GetMyProfile } from '../../api/user';
+import { useAuth } from '../../context/AuthContext';
 
 const resolveProfilePayload = (payload) => {
   if (!payload) return null;

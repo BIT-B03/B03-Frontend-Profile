@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GetMyStatistics } from '../api/user';
+import { GetMyStatistics } from '../../api/user';
 
 const resolveStatsPayload = (payload) => {
   if (!payload) return null;

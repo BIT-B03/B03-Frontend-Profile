@@ -1,5 +1,5 @@
 import React from 'react';
-import useProfilePage from '../hooks/useProfilePage';
+import useProfilePage from '../hooks/profile/useProfilePage';
 import ImageCropModal from '../components/ui/ImageCropModal';
 import ProfileSkeleton from '../components/profile/ProfileSkeleton';
 import ProfileAvatarCard from '../components/profile/ProfileAvatarCard';
