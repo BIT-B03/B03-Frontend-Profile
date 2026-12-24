@@ -123,10 +123,9 @@ tetap menampilkan state kosong, bukan angka karangan.
 
 ## 3. Konvensi Test
 
-**Status sekarang: belum ada test, test runner, atau CI.** Jangan menulis
-`npm test` seolah tersedia.
-
-Target P3 (setelah disetujui user):
+**Status P3: Vitest sudah terpasang** (`npm test` / `npm run test:watch`,
+`environment: 'node'`, `tests/unit/` mirror `src/`); CI `.github/workflows/ci.yml`
+menjalankan lint, test, build.
 
 | Aspek | Aturan |
 | --- | --- |
@@ -137,7 +136,7 @@ Target P3 (setelah disetujui user):
 | API | Mock `axios`/instance; uji mapping sukses + error |
 | Nama | `describe`/`it` ringkas Bahasa Indonesia |
 
-Wajib menulis test (saat infra ada): fungsi murni dengan logika bercabang/loop/
+Wajib menulis test: fungsi murni dengan logika bercabang/loop/
 parsing, mapping response/error di `src/api/`, kalkulasi status/tanggal.
 Tidak perlu: satu baris trivial, komponen UI (diverifikasi lewat build + uji
 manual).
@@ -187,6 +186,7 @@ Catat hasil di deskripsi commit/PR bila ada yang belum teruji. Jangan klaim
 ## 7. Checklist Commit
 
 - [ ] `npm run lint` 0 error (warning dipertanggungjawabkan).
+- [ ] `npm test` lulus.
 - [ ] `npm run build` sukses.
 - [ ] Tidak ada `console.log` dan kode mati.
 - [ ] File baru berada di lokasi target (`structure.md`); page memenuhi ambang

@@ -13,11 +13,11 @@
 | P0 | Perbaikan aman tanpa ubah perilaku | **selesai 2026-12-15** |
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
 | P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **selesai 2026-12-23** (testing retry 3 PASS) |
-| P3 | Infrastruktur (Vitest, CI, formatter) | belum |
+| P3 | Infrastruktur (Vitest, CI, formatter) | implementasi selesai — menunggu testing |
 | P4 | Kosmetik (rename, typo route, token tipografi) | belum |
 
-**Fase aktif:** tidak ada — P2 selesai; berikutnya P3 — Infrastruktur.
-**Terakhir diupdate:** 2026-12-23.
+**Fase aktif:** P3 — Infrastruktur (implementasi selesai; menunggu testing).
+**Terakhir diupdate:** 2026-12-24.
 
 ## 2. Roadmap
 
@@ -60,9 +60,10 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - **Selesai bila:** `api.js` <150 baris; grep `localStorage.getItem('auth_access_token')` = 0 di luar `src/api/`; halaman admin menolak role non-admin. (Terpenuhi; login nyata 3 role tidak tersedia — sesi disuntik token dummy via `sessionStorage`.)
 
 ### P3 — Infrastruktur
-- [ ] Vitest + test untuk `utils/` dan mapping response API
-- [ ] CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR
-- [ ] Formatter (Prettier) atau setujui tanpa formatter secara eksplisit
+- [x] Vitest + test untuk `utils/` dan mapping response API (`vitest` ^5.1.2, `environment: node`, 14 file / 112 test di `tests/unit/`)
+- [x] CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR (Node 22 + cache npm)
+- [x] Formatter: tanpa formatter (Q2; alasan di §3 Keputusan)
+- Bukti implementasi 2026-12-24: `npm test` 14 file / 112 test lulus; `npm run lint` 0 error 0 warning; `npm run build` sukses; uji negatif lokal lint/test/build exit non-zero lalu revert hijau.
 - **Selesai bila:** PR gagal otomatis bila lint/test/build merah; ≥1 test per util publik.
 
 ### P4 — Kosmetik
@@ -90,6 +91,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 | 2026-12-21 | P1.6 (Q4): `Navbar` publik dan `common/Header` privat dipertahankan keduanya — bukan duplikat | `Navbar` = navigasi fixed untuk 11 page publik; `Header` = header layout terautentikasi (judul `h1`, toggle sidebar, identitas user) untuk 9 page privat; keduanya dipindah ke `components/layout/` di P4. |
 | 2026-12-21 | P1 (Q1–Q3, Q5, Q6): `AuthLayout` pakai `PAGE_CONFIG` per route (background 5/4, fixed shell `KickRequests`, `relative` main), `useSidebarCollapsed` untuk semua 9 page privat; `src/api/api.js` dikecualikan dari gate >300 baris; `index.html` `lang="id"` + meta description | Visual/perilaku halaman dipertahankan; `api.js` dipecah di P2.1. |
 | 2026-12-22 | P2.3 (Q3 A): sesi auth (6 kunci: `auth_access_token`, `username`, `hashed_id`, `role`, `position`, `avatar_url`) pindah ke `sessionStorage`; key lama di `localStorage` dimigrasi sekali ke `sessionStorage` lalu dihapus saat modul `authSession.js` dimuat; tab baru/tab ditutup harus login ulang; `auth_expired_message` tetap `sessionStorage`; `localStorage['sidebarCollapsed']` tetap | Mengurangi paparan token persisten; backend stateless tanpa refresh token sehingga sesi per-tab cukup. |
+| 2026-12-24 | P3 (Q1–Q6): (a) setujui `vitest` saja sebagai devDependency, tanpa jsdom/testing-library/coverage; (b) **tanpa formatter** — lint + test + build sudah jadi gate, menghindari dependency baru dan reformat massal repo yang gayanya campur; (c) CI satu job Node 22 + cache npm; (d) `cropImage` diuji di node + stub global `vi.stubGlobal`; (e) push `setupv2` + draft PR ke `main` tanpa merge, commit hanya hunk P3 di `AGENTS.md`/`workflow.md`. | Infrastruktur minimum yang memberi gate otomatis tanpa dependency/risiko tambahan. |
 
 ## 4. Temuan terbuka
 
@@ -117,4 +119,4 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - Detail member publik (`/people/:id`) menampilkan email user (`userPublic` response / UI).
 - A11y console: login/reset/register — "No label associated with a form field", field tanpa `id`/`name` (register 5 + 4), register kurang autocomplete.
 - Belum diuji (menghindari mutasi data): create/edit project, upload avatar/CV, register baru, forgot-password kirim email (SMTP), aksi kick/confirm applicant, reset password.
-- Belum ada test/CI/formatter; jangan menulis perintah yang tidak ada.
+- P3: Vitest + 14 file unit test (`npm test`, 112 test); CI `.github/workflows/ci.yml` (Node 22 + cache npm; `npm ci` → lint → test → build); formatter diputuskan tidak dipakai (Q2).

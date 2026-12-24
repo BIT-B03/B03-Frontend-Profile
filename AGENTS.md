@@ -15,6 +15,7 @@ backend dipakai lewat `/api` (dev: proxy Vite, produksi: rewrite Vercel).
 | HTTP | axios, satu instance di `src/api/api.js` |
 | State/data | hook lokal; TanStack Query terpasang tetapi belum dipakai |
 | Lint | ESLint 9 flat config + react-hooks + react-refresh + eslint-plugin-react |
+| Test | Vitest 5 (`environment: node`, `tests/unit/`) |
 
 ## Perintah
 
@@ -23,10 +24,13 @@ backend dipakai lewat `/api` (dev: proxy Vite, produksi: rewrite Vercel).
 | `npm install` | pasang dependency |
 | `npm run dev` | dev server; `/api` di-proxy ke backend (`vite.config.js`) |
 | `npm run lint` | ESLint. **Wajib 0 error sebelum commit** (warning harus dipertanggungjawabkan) |
+| `npm test` | Vitest run (`vitest run`). **Wajib lulus sebelum commit** |
+| `npm run test:watch` | Vitest mode watch (lokal) |
 | `npm run build` | build produksi ke `dist/` (gitignored) |
 | `npm run preview` | preview hasil build |
 
-Belum ada test, typecheck, format, atau CI. Jangan mengarang perintah yang tidak ada.
+Tidak ada typecheck atau formatter (keputusan P3); CI GitHub Actions menjalankan
+lint, test, build pada push ke `main` dan pull request.
 
 ## Struktur — Wajib Sebelum Coding
 

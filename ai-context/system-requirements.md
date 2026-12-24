@@ -6,7 +6,7 @@
 
 | Bagian | Paket | Versi |
 | --- | --- | --- |
-| Runtime | Node.js | **≥ 20.19** (Vite 7). Tidak di-pin — belum ada `.nvmrc`/`.mise.toml`/`engines` |
+| Runtime | Node.js | **≥ 20.19** (Vite 7). Tidak di-pin — belum ada `.nvmrc`/`.mise.toml`/`engines`; CI memakai Node 22 |
 | UI | react, react-dom | ^19.2.0 |
 | Build | vite | ^7.2.4 |
 | Plugin build | @vitejs/plugin-react, @svgr/rollup | ^5.1.1, ^8.1.0 |
@@ -22,6 +22,7 @@
 | State/data | @tanstack/react-query | ^5.90.21 (**terpasang, belum dipakai**) |
 | Lint | eslint + @eslint/js | ^9.39.1 |
 | Plugin lint | eslint-plugin-react ^7.37.5, react-hooks ^7.0.1, react-refresh ^0.4.24 | — |
+| Test | vitest (devDependency, `environment: node`) | ^5.1.2 |
 
 Bahasa: **JavaScript (JSX)**, bukan TypeScript.
 
@@ -63,23 +64,25 @@ backend lokal, bukan yang dipakai frontend ini.
 
 ```
 npm install
-npm run dev       # http://localhost:5173, /api di-proxy
-npm run lint      # eslint . — gate wajib
-npm run build     # → dist/
+npm run dev        # http://localhost:5173, /api di-proxy
+npm run lint       # eslint . — gate wajib
+npm test           # vitest run — gate wajib
+npm run test:watch # vitest mode watch (lokal)
+npm run build      # → dist/
 npm run preview
 ```
 
-Tidak ada perintah test, typecheck, atau format. Jangan menambahkannya ke
-dokumentasi seolah sudah ada.
+Tidak ada perintah typecheck atau format (keputusan P3: tanpa formatter).
+Jangan menambahkannya ke dokumentasi seolah sudah ada.
 
 ## 5. Belum Dipasang (jangan tambah tanpa persetujuan)
 
 | Kebutuhan | Status |
 | --- | --- |
-| Vitest / test runner | Belum — target P3 |
-| jsdom / testing-library | Belum — target P3 (`environment: node` dulu) |
-| CI (`.github/workflows`) | Belum — target P3 |
-| Formatter (Prettier/oxfmt) | Belum — keputusan P3 |
+| Vitest / test runner | Terpasang — `vitest` ^5.1.2 (devDependency, `environment: node`) |
+| jsdom / testing-library / coverage | Tidak dipasang — Q1/Q4 (`environment: node` + stub global) |
+| CI (`.github/workflows`) | Ada — `.github/workflows/ci.yml` (Node 22 + cache npm; lint/test/build) |
+| Formatter (Prettier/oxfmt) | Tidak dipakai — keputusan P3 (Q2), alasan di `progress.md` §3 |
 | `use-debounce` | Tidak perlu — `hooks/useDebouncedValue.js` sudah ada (500 ms) |
 | Library data-fetching baru | Tidak perlu — TanStack Query terpasang (belum dipakai) |
 
@@ -101,8 +104,9 @@ Dependency baru butuh persetujuan user dan dicatat di `progress.md`.
 | Env | `.env.production` ter-track (`VITE_BACKEND_URL=/api`); tidak perlu env dashboard untuk build |
 
 - Output `dist/` gitignored, dibangun ulang saat deploy.
-- Tidak ada CI (`.github/workflows` tidak ada), jadi **tidak ada gate otomatis**.
-  Satu-satunya gate adalah `npm run lint` + `npm run build` yang dijalankan manual.
+- CI GitHub Actions (`.github/workflows/ci.yml`) menjalankan `npm ci`,
+  `npm run lint`, `npm test`, dan `npm run build` pada push ke `main` dan pull
+  request; tanpa langkah deploy/CD.
 
 ### Gate production (butuh izin user)
 
