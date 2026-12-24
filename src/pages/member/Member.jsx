@@ -1,21 +1,21 @@
  
-import '../styles/index.css';
-import Navbar from '../components/layout/Navbar';
+import '../../styles/index.css';
+import Navbar from '../../components/layout/Navbar';
 import React, { useState } from 'react';
-import usePagedMembersData from '../hooks/member/usePagedMembersData';
-import { getAllUsers } from '../api/user';
+import usePagedMembersData from '../../hooks/member/usePagedMembersData';
+import { getAllUsers } from '../../api/user';
 import { motion, AnimatePresence } from 'framer-motion';
-import MemberCard from '../components/member/common/MemberCard';
-import TitleSection from '../components/member/common/TitleSection';
-import Filters from '../components/member/common/MemberFilters';
-import EmptyState from '../components/ui/EmptyState';
-import ErrorBanner from '../components/error/member/ErrorBanner';
-import SkeletonGrid from '../components/member/common/ImageWithSkeleton';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import { GRID_CLASSES } from '../components/member/common/ImageWithSkeleton';
-import Pagination from '../components/ui/Pagination';
-import useQueryPagination from '../hooks/public/useQueryPagination';
-import useDebouncedValue from '../hooks/public/useDebouncedValue';
+import MemberCard from '../../components/member/common/MemberCard';
+import TitleSection from '../../components/member/common/TitleSection';
+import Filters from '../../components/member/common/MemberFilters';
+import EmptyState from '../../components/ui/EmptyState';
+import ErrorBanner from '../../components/error/member/ErrorBanner';
+import SkeletonGrid from '../../components/member/common/ImageWithSkeleton';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import { GRID_CLASSES } from '../../components/member/common/ImageWithSkeleton';
+import Pagination from '../../components/ui/Pagination';
+import useQueryPagination from '../../hooks/public/useQueryPagination';
+import useDebouncedValue from '../../hooks/public/useDebouncedValue';
 
 const navItems = [
     { label: 'Home', href: '/' },

@@ -1,15 +1,15 @@
-import '../styles/index.css';
-import Navbar from '../components/layout/Navbar';
+import '../../styles/index.css';
+import Navbar from '../../components/layout/Navbar';
 import { useParams } from 'react-router-dom';
 import React from 'react';
-import useUserPublicData from '../hooks/member/useUserDetailPublic';
-import useUserContributedProjects from '../hooks/member/useUserContributedProjects';
-import ProfileCard from '../components/member/detail/ProfileCard';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import DescriptionSection from '../components/member/detail/DescriptionSection';
-import SocialLinks from '../components/member/detail/SocialLinks';
-import MemberProjectsSection from '../components/member/detail/MemberProjectsSection';
-import ErrorBanner from '../components/error/member/ErrorBanner';
+import useUserPublicData from '../../hooks/member/useUserDetailPublic';
+import useUserContributedProjects from '../../hooks/member/useUserContributedProjects';
+import ProfileCard from '../../components/member/detail/ProfileCard';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import DescriptionSection from '../../components/member/detail/DescriptionSection';
+import SocialLinks from '../../components/member/detail/SocialLinks';
+import MemberProjectsSection from '../../components/member/detail/MemberProjectsSection';
+import ErrorBanner from '../../components/error/member/ErrorBanner';
 
 function App() {
     const navItems = [

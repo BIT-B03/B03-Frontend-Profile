@@ -6,8 +6,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 
 import App from './pages/App.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-import DetailMember from './pages/DetailMember.jsx';
-import Member from './pages/Member.jsx';
+import DetailMember from './pages/member/DetailMember.jsx';
+import Member from './pages/member/Member.jsx';
 import Register from './pages/auth/Register.jsx';
 import RegistrationSuccess from './pages/auth/RegistrationSuccess.jsx';
 import LoginPage from './pages/auth/LoginPage.jsx';
