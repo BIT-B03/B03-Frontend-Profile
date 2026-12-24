@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import useResetPassword from '../../../hooks/useResetPassword';
+import useResetPassword from '../../../hooks/auth/useResetPassword';
 import PasswordInput from '../../ui/PasswordInput';
 
 export default function ResetPasswordForm() {

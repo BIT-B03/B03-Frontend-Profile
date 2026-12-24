@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ForgotPassword, ResetPassword, VerifyResetToken } from '../api/auth';
-import { toErrorPageState } from '../utils/errorState';
+import { ForgotPassword, ResetPassword, VerifyResetToken } from '../../api/auth';
+import { toErrorPageState } from '../../utils/errorState';
 
 const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
 

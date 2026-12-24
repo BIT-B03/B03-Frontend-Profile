@@ -1,7 +1,7 @@
 import React from 'react';
 import ForgotPasswordInline from '../reset-password/ForgotPasswordInline';
 import PasswordInput from '../../ui/PasswordInput';
-import useLogin from '../../../hooks/useLogin';
+import useLogin from '../../../hooks/auth/useLogin';
 
 export default function LoginForm() {
   const {
