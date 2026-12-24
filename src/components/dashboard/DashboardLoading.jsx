@@ -1,5 +1,5 @@
 import React from 'react';
-import { DASHBOARD_LOADING_CONFIG } from '../../hooks/loading';
+import { DASHBOARD_LOADING_CONFIG } from '../../constants/dashboard/loading';
 
 export default function DashboardLoading({
   config = DASHBOARD_LOADING_CONFIG,

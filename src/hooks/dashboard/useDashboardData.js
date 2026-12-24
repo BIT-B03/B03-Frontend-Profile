@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { GetMyStatistics } from '../api/user';
-import { toErrorPageState } from '../utils/errorState';
-import { useAuth } from '../context/AuthContext';
+import { GetMyStatistics } from '../../api/user';
+import { toErrorPageState } from '../../utils/errorState';
+import { useAuth } from '../../context/AuthContext';
 
 export default function useDashboardData() {
   const { role } = useAuth();

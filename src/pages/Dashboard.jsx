@@ -1,5 +1,5 @@
 import React from 'react';
-import useDashboardData from '../hooks/useDashboardData';
+import useDashboardData from '../hooks/dashboard/useDashboardData';
 import StatisticCard from '../components/dashboard/StatisticCard';
 import StatistikChart from '../components/dashboard/StatistikChart';
 import RecentProject from '../components/dashboard/RecentProject';
