@@ -1,9 +1,9 @@
-import '../styles/index.css';
+import '../../styles/index.css';
 import React from 'react';
-import Navbar from '../components/layout/Navbar';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import LoginForm from '../components/auth/login/LoginForm';
-import useAuthCheck from '../hooks/auth/useAuthCheck';
+import Navbar from '../../components/layout/Navbar';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import LoginForm from '../../components/auth/login/LoginForm';
+import useAuthCheck from '../../hooks/auth/useAuthCheck';
 
 function LoginPage() {
   useAuthCheck('/dashboard');

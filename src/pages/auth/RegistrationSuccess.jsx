@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Navbar from '../components/layout/Navbar';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import RegistrationSuccessContent from '../components/auth/register/RegistrationSuccessContent';
+import Navbar from '../../components/layout/Navbar';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import RegistrationSuccessContent from '../../components/auth/register/RegistrationSuccessContent';
 import {
   CanAccessRegistrationSuccess,
   ClearRegistrationSuccess,
   GetRegistrationSuccessEmail,
-} from '../utils/registrationSuccessGate';
+} from '../../utils/registrationSuccessGate';
 
 const RegistrationSuccess = () => {
   const navigate = useNavigate();

@@ -1,8 +1,8 @@
-import '../styles/index.css';
+import '../../styles/index.css';
 import React from 'react';
-import Navbar from '../components/layout/Navbar';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import ResetPasswordForm from '../components/auth/reset-password/ResetPasswordForm';
+import Navbar from '../../components/layout/Navbar';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import ResetPasswordForm from '../../components/auth/reset-password/ResetPasswordForm';
 
 function ResetPasswordPage() {
   return (

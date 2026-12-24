@@ -1,9 +1,9 @@
-import '../styles/index.css';
+import '../../styles/index.css';
 import React from 'react';
-import Navbar from '../components/layout/Navbar';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import RegisterForm from '../components/auth/register/RegisterForm';
-import useAuthCheck from '../hooks/auth/useAuthCheck';
+import Navbar from '../../components/layout/Navbar';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import RegisterForm from '../../components/auth/register/RegisterForm';
+import useAuthCheck from '../../hooks/auth/useAuthCheck';
 
 // Navbar configured to hide nav items and show brand/login CTA
 
