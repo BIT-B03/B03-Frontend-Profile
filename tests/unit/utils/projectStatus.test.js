@@ -78,7 +78,7 @@ describe('getProjectStatusMeta', () => {
 
 describe('getProjectStatusLabel', () => {
   it('mengembalikan label dari meta', () => {
-    expect(getProjectStatusLabel('on_progress')).toBe('On Progress');
+    expect(getProjectStatusLabel('on_progress')).toBe('On Progress MERAH');
     expect(getProjectStatusLabel('')).toBe('Unknown');
     expect(getProjectStatusLabel('pending')).toBe('pending');
   });
