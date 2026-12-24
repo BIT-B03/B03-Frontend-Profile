@@ -9,7 +9,7 @@ import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import DescriptionSection from '../components/member/detail/DescriptionSection';
 import SocialLinks from '../components/member/detail/SocialLinks';
 import MemberProjectsSection from '../components/member/detail/MemberProjectsSection';
-import ErrorBanner from '../components/ErrorHendler/member/ErrorBanner';
+import ErrorBanner from '../components/error/member/ErrorBanner';
 
 function App() {
     const navItems = [

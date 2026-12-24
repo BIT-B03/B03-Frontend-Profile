@@ -15,7 +15,7 @@ import OurProject from './pages/OurProject.jsx';
 import DetailProject from './pages/DetailProject.jsx';
 import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 import ErrorHandlerPage from './pages/ErrorHandlerPage.jsx';
-import NotFoundRedirect from './components/ErrorHendler/NotFoundRedirect.jsx';
+import NotFoundRedirect from './components/error/NotFoundRedirect.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import ProtectedRoute from './utils/ProtectRoute';
 import KickRequests from './pages/KickRequests.jsx';

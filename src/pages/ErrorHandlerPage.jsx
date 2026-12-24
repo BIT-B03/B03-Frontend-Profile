@@ -1,7 +1,7 @@
 import '../styles/index.css';
 import React from 'react';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import ErrorHandler from '../components/ErrorHendler/ErrorHandler';
+import ErrorHandler from '../components/error/ErrorHandler';
 
 export default function ErrorHandlerPage() {
   return (
