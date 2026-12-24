@@ -8,12 +8,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import MemberCard from '../components/member/common/MemberCard';
 import TitleSection from '../components/member/common/TitleSection';
 import Filters from '../components/member/common/MemberFilters';
-import EmptyState from '../components/filter/EmptyState';
+import EmptyState from '../components/ui/EmptyState';
 import ErrorBanner from '../components/ErrorHendler/member/ErrorBanner';
 import SkeletonGrid from '../components/member/common/ImageWithSkeleton';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import { GRID_CLASSES } from '../components/member/common/ImageWithSkeleton';
-import Pagination from '../components/filter/Pagination';
+import Pagination from '../components/ui/Pagination';
 import useQueryPagination from '../hooks/useQueryPagination';
 import useDebouncedValue from '../hooks/useDebouncedValue';
 

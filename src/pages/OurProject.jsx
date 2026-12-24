@@ -6,7 +6,7 @@ import GlowSvg from '../assets/glow.svg'
 import StatsSection from '../components/ourproject/StatsSection'
 import FilterSearch from '../components/ourproject/FilterSearch'
 import ProjectsGrid from '../components/ourproject/ProjectsGrid'
-import Pagination from '../components/filter/Pagination'
+import Pagination from '../components/ui/Pagination'
 import useOurProjectPageData from '../hooks/useOurProjectPageData'
 
 export default function OurProject() {

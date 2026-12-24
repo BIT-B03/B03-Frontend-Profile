@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import EmptyState from '../components/filter/EmptyState';
-import Pagination from '../components/filter/Pagination';
+import EmptyState from '../components/ui/EmptyState';
+import Pagination from '../components/ui/Pagination';
 import useQueryPagination from '../hooks/useQueryPagination';
 import usePagedMembersData from '../hooks/usePagedMembersData';
 import { getAdminMembers } from '../api/admin';
