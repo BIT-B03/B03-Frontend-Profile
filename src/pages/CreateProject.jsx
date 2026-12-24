@@ -1,11 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import ProjectCardCreate from '../components/createproject/ProjectCardCreate';
-import FilterSearchProject from '../components/createproject/FilterSearchProject';
-import CreateProjectModal from '../components/createproject/CreateProjectModal';
-import AddDescriptionPromptModal from '../components/createproject/AddDescriptionPromptModal';
-import DeleteConfirmModal from '../components/createproject/DeleteConfirmModal';
-import EditProjectModal from '../components/createproject/EditProjectModal';
+import ProjectCardCreate from '../components/project/createproject/ProjectCardCreate';
+import FilterSearchProject from '../components/project/createproject/FilterSearchProject';
+import CreateProjectModal from '../components/project/createproject/CreateProjectModal';
+import AddDescriptionPromptModal from '../components/project/createproject/AddDescriptionPromptModal';
+import DeleteConfirmModal from '../components/project/createproject/DeleteConfirmModal';
+import EditProjectModal from '../components/project/createproject/EditProjectModal';
 import useCreateProjectPage from '../hooks/useCreateProjectPage';
 
 export default function CreateProject() {

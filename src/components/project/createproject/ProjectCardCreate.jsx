@@ -1,6 +1,6 @@
 import React from 'react'
-import { getAvatarImageUrl } from '../../api/assetUrl'
-import { getProjectStatusMeta } from '../../utils/projectStatus'
+import { getAvatarImageUrl } from '../../../api/assetUrl'
+import { getProjectStatusMeta } from '../../../utils/projectStatus'
 
 export default function ProjectCardCreate({ project, onViewDetail, onEdit, onDelete, maxDescriptionWords = 50 }) {
   const membersList = []

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import HeaderTooltip from '../components/createproject/HeaderTooltip';
-import ContentDeskripsi from '../components/createproject/ContentDeskripsi';
+import HeaderTooltip from '../components/project/createproject/HeaderTooltip';
+import ContentDeskripsi from '../components/project/createproject/ContentDeskripsi';
 import useEditProjectDescription from '../hooks/useEditProjectDescription';
 
 export default function EditProjectDescription() {

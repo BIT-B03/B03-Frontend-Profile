@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react'
-import AllProjectSvg from '../../assets/allproject.svg'
-import OnProgressSvg from '../../assets/onprogres.svg'
-import CompleteSvg from '../../assets/complete.svg'
-import SearchSvg from '../../assets/search.svg'
+import AllProjectSvg from '../../../assets/allproject.svg'
+import OnProgressSvg from '../../../assets/onprogres.svg'
+import CompleteSvg from '../../../assets/complete.svg'
+import SearchSvg from '../../../assets/search.svg'
 
 const STATUS_OPTIONS = [
   { key: 'all',      label: 'All Project', icon: AllProjectSvg },

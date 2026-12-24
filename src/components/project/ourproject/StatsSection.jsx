@@ -1,5 +1,5 @@
 import React from 'react'
-import { ourProjectIconMap } from '../../utils/icon'
+import { ourProjectIconMap } from '../../../utils/icon'
 
 const cards = [
   {

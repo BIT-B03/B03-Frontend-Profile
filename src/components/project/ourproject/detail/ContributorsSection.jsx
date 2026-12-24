@@ -1,8 +1,8 @@
 import React from 'react';
-import GitIcon from '../../../assets/Git.svg';
-import RectIcon from '../../../assets/Rectangle.svg';
-import MemberCard from '../../member/common/MemberCard';
-import { GRID_CLASSES } from '../../member/common/ImageWithSkeleton';
+import GitIcon from '../../../../assets/Git.svg';
+import RectIcon from '../../../../assets/Rectangle.svg';
+import MemberCard from '../../../member/common/MemberCard';
+import { GRID_CLASSES } from '../../../member/common/ImageWithSkeleton';
 
 const ContributorsSection = ({ contributors = [] }) => {
     if (!contributors || contributors.length === 0) {

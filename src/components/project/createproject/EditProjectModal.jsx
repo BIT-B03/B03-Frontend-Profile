@@ -5,12 +5,12 @@ import {
   getProjectThumbnailImageUrl,
   getProjectPreviewImageUrl,
   getAvatarImageUrl,
-} from '../../api/assetUrl'
-import ImageCropModal from '../ui/ImageCropModal'
-import useEditProjectModal from '../../hooks/useEditProjectModal'
+} from '../../../api/assetUrl'
+import ImageCropModal from '../../ui/ImageCropModal'
+import useEditProjectModal from '../../../hooks/useEditProjectModal'
 import ContributorSelect from './ContributorSelect'
 import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'
-import { INPUT_CLASS, STATUS_OPTIONS } from '../../constants/createProject/constants'
+import { INPUT_CLASS, STATUS_OPTIONS } from '../../../constants/createProject/constants'
 
 export default function EditProjectModal({ isOpen, projectId, onClose, onSuccess }) {
   const navigate = useNavigate()

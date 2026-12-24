@@ -1,8 +1,8 @@
 import React from 'react'
-import AllProjectSvg from '../../assets/allproject.svg'
-import OnProgressSvg from '../../assets/onprogres.svg'
-import CompleteSvg from '../../assets/complete.svg'
-import SearchSvg from '../../assets/search.svg'
+import AllProjectSvg from '../../../assets/allproject.svg'
+import OnProgressSvg from '../../../assets/onprogres.svg'
+import CompleteSvg from '../../../assets/complete.svg'
+import SearchSvg from '../../../assets/search.svg'
 // using native buttons here to avoid layout side-effects from wrapper component
 
 export default function FilterSearch({ activeFilter, setActiveFilter, searchQuery, setSearchQuery }) {
