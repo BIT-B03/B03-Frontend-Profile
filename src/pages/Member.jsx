@@ -1,6 +1,6 @@
  
 import '../styles/index.css';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/layout/Navbar';
 import React, { useState } from 'react';
 import usePagedMembersData from '../hooks/usePagedMembersData';
 import { getAllUsers } from '../api/user';

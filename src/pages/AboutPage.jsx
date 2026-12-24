@@ -1,9 +1,9 @@
 import React from 'react'
-import Navbar from '../components/Navbar'
+import Navbar from '../components/layout/Navbar'
 import AboutHeroSection from '../components/about/AboutHeroSection'
 import MissionVisionSection from '../components/about/MissionVisionSection'
 import TeamValuesSection from '../components/about/TeamValuesSection'
-import Footer from '../components/homepage/Footer'
+import Footer from '../components/layout/Footer'
 
 export default function AboutPage() {
   const navItems = [

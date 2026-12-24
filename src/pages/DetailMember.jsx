@@ -1,5 +1,5 @@
 import '../styles/index.css';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/layout/Navbar';
 import { useParams } from 'react-router-dom';
 import React from 'react';
 import useUserPublicData from '../hooks/useUserDetailPublic';

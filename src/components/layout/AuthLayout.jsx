@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, matchPath, useLocation } from 'react-router-dom';
-import Sidebar from '../common/Sidebar';
-import Header from '../common/Header';
+import Sidebar from './Sidebar';
+import Header from './Header';
 import GuestMemberBackground from './GuestMemberBackground';
 import useSidebarCollapsed from '../../hooks/useSidebarCollapsed';
 import useBodyScrollLock from '../../hooks/useBodyScrollLock';

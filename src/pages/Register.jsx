@@ -1,6 +1,6 @@
 import '../styles/index.css';
 import React from 'react';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/layout/Navbar';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import RegisterForm from '../components/register/RegisterForm';
 import useAuthCheck from '../hooks/useAuthCheck';

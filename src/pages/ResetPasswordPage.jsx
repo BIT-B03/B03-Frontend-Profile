@@ -1,6 +1,6 @@
 import '../styles/index.css';
 import React from 'react';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/layout/Navbar';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import ResetPasswordForm from '../components/auth/reset-password/ResetPasswordForm';
 

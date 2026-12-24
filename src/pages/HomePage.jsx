@@ -1,9 +1,9 @@
 import React from 'react'
-import Navbar from '../components/Navbar'
+import Navbar from '../components/layout/Navbar'
 import HeroSection from '../components/homepage/HeroSection'
 import BusinessSection from '../components/homepage/BusinessSection'
 import WhyChooseUs from '../components/homepage/WhyChooseUs'
-import Footer from '../components/homepage/Footer'
+import Footer from '../components/layout/Footer'
 
 export default function HomePage() {
   const navItems = [

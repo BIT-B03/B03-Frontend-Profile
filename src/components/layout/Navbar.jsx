@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import Logo from '../assets/bitlogo.png'
+import Logo from '../../assets/bitlogo.png'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 export default function Navbar({

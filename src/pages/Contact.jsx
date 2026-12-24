@@ -1,5 +1,5 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
+import Navbar from '../components/layout/Navbar';
 import GuestMemberBackground from '../components/layout/GuestMemberBackground';
 import ContactHero from '../components/contact/ContactHero';
 import ContactInfoGrid from '../components/contact/ContactInfoGrid';
