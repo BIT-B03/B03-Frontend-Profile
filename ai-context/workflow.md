@@ -179,7 +179,7 @@ Catat hasil di deskripsi commit/PR bila ada yang belum teruji. Jangan klaim
 - [ ] Elemen interaktif memakai `button`/`a`, bukan `div onClick`.
 - [ ] Fokus keyboard terlihat; jangan hapus `outline` tanpa pengganti.
 - [ ] `title` + meta description halaman diatur di `index.html`/route.
-- [ ] Bahasa dokumen sesuai UI (`index.html` saat ini `lang="en"` — target `id`).
+- [ ] Bahasa dokumen sesuai UI (`index.html` `lang="id"`).
 
 ---
 
@@ -215,7 +215,7 @@ Urutan keputusan: browser API → stdlib JS → package yang sudah terpasang →
 dependency baru. Dependency baru butuh persetujuan user dan dicatat di
 `progress.md`.
 
-- TanStack Query sudah terpasang tetapi belum dipakai — jangan tambah library
+- TanStack Query sudah dihapus di P4 (C30) — jangan tambah library
   data-fetching lain.
-- Debounce input pencarian: **pakai `hooks/useDebouncedValue.js`** yang sudah
-  ada (default 500 ms). Jangan menambah `use-debounce`.
+- Debounce input pencarian: **pakai `hooks/public/useDebouncedValue.js`** yang
+  sudah ada (default 500 ms). Jangan menambah `use-debounce`.
