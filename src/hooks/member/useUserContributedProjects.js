@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getPublicProjects } from '../api/project';
-import { getProjectStatusMeta } from '../utils/projectStatus';
+import { getPublicProjects } from '../../api/project';
+import { getProjectStatusMeta } from '../../utils/projectStatus';
 
 /**
  * Fetches all public projects and filters those where the given

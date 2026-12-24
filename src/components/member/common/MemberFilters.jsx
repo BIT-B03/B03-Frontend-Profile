@@ -3,7 +3,7 @@ import SearchInput from '../../ui/SearchInput';
 import FilterButton from '../../ui/FilterButton';
 import GenerationDropdown from './GenerationDropdown';
 import PositionDropdown from './PositionDropdown';
-import useMemberFilters from '../../../hooks/useMemberFilters';
+import useMemberFilters from '../../../hooks/member/useMemberFilters';
 
 const Filters = ({
     activeFilter,

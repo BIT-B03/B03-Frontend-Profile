@@ -1,5 +1,5 @@
-import usePagedData from './project/usePagedData';
-import { sortMembers } from '../utils/members';
+import usePagedData from '../project/usePagedData';
+import { sortMembers } from '../../utils/members';
 
 export default function usePagedMembersData({
     fetchPage,

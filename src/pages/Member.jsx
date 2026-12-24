@@ -2,7 +2,7 @@
 import '../styles/index.css';
 import Navbar from '../components/layout/Navbar';
 import React, { useState } from 'react';
-import usePagedMembersData from '../hooks/usePagedMembersData';
+import usePagedMembersData from '../hooks/member/usePagedMembersData';
 import { getAllUsers } from '../api/user';
 import { motion, AnimatePresence } from 'framer-motion';
 import MemberCard from '../components/member/common/MemberCard';
