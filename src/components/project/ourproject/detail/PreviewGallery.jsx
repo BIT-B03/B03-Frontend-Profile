@@ -124,7 +124,7 @@ const PreviewGallery = ({ previews = [], title, description, showTitleAndDescrip
 
                     {safeDescription && (
                         <div
-                            className="tiptap-render text-pure-white/90 text-sm md:text-base leading-relaxed break-words"
+                            className="tiptap-render text-pure-white/90 text-body md:text-lead leading-relaxed break-words"
                             dangerouslySetInnerHTML={{ __html: safeDescription }}
                         />
                     )}

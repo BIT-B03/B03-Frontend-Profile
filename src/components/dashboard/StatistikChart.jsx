@@ -51,7 +51,7 @@ function DonutRing({ value, size = 92, stroke = 10, label, from = '#1F4C74', to 
 
 				<div className="absolute inset-0 grid place-items-center">
 					<div className="text-center">
-						<div className="text-pure-white font-bold text-lg leading-none">{Math.round(v)}%</div>
+						<div className="text-pure-white font-bold text-heading leading-none">{Math.round(v)}%</div>
 						<div className="text-micro text-muted-gray mt-1">complete</div>
 					</div>
 				</div>

@@ -44,7 +44,7 @@ const RegistrationSuccessContent = ({ onGoHome, email }) => {
         </span>
       </h1>
 
-      <p className="mt-5 sm:mt-6 mx-auto max-w-3xl text-base sm:text-xl leading-relaxed text-pure-white/80">
+      <p className="mt-5 sm:mt-6 mx-auto max-w-3xl text-lead sm:text-subtitle leading-relaxed text-pure-white/80">
         Thank you for joining us. Your account is currently being reviewed by our team to ensure the best experience.
         We’ll notify you via email as soon as everything is ready! Please check your email at{' '}
         <span className="bg-gradient-to-r from-brand-24e1c9 to-pure-white bg-clip-text text-transparent font-semibold">

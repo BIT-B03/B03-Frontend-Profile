@@ -178,7 +178,7 @@ export default function KickRequestCard({ request, onApproved }) {
                     <div className="flex-1 space-y-3">
                         <div className="flex flex-wrap items-start gap-3">
                             <div className="flex-1 min-w-[180px] space-y-1">
-                                <p className="text-lg font-semibold text-pure-white leading-tight">{request?.user_name || 'Unknown member'}</p>
+                                <p className="text-heading font-semibold text-pure-white leading-tight">{request?.user_name || 'Unknown member'}</p>
                                 <MetaItem icon={CalendarIcon}>{createdAt}</MetaItem>
                             </div>
                             <div className="flex-shrink-0">

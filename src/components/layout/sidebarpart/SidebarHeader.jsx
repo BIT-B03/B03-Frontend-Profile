@@ -20,7 +20,7 @@ export default function SidebarHeader({ isCollapsed, showMobileClose, onMobileCl
 
       {!isCollapsed && (
         <div>
-          <h2 className="text-base font-extrabold text-pure-white leading-none tracking-wide">BIT-B03</h2>
+          <h2 className="text-lead font-extrabold text-pure-white leading-none tracking-wide">BIT-B03</h2>
           <p className="text-[10px] text-brand-24e1c9/60 mt-0.5 tracking-widest uppercase">Navigation</p>
         </div>
       )}

@@ -72,7 +72,7 @@ function InsightCard({ icon, title, desc }) {
       </div>
       <div>
         <p className="text-sm font-semibold mb-1" style={{ color: 'rgba(255,255,255,0.85)' }}>{title}</p>
-        <p className="text-xs leading-relaxed" style={{ color: 'rgba(156,163,175,0.7)' }}>{desc}</p>
+        <p className="text-caption leading-relaxed" style={{ color: 'rgba(156,163,175,0.7)' }}>{desc}</p>
       </div>
     </div>
   );
@@ -126,7 +126,7 @@ export default function DashboardNoContent() {
           Belum ada Statistik
         </h3>
         <p
-          className="text-sm max-w-xs leading-relaxed"
+          className="text-body max-w-xs leading-relaxed"
           style={{ color: 'rgba(156,163,175,0.8)' }}
         >
           Data statistik untuk akun ini masih kosong. Statistik akan muncul setelah ada aktivitas tercatat.

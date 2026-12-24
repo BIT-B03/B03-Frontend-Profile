@@ -140,7 +140,7 @@ export default function Navbar({
 
           <div className="flex items-center gap-2 sm:gap-3 ml-auto flex-wrap justify-end">
             {rightCtaText ? (
-              <span className="inline-flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-1 text-xs sm:text-sm md:text-base text-pure-white/90 leading-tight text-right">
+              <span className="inline-flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-1 text-caption sm:text-body md:text-lead text-pure-white/90 leading-tight text-right">
                 <span className="whitespace-normal">{rightCtaText}</span>
                 <a
                   href={rightCtaHref}

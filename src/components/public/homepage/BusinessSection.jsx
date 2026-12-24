@@ -14,7 +14,7 @@ export default function BusinessSection() {
         </div>
 
         {/* heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5 sm:whitespace-nowrap">
+        <h2 className="text-display sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5 sm:whitespace-nowrap">
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-300">
             Business Incubation
           </span>
@@ -24,7 +24,7 @@ export default function BusinessSection() {
         </h2>
 
         {/* description */}
-        <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-400 text-lead sm:text-heading max-w-2xl mx-auto leading-relaxed">
           A community of developers, students, and educators working together to explore new
           opportunities for innovation. We believe in the process as much as the product.
         </p>

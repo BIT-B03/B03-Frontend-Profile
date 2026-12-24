@@ -50,7 +50,7 @@ export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="text-gray-400 hover:text-white transition text-xl leading-none disabled:opacity-40"
+                className="text-gray-400 hover:text-white transition text-subtitle leading-none disabled:opacity-40"
                 aria-label="Close"
               >
                 ×

@@ -56,7 +56,7 @@ const MemberCard = ({ member }) => {
 
                         {/* Content */}
                         <div className="absolute left-4 right-4 bottom-4 z-30">
-                            <h3 className="text-pure-white font-semibold text-lg leading-tight drop-shadow-md">
+                            <h3 className="text-pure-white font-semibold text-heading leading-tight drop-shadow-md">
                                 {member.name}
                             </h3>
                             <p className="text-muted-gray text-sm mt-0.5">{displayPosition}</p>

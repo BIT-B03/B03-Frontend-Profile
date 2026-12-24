@@ -49,7 +49,7 @@ export default function SettingsCard({
         </div>
       </div>
       {description ? (
-        <p className="text-sm leading-relaxed text-muted-gray/90">{description}</p>
+        <p className="text-body leading-relaxed text-muted-gray/90">{description}</p>
       ) : null}
 
       <div className="mt-8 space-y-3">

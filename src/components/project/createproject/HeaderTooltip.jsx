@@ -53,7 +53,7 @@ export default function HeaderTooltip({
                                     } ${!editorReady ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                     {item.icon ? (
-                                        <span className="text-base leading-none">
+                                        <span className="text-lead leading-none">
                                             <item.icon />
                                         </span>
                                     ) : (

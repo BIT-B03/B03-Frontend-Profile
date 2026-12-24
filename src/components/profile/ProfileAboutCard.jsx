@@ -24,7 +24,7 @@ const ProfileAboutCard = ({
           )
         }
       />
-      <p className="text-sm text-pure-white leading-relaxed whitespace-pre-line">
+      <p className="text-body text-pure-white leading-relaxed whitespace-pre-line">
         {profile?.description ||
           <span className="italic text-pure-white/50">No description yet.</span>}
       </p>

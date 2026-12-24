@@ -11,7 +11,7 @@ export default function FeatureCard({ icon, title, description }) {
       
       <div className="flex-1 pr-14">
         <h4 className="font-semibold text-white text-base mb-2">{title}</h4>
-        <p className="text-xs text-slate-300/80 leading-relaxed">
+        <p className="text-caption text-slate-300/80 leading-relaxed">
           {description}
         </p>
       </div>

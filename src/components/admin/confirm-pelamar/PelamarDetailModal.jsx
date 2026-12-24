@@ -135,7 +135,7 @@ export default function PelamarDetailModal({ isOpen, onClose, pelamar, onConfirm
 
                                     {/* Info */}
                                     <div className="space-y-1.5 min-w-0">
-                                        <p className="text-lg font-bold text-pure-white leading-tight">
+                                        <p className="text-heading font-bold text-pure-white leading-tight">
                                             {displayData?.name}
                                         </p>
                                         {displayData?.email && (

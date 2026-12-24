@@ -54,7 +54,7 @@ export default function AboutHeroSection() {
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-lead sm:text-heading md:text-subtitle text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
            We are a community where people connect, share and build together, with a focus on making ideas useful and impactful. By working together and thinking creatively.
           </p>
         </div>

@@ -26,7 +26,7 @@ export default function KickRequestDetails({
                 >
                     <div className="space-y-2">
                         <p className="text-sm font-semibold text-pure-white">Reason for Removal</p>
-                        <p className="text-sm text-muted-gray leading-relaxed">
+                        <p className="text-body text-muted-gray leading-relaxed">
                             {reason || 'No reason provided'}
                         </p>
                     </div>

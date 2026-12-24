@@ -55,7 +55,7 @@ const StatItem = ({ label, value, icon: Icon, iconColor, accent, border, iconBg 
         <Icon size={15} style={{ color: iconColor }} />
       </span>
     </div>
-    <div className="text-2xl font-bold text-pure-white leading-none">{value}</div>
+    <div className="text-title font-bold text-pure-white leading-none">{value}</div>
   </div>
 );
 

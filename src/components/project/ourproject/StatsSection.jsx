@@ -91,7 +91,7 @@ export default function StatsSection({ stats = { total: 0, progress: 0, complete
 
               {/* label + number */}
               <div className="flex flex-col gap-0.5">
-                <p className="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors duration-200 leading-tight">
+                <p className="text-body font-semibold text-gray-300 group-hover:text-white transition-colors duration-200 leading-tight">
                   {label.charAt(0) + label.slice(1).toLowerCase()}
                 </p>
                 <p

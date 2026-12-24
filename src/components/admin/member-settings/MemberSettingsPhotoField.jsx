@@ -88,7 +88,7 @@ export default function MemberSettingsPhotoField({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm sm:text-base text-muted-gray leading-relaxed">
+                        <p className="text-body sm:text-lead text-muted-gray leading-relaxed">
                             This photo will be displayed on the community members' page.
                         </p>
 
