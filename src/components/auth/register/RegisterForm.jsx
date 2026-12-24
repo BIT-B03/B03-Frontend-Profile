@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Register } from '../../api/auth';
+import { Register } from '../../../api/auth';
 import FormCv from './FormCv';
-import { MarkRegistrationSuccess } from '../../utils/registrationSuccessGate';
-import PasswordInput from '../ui/PasswordInput';
+import { MarkRegistrationSuccess } from '../../../utils/registrationSuccessGate';
+import PasswordInput from '../../ui/PasswordInput';
 
 const RegisterForm = () => {
   const navigate = useNavigate();

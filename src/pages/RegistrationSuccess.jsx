@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import RegistrationSuccessContent from '../components/register/RegistrationSuccessContent';
+import RegistrationSuccessContent from '../components/auth/register/RegistrationSuccessContent';
 import {
   CanAccessRegistrationSuccess,
   ClearRegistrationSuccess,
