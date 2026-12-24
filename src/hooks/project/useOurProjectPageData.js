@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import useDebouncedValue from './public/useDebouncedValue';
+import useDebouncedValue from '../public/useDebouncedValue';
 import usePagedProjectsData from './usePagedProjectsData';
-import useQueryPagination from './public/useQueryPagination';
-import { getPublicProjectStats, getPublicProjects } from '../api/project';
+import useQueryPagination from '../public/useQueryPagination';
+import { getPublicProjectStats, getPublicProjects } from '../../api/project';
 
 export default function useOurProjectPageData({ itemsPerPage = 12, debounceMs = 500 } = {}) {
     const [activeFilter, setActiveFilter] = useState('all');

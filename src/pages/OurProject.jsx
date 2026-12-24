@@ -7,7 +7,7 @@ import StatsSection from '../components/project/ourproject/StatsSection'
 import FilterSearch from '../components/project/ourproject/FilterSearch'
 import ProjectsGrid from '../components/project/ourproject/ProjectsGrid'
 import Pagination from '../components/ui/Pagination'
-import useOurProjectPageData from '../hooks/useOurProjectPageData'
+import useOurProjectPageData from '../hooks/project/useOurProjectPageData'
 
 export default function OurProject() {
   const navigate = useNavigate()

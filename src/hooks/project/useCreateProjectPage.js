@@ -3,10 +3,10 @@ import {
   deleteProject,
   getInvitedProjects,
   getProjectsByCreator,
-} from '../api/project';
-import { getAllUsers } from '../api/user';
-import { normalizeProject } from '../utils/projectTransform';
-import { useAuth } from '../context/AuthContext';
+} from '../../api/project';
+import { getAllUsers } from '../../api/user';
+import { normalizeProject } from '../../utils/projectTransform';
+import { useAuth } from '../../context/AuthContext';
 
 export default function useCreateProjectPage({ navigate }) {
   const { user, updateUser } = useAuth();

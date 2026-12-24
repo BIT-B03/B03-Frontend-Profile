@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import HeaderTooltip from '../components/project/createproject/HeaderTooltip';
 import ContentDeskripsi from '../components/project/createproject/ContentDeskripsi';
-import useEditProjectDescription from '../hooks/useEditProjectDescription';
+import useEditProjectDescription from '../hooks/project/useEditProjectDescription';
 
 export default function EditProjectDescription() {
     const { projectHashedId } = useParams();

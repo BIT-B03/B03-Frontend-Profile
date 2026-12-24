@@ -6,7 +6,7 @@ import CreateProjectModal from '../components/project/createproject/CreateProjec
 import AddDescriptionPromptModal from '../components/project/createproject/AddDescriptionPromptModal';
 import DeleteConfirmModal from '../components/project/createproject/DeleteConfirmModal';
 import EditProjectModal from '../components/project/createproject/EditProjectModal';
-import useCreateProjectPage from '../hooks/useCreateProjectPage';
+import useCreateProjectPage from '../hooks/project/useCreateProjectPage';
 
 export default function CreateProject() {
   const navigate = useNavigate();

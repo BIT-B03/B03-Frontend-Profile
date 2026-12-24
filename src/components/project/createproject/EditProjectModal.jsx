@@ -7,7 +7,7 @@ import {
   getAvatarImageUrl,
 } from '../../../api/assetUrl'
 import ImageCropModal from '../../ui/ImageCropModal'
-import useEditProjectModal from '../../../hooks/useEditProjectModal'
+import useEditProjectModal from '../../../hooks/project/useEditProjectModal'
 import ContributorSelect from './ContributorSelect'
 import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'
 import { INPUT_CLASS, STATUS_OPTIONS } from '../../../constants/createProject/constants'

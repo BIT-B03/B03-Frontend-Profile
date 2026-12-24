@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createProject } from '../api/project';
-import { getAllUsers } from '../api/user';
-import { buildObjectUrl } from '../utils/createProjectModal';
+import { createProject } from '../../api/project';
+import { getAllUsers } from '../../api/user';
+import { buildObjectUrl } from '../../utils/createProjectModal';
 import useImageCropQueue from './useImageCropQueue';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 
 export default function useCreateProjectForm({ isOpen, onClose, onSuccess }) {
   const { user } = useAuth();

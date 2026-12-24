@@ -5,7 +5,7 @@ import ImageCropModal from '../../ui/ImageCropModal'
 import ContributorSelect from './ContributorSelect'
 import { Field, PreviewPicker, ThumbnailPicker } from './FormPieces'
 import { INPUT_CLASS, STATUS_OPTIONS } from '../../../constants/createProject/constants'
-import useCreateProjectForm from '../../../hooks/useCreateProjectForm'
+import useCreateProjectForm from '../../../hooks/project/useCreateProjectForm'
 
 export default function CreateProjectModal({ isOpen, onClose, onSuccess }) {
   const {

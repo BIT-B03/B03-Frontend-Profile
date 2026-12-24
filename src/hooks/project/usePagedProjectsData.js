@@ -1,5 +1,5 @@
-import usePagedData from './project/usePagedData';
-import { getProjectStatusMeta } from '../utils/projectStatus';
+import usePagedData from './usePagedData';
+import { getProjectStatusMeta } from '../../utils/projectStatus';
 
 export default function usePagedProjectsData({
     fetchPage,
