@@ -13,10 +13,10 @@
 | P0 | Perbaikan aman tanpa ubah perilaku | **selesai 2026-12-15** |
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
 | P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **selesai 2026-12-23** (testing retry 3 PASS) |
-| P3 | Infrastruktur (Vitest, CI, formatter) | implementasi selesai — menunggu testing |
+| P3 | Infrastruktur (Vitest, CI, formatter) | **selesai 2026-12-24** (testing PASS) |
 | P4 | Kosmetik (rename, typo route, token tipografi) | belum |
 
-**Fase aktif:** P3 — Infrastruktur (implementasi selesai; menunggu testing).
+**Fase aktif:** — (P3 selesai; berikutnya P4 — Kosmetik, belum dimulai).
 **Terakhir diupdate:** 2026-12-24.
 
 ## 2. Roadmap
@@ -64,6 +64,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - [x] CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR (Node 22 + cache npm)
 - [x] Formatter: tanpa formatter (Q2; alasan di §3 Keputusan)
 - Bukti implementasi 2026-12-24: `npm test` 14 file / 112 test lulus; `npm run lint` 0 error 0 warning; `npm run build` sukses; uji negatif lokal lint/test/build exit non-zero lalu revert hijau.
+- Bukti testing 2026-12-24 (PASS): `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses (852 modules); CI run `51491456219` & `51492414809` hijau, merah terbukti untuk lint (`51491645106`), test (`51491911885`), build (`51492244289`) lalu revert; draft PR #72 (`setupv2` → `main`) tetap draft, tidak di-merge; CDT N/A (tidak ada perubahan UI/route). Detail: `.idea/work/phase-3-infrastructure/04-test-result.md`.
 - **Selesai bila:** PR gagal otomatis bila lint/test/build merah; ≥1 test per util publik.
 
 ### P4 — Kosmetik
@@ -119,4 +120,4 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - Detail member publik (`/people/:id`) menampilkan email user (`userPublic` response / UI).
 - A11y console: login/reset/register — "No label associated with a form field", field tanpa `id`/`name` (register 5 + 4), register kurang autocomplete.
 - Belum diuji (menghindari mutasi data): create/edit project, upload avatar/CV, register baru, forgot-password kirim email (SMTP), aksi kick/confirm applicant, reset password.
-- P3: Vitest + 14 file unit test (`npm test`, 112 test); CI `.github/workflows/ci.yml` (Node 22 + cache npm; `npm ci` → lint → test → build); formatter diputuskan tidak dipakai (Q2).
+- P3: Vitest + 14 file unit test (`npm test`, 112 test); CI `.github/workflows/ci.yml` (Node 22 + cache npm; `npm ci` → lint → test → build); formatter diputuskan tidak dipakai (Q2); draft PR #72 (`setupv2` → `main`) terbuka, belum di-merge.
