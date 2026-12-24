@@ -14,9 +14,9 @@
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
 | P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **selesai 2026-12-23** (testing retry 3 PASS) |
 | P3 | Infrastruktur (Vitest, CI, formatter) | **selesai 2026-12-24** (testing PASS) |
-| P4 | Kosmetik (rename, typo route, token tipografi) | **selesai implementasi 2026-12-24 (menunggu testing)** |
+| P4 | Kosmetik (rename, typo route, token tipografi) | **selesai 2026-12-24** (testing PASS) |
 
-**Fase aktif:** P4 — Kosmetik, menunggu testing (implementasi C01–C34 selesai 2026-12-24).
+**Fase aktif:** — (P0–P4 selesai; draft PR #72 `setupv2` → `main` belum di-merge).
 **Terakhir diupdate:** 2026-12-24.
 
 ## 2. Roadmap
@@ -75,7 +75,8 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - [x] Hapus `QueryClientProvider` + uninstall `@tanstack/react-query`
 - [x] Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`); inline `fontSize` `SidebarMenu` dipertahankan (Q9 A)
 - [x] `index.html`: favicon `type="image/webp"`; `public/vite.svg` tidak ada (N/A)
-- Bukti implementasi 2026-12-24: C01–C34 commit di `setupv2`; `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses.
+- Bukti implementasi 2026-12-24: C01–C36 commit di `setupv2`; `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses.
+- Bukti testing 2026-12-24 (PASS): CDT mobile 390x844 semua route §2 lulus (redirect `/registration-succes` → `/error` 404, guard 401/403, filter, pagination, sidebar, modal, logout, token tipografi, 0 console error/warning/overflow); retest setelah folder kosong dihapus: `NO_EMPTY_DIRS_IN_SRC`, lint 0, test 14/112 lulus, build 806 modules; commit docs `202251b` + vite proxy `9714e83` pushed `ef12741..9714e83`; CI PR #72 hijau (35s), Vercel pass, draft tanpa merge. Detail: `.idea/report/phase-4-cosmetic.md`, `.idea/work/phase-4-cosmetic/04-test-result.md`.
 - **Selesai bila:** tidak ada nama file/folder/route yang menyimpang; token tipografi dipakai di file baru.
 
 ## 3. Keputusan
