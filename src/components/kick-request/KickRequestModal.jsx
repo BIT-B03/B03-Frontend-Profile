@@ -1,5 +1,5 @@
 import React from 'react';
-import BlurFrame, { CloseButton } from '../common/BlurFrame';
+import BlurFrame, { CloseButton } from '../ui/BlurFrame';
 
 export default function KickRequestModal({
     isOpen,

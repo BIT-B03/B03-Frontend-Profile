@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import AvatarStack from '../common/AvatarStack';
+import AvatarStack from '../ui/AvatarStack';
 
 const safeNumber = (v) => {
 	const n = Number(v);

@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import ImageWithSkeleton from '../member/common/ImageWithSkeleton';
-import ImageCropModal from '../common/ImageCropModal';
+import ImageCropModal from '../ui/ImageCropModal';
 
 export default function MemberSettingsPhotoField({
     src,

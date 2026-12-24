@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CloseButton } from '../common/BlurFrame';
+import { CloseButton } from '../ui/BlurFrame';
 import { getAdminPelamarDetail, getAdminPelamarCV } from '../../api/admin';
 
 function formatDate(dateStr) {

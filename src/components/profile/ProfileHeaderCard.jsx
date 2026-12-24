@@ -1,5 +1,5 @@
 import React from 'react';
-import BlurFrame, { CloseButton } from '../common/BlurFrame';
+import BlurFrame, { CloseButton } from '../ui/BlurFrame';
 import { Card, EditTrigger, Field, SectionActions, SectionHead, inputCls } from './ProfileUI';
 
 const ProfileHeaderCard = ({

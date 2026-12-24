@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import BlurFrame, { CloseButton } from '../common/BlurFrame';
+import BlurFrame, { CloseButton } from '../ui/BlurFrame';
 import MemberSettingsProfileCard from './MemberSettingsProfileCard';
 import MemberSettingsFields from './MemberSettingsFields';
 import {
