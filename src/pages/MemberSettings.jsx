@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import EmptyState from '../components/ui/EmptyState';
 import MemberFilters from '../components/member/common/MemberFilters';
-import MemberSettingsMemberCard from '../components/member-settings/MemberSettingsMemberCard';
-import MemberSettingsModal from '../components/member-settings/MemberSettingsModal';
+import MemberSettingsMemberCard from '../components/admin/member-settings/MemberSettingsMemberCard';
+import MemberSettingsModal from '../components/admin/member-settings/MemberSettingsModal';
 import Pagination from '../components/ui/Pagination';
 import useQueryPagination from '../hooks/useQueryPagination';
 import usePagedMembersData from '../hooks/usePagedMembersData';

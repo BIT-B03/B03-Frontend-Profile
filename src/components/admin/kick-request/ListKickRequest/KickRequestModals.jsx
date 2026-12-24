@@ -1,5 +1,5 @@
 import React from 'react';
-import BlurFrame from '../../ui/BlurFrame';
+import BlurFrame from '../../../ui/BlurFrame';
 
 export function KickRequestApprovalModal({
     open,

@@ -1,6 +1,6 @@
 import React from 'react';
-import KickRequestCard from '../components/kick-request/ListKickRequest/KickRequestCard';
-import KickRequestHero from '../components/kick-request/ListKickRequest/KickRequestHero';
+import KickRequestCard from '../components/admin/kick-request/ListKickRequest/KickRequestCard';
+import KickRequestHero from '../components/admin/kick-request/ListKickRequest/KickRequestHero';
 import useKickRequestsData from '../hooks/useKickRequestsData';
 
 export default function KickRequests() {

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { getAvatarImageUrl } from '../../api/assetUrl';
+import { getAvatarImageUrl } from '../../../api/assetUrl';
 
 export default function MemberSettingsProfileCard({ member, profile, profileLoading, profileError }) {
     const displayName = profile?.name || member?.name || 'Selected member';

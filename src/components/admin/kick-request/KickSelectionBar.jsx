@@ -1,7 +1,7 @@
  
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useSelectionLabel } from '../../hooks/useSelectionKick';
+import { useSelectionLabel } from '../../../hooks/useSelectionKick';
 
 export default function KickSelectionBar({ count, onCancel, onConfirm }) {
     const label = useSelectionLabel(count);

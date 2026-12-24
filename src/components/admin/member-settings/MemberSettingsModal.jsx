@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import BlurFrame, { CloseButton } from '../ui/BlurFrame';
+import BlurFrame, { CloseButton } from '../../ui/BlurFrame';
 import MemberSettingsProfileCard from './MemberSettingsProfileCard';
 import MemberSettingsFields from './MemberSettingsFields';
 import {
@@ -7,8 +7,8 @@ import {
     editMemberDisplay,
     getAdminMemberDetail,
     uploadMemberDisplay,
-} from '../../api/admin';
-import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../api/assetUrl';
+} from '../../../api/admin';
+import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../../api/assetUrl';
 
 export default function MemberSettingsModal({ isOpen, member, formState, onChange, onClose, onSave, isSaving, onMemberPatched }) {
     const [profile, setProfile] = useState(null);

@@ -6,9 +6,9 @@ import usePagedMembersData from '../hooks/usePagedMembersData';
 import { getAdminMembers } from '../api/admin';
 import useSelection from '../hooks/useSelectionKick';
 import MemberFilters from '../components/member/common/MemberFilters';
-import KickMemberCard from '../components/kick-request/KickMemberCard';
-import KickSelectionBar from '../components/kick-request/KickSelectionBar';
-import KickRequestModal from '../components/kick-request/KickRequestModal';
+import KickMemberCard from '../components/admin/kick-request/KickMemberCard';
+import KickSelectionBar from '../components/admin/kick-request/KickSelectionBar';
+import KickRequestModal from '../components/admin/kick-request/KickRequestModal';
 import { useKickRequestModal } from '../hooks/useKickRequestModal';
 import useKickRequestsData from '../hooks/useKickRequestsData';
 

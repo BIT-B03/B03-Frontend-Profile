@@ -2,10 +2,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import KickRequestStatusBadge from './KickRequestStatusBadge';
-import useKickRequestCardMeta from '../../../hooks/useKickRequestCardMeta';
+import useKickRequestCardMeta from '../../../../hooks/useKickRequestCardMeta';
 import { KickRequestApprovalModal, KickRequestRejectModal } from './KickRequestModals';
 import KickRequestDetails from './KickRequestDetails';
-import { approveKickRequest, rejectKickRequest } from '../../../api/admin';
+import { approveKickRequest, rejectKickRequest } from '../../../../api/admin';
 
 const chevronDownIcon = '/svg/icon-chevron-down.svg';
 

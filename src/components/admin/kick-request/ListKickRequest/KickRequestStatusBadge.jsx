@@ -1,5 +1,5 @@
 import React from 'react';
-import onProgressIcon from '../../../assets/onprogres.svg';
+import onProgressIcon from '../../../../assets/onprogres.svg';
 
 const STATUS_STYLES = {
     pending: {
