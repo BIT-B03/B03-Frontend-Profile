@@ -1,13 +1,13 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import Navbar from '../components/layout/Navbar'
-import Footer from '../components/layout/Footer'
-import GlowSvg from '../assets/glow.svg'
-import StatsSection from '../components/project/ourproject/StatsSection'
-import FilterSearch from '../components/project/ourproject/FilterSearch'
-import ProjectsGrid from '../components/project/ourproject/ProjectsGrid'
-import Pagination from '../components/ui/Pagination'
-import useOurProjectPageData from '../hooks/project/useOurProjectPageData'
+import Navbar from '../../components/layout/Navbar'
+import Footer from '../../components/layout/Footer'
+import GlowSvg from '../../assets/glow.svg'
+import StatsSection from '../../components/project/ourproject/StatsSection'
+import FilterSearch from '../../components/project/ourproject/FilterSearch'
+import ProjectsGrid from '../../components/project/ourproject/ProjectsGrid'
+import Pagination from '../../components/ui/Pagination'
+import useOurProjectPageData from '../../hooks/project/useOurProjectPageData'
 
 export default function OurProject() {
   const navigate = useNavigate()

@@ -1,8 +1,8 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import ProjectDetailView from '../components/project/ourproject/detail/ProjectDetailView';
-import useProjectDetail from '../hooks/project/useProjectDetail';
-import { getProjectDetail } from '../api/project';
+import ProjectDetailView from '../../components/project/ourproject/detail/ProjectDetailView';
+import useProjectDetail from '../../hooks/project/useProjectDetail';
+import { getProjectDetail } from '../../api/project';
 
 export default function DetailProjectCreate() {
     const { projectHashedId } = useParams();

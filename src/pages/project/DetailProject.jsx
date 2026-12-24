@@ -1,11 +1,11 @@
-import '../styles/index.css';
+import '../../styles/index.css';
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import Navbar from '../components/layout/Navbar';
-import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import ProjectDetailView from '../components/project/ourproject/detail/ProjectDetailView';
-import useProjectDetail from '../hooks/project/useProjectDetail';
-import { getProjectPublicData } from '../api/project';
+import Navbar from '../../components/layout/Navbar';
+import BackgroundLayout from '../../components/layout/GuestMemberBackground';
+import ProjectDetailView from '../../components/project/ourproject/detail/ProjectDetailView';
+import useProjectDetail from '../../hooks/project/useProjectDetail';
+import { getProjectPublicData } from '../../api/project';
 
 function DetailProject() {
     const navItems = [
