@@ -7,7 +7,7 @@ import Pagination from '../components/ui/Pagination';
 import useQueryPagination from '../hooks/public/useQueryPagination';
 import usePagedMembersData from '../hooks/member/usePagedMembersData';
 import { getAdminMembers } from '../api/admin';
-import { useMemberSettingsUpdate } from '../hooks/useMemberSettingsUpdate';
+import { useMemberSettingsUpdate } from '../hooks/admin/useMemberSettingsUpdate';
 
 export default function MemberSettings() {
     const [activeMember, setActiveMember] = useState(null);

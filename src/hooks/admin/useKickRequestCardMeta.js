@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { getAvatarImageUrl } from '../api/assetUrl';
-import { useAuth } from '../context/AuthContext';
+import { getAvatarImageUrl } from '../../api/assetUrl';
+import { useAuth } from '../../context/AuthContext';
 
 const parseApprovedBy = (value) => {
     if (Array.isArray(value)) return value;

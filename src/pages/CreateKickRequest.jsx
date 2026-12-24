@@ -4,13 +4,13 @@ import Pagination from '../components/ui/Pagination';
 import useQueryPagination from '../hooks/public/useQueryPagination';
 import usePagedMembersData from '../hooks/member/usePagedMembersData';
 import { getAdminMembers } from '../api/admin';
-import useSelection from '../hooks/useSelectionKick';
+import useSelection from '../hooks/admin/useSelectionKick';
 import MemberFilters from '../components/member/common/MemberFilters';
 import KickMemberCard from '../components/admin/kick-request/KickMemberCard';
 import KickSelectionBar from '../components/admin/kick-request/KickSelectionBar';
 import KickRequestModal from '../components/admin/kick-request/KickRequestModal';
-import { useKickRequestModal } from '../hooks/useKickRequestModal';
-import useKickRequestsData from '../hooks/useKickRequestsData';
+import { useKickRequestModal } from '../hooks/admin/useKickRequestModal';
+import useKickRequestsData from '../hooks/admin/useKickRequestsData';
 
 export default function CreateKickRequest() {
     const [activeFilter, setActiveFilter] = useState('all');

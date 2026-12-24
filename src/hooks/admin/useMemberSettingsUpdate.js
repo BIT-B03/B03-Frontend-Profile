@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { updateAdminMember } from '../api/admin';
+import { updateAdminMember } from '../../api/admin';
 
 // Hook to handle updating member's role/position/generation for the Member Settings page
 export function useMemberSettingsUpdate({ onSuccess } = {}) {
