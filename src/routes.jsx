@@ -4,7 +4,7 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import App from './pages/app.jsx';
+import App from './pages/App.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import DetailMember from './pages/DetailMember.jsx';
 import Member from './pages/Member.jsx';
