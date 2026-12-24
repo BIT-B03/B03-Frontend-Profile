@@ -130,13 +130,13 @@ text-subtitle md:text-title
 
 ---
 
-## 8. Checklist
+## 8. Syarat Tipografi
 
-- [ ] Tidak ada `fontSize` px inline baru untuk teks (SVG/dinamis dikecualikan).
-- [ ] Tidak ada ukuran arbitrary `text-[…px]` baru.
-- [ ] Ukuran dipilih dari tabel token (setelah token ditambahkan di P4).
-- [ ] Responsive memakai ramp token, bukan px baru.
-- [ ] Migrasi `text-sm/xs` dilakukan per file saat disentuh, bukan rename massal.
+- Jangan menambah `fontSize` px inline baru untuk teks (SVG/dinamis dikecualikan).
+- Jangan menambah ukuran arbitrary `text-[…px]` baru.
+- Pilih ukuran dari tabel token.
+- Gunakan ramp token untuk responsive, bukan px baru.
+- Lakukan migrasi `text-sm/xs` per file saat disentuh, bukan rename massal.
 
 Grep verifikasi (tool `grep`, bukan shell):
 

@@ -213,13 +213,15 @@ fase di `.idea/phases/`.
 
 ---
 
-## 10. Compliance Checklist
+## 10. Syarat Kepatuhan Wajib
 
-- [ ] File baru berada di folder sesuai §6.
-- [ ] Tidak ada impor mundur antar layer (§4).
-- [ ] `utils/` bebas React dan HTTP.
-- [ ] `api/` bebas React/komponen/hook.
-- [ ] `components/ui/` tidak mengimpor domain.
-- [ ] Routing hanya di `routes.jsx`.
-- [ ] Tidak membuat folder kosong/`.gitkeep`.
-- [ ] Nama file mengikuti §5.
+Setiap perubahan struktur wajib memenuhi:
+
+- File baru ditempatkan di folder sesuai §6.
+- Tidak ada impor mundur antar layer (§4).
+- `utils/` tetap bebas React dan HTTP.
+- `api/` tetap bebas React/komponen/hook.
+- `components/ui/` tidak mengimpor domain.
+- Routing hanya di `routes.jsx`.
+- Tidak membuat folder kosong atau `.gitkeep`.
+- Nama file mengikuti §5.

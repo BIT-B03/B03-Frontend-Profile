@@ -142,12 +142,12 @@ langsung di 7 page (`ConfirmPelamar.jsx:50`, `CreateKickRequest.jsx:68`,
 
 ---
 
-## Checklist
+## Syarat Komposisi Halaman
 
-- [ ] File halaman ≤100 baris (data) / ≤200 baris (form).
-- [ ] Tidak ada definisi komponen di file halaman.
-- [ ] Tidak ada pure function/konstanta data panjang di file halaman.
-- [ ] Tidak ada `fetch`/browser API langsung.
-- [ ] Section besar berada di `components/<domain>/`.
-- [ ] Loading/empty/error memakai komponen, bukan markup inline panjang.
-- [ ] Satu `h1` per halaman.
+- Jaga file halaman ≤100 baris (data) / ≤200 baris (form).
+- Jangan mendefinisikan komponen di file halaman.
+- Jangan menaruh pure function/konstanta data panjang di file halaman.
+- Jangan memanggil `fetch`/browser API langsung.
+- Tempatkan section besar di `components/<domain>/`.
+- Gunakan komponen untuk loading/empty/error, bukan markup inline panjang.
+- Sediakan satu `h1` per halaman.

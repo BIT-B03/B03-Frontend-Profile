@@ -2,7 +2,7 @@
 
 > **Trigger:** baca saat memulai fitur/perubahan, menulis kode data, menyiapkan
 > commit, atau uji manual. Ini satu-satunya sumber alur fitur, aturan
-> rekonsiliasi brief↔backend, konvensi test, dan checklist commit.
+> rekonsiliasi brief↔backend, konvensi test, dan syarat commit.
 
 ---
 
@@ -152,7 +152,7 @@ tanpa persetujuan.
 
 ---
 
-## 5. Checklist Uji Manual
+## 5. Panduan Uji Manual
 
 Jalankan `npm run dev`, lalu cek yang relevan dengan perubahan:
 
@@ -170,34 +170,34 @@ Catat hasil di deskripsi commit/PR bila ada yang belum teruji. Jangan klaim
 
 ---
 
-## 6. Checklist Aksesibilitas
+## 6. Syarat Aksesibilitas
 
-- [ ] Satu `h1` per halaman.
-- [ ] `aria-label` untuk kontrol ikon.
-- [ ] `alt` untuk gambar (deskriptif; `alt=""` untuk dekoratif).
-- [ ] Input form punya `label`.
-- [ ] Elemen interaktif memakai `button`/`a`, bukan `div onClick`.
-- [ ] Fokus keyboard terlihat; jangan hapus `outline` tanpa pengganti.
-- [ ] `title` + meta description halaman diatur di `index.html`/route.
-- [ ] Bahasa dokumen sesuai UI (`index.html` `lang="id"`).
+- Sediakan satu `h1` per halaman.
+- Beri `aria-label` untuk kontrol ikon.
+- Beri `alt` untuk gambar (deskriptif; `alt=""` untuk dekoratif).
+- Pasang `label` pada setiap input form.
+- Gunakan `button`/`a` untuk elemen interaktif, bukan `div onClick`.
+- Pastikan fokus keyboard terlihat; jangan hapus `outline` tanpa pengganti.
+- Atur `title` + meta description halaman di `index.html`/route.
+- Sesuaikan bahasa dokumen dengan UI (`index.html` `lang="id"`).
 
 ---
 
-## 7. Checklist Commit
+## 7. Syarat Commit
 
-- [ ] `npm run lint` 0 error (warning dipertanggungjawabkan).
-- [ ] `npm test` lulus.
-- [ ] `npm run build` sukses.
-- [ ] Tidak ada `console.log` dan kode mati.
-- [ ] File baru berada di lokasi target (`structure.md`); page memenuhi ambang
-      `page-composition.md`.
-- [ ] Tidak ada keranjang `text-sm/xs` baru sebagai peran (lihat `typography.md`).
-- [ ] Gap kebutuhan↔backend yang relevan sudah diputuskan/ditandai.
-- [ ] Halaman tersentuh diuji manual atau dicatat belum teruji.
-- [ ] Tidak commit `dist/`, `node_modules/`, `.env*` (kecuali `.env.production`),
-      `.idea/`, `.vercel/`, `.opencode`.
-- [ ] `ai-context/progress.md` diperbarui bila menyelesaikan item roadmap atau
-      menemukan utang baru.
+- `npm run lint` wajib 0 error (warning dipertanggungjawabkan).
+- `npm test` wajib lulus.
+- `npm run build` wajib sukses.
+- Jangan commit `console.log` atau kode mati.
+- Tempatkan file baru di lokasi target (`structure.md`); page wajib memenuhi ambang
+  `page-composition.md`.
+- Jangan menambah `text-sm/xs` baru sebagai peran (lihat `typography.md`).
+- Putuskan/tandai gap kebutuhan↔backend yang relevan.
+- Uji manual halaman tersentuh atau catat belum teruji.
+- Jangan commit `dist/`, `node_modules/`, `.env*` (kecuali `.env.production`),
+  `.idea/`, `.vercel/`, `.opencode`.
+- Perbarui `ai-context/progress.md` bila menyelesaikan item roadmap atau
+  menemukan utang baru.
 
 Format pesan: `<prefix>: <ringkasan>` — `feat:`, `fix:`, `refactor:`, `docs:`,
 `chore:`. Satu langkah refactor = satu commit; jangan campur rename massal dengan

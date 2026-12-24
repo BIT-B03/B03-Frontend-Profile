@@ -129,13 +129,15 @@ Pisahkan tiap grup dengan satu baris kosong.
 | `docs/AUTHENTICATION.md` | Saat menyentuh alur auth (dokumen kontrak dari backend) |
 | `.idea/big-refactor.md` | Rencana detail P0–P4. **Lokal, gitignored, bukan aturan** |
 
-## Quick Checklist (sebelum selesai)
+## Syarat Wajib Sebelum Selesai
 
-- [ ] Endpoint dipanggil lewat `src/api/api.js`, bukan `fetch`/axios langsung.
-- [ ] File baru di lokasi target (`structure.md`); tidak ada impor mundur.
-- [ ] Page tetap tipis; logika di hook/utils/components.
-- [ ] Tidak ada `console.log`, kode mati, atau inline style non-dinamis.
-- [ ] Satu `h1`, `alt`, `aria-label`, `label` form terpenuhi.
-- [ ] `npm run lint` 0 error; `npm run build` sukses.
-- [ ] Halaman tersentuh diuji manual (atau dicatat sebagai belum teruji).
-- [ ] `ai-context/progress.md` diperbarui bila menyelesaikan item roadmap/menemukan utang.
+Setiap perubahan wajib memenuhi syarat berikut sebelum dinyatakan selesai:
+
+- Panggil endpoint hanya lewat `src/api/api.js`, bukan `fetch`/axios langsung.
+- Tempatkan file baru di lokasi target (`structure.md`); jangan menambah impor mundur.
+- Jaga page tetap tipis; pindahkan logika ke hook/utils/components.
+- Pastikan tidak ada `console.log`, kode mati, atau inline style non-dinamis.
+- Penuhi satu `h1`, `alt`, `aria-label`, dan `label` form.
+- Jalankan `npm run lint` sampai 0 error dan `npm run build` sampai sukses.
+- Uji manual halaman yang tersentuh (atau catat sebagai belum teruji).
+- Perbarui `ai-context/progress.md` bila menyelesaikan item roadmap atau menemukan utang.

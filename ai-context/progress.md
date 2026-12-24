@@ -24,57 +24,57 @@
 Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji.
 
 ### P0 — Aman & murah (selesai 2026-12-15)
-- [x] `npm run lint` 0 error, 2 warning (`exhaustive-deps`)
-- [x] Hapus file mati: `profile/AvatarUploader.jsx`, `ResetPassword/ForgotPasswordForm.jsx`, 5 asset tak terpakai
-- [x] Hapus `particles.js` + Font Awesome CDN di `index.html`
-- [x] Hapus 18 blok header token manual (`api.js`) dan 7 pemanggilan `SetAuthToken`/`ClearAuthToken`
-- [x] Perbaiki `vercel.json` (hapus rewrite `/static` usang), samakan env aset
-- [x] `.env.production` tetap ter-track, isi `VITE_BACKEND_URL=/api`
-- [x] Tambah `fontFamily` Poppins/Inter di `tailwind.config.js`
-- [x] Hapus `@types/react`, `@types/react-dom`; pindahkan `autoprefixer` ke devDependencies
+- `npm run lint` 0 error, 2 warning (`exhaustive-deps`)
+- Hapus file mati: `profile/AvatarUploader.jsx`, `ResetPassword/ForgotPasswordForm.jsx`, 5 asset tak terpakai
+- Hapus `particles.js` + Font Awesome CDN di `index.html`
+- Hapus 18 blok header token manual (`api.js`) dan 7 pemanggilan `SetAuthToken`/`ClearAuthToken`
+- Perbaiki `vercel.json` (hapus rewrite `/static` usang), samakan env aset
+- `.env.production` tetap ter-track, isi `VITE_BACKEND_URL=/api`
+- Tambah `fontFamily` Poppins/Inter di `tailwind.config.js`
+- Hapus `@types/react`, `@types/react-dom`; pindahkan `autoprefixer` ke devDependencies
 - Bukti: `npm run build` sukses; halaman `/`, `/project`, `/people` render normal di dev.
 
 ### P1 — Deduplikasi (selesai 2026-12-22)
-- [x] Satukan `DetailProject.jsx` dan `DetailProjectCreate.jsx`
-- [x] Satukan `createProjectModal/{FormPieces,ContributorSelect}.jsx` dengan `editProjectModal/*`
-- [x] Satukan `usePagedProjectsData.js` dan `usePagedMembersData.js`
-- [x] Buat satu layout route terautentikasi (Sidebar + Header + scroll-lock) menggantikan boilerplate di 9 page
-- [x] Putuskan nasib `Navbar.jsx` vs `common/Header.jsx`
-- [x] Hapus wrapper kosong: `pages/NotFoundRedirect.jsx`, `profile/AvatarCropModal.jsx`; hapus `pages/ForgotPasswordPage.jsx` (0 importer)
-- [x] Hapus folder kosong `components/auth/`
-- [x] Selesaikan 2 warning `exhaustive-deps` (`usePagedProjectsData.js:129`, `useProfilePage.js:132`)
+- Satukan `DetailProject.jsx` dan `DetailProjectCreate.jsx`
+- Satukan `createProjectModal/{FormPieces,ContributorSelect}.jsx` dengan `editProjectModal/*`
+- Satukan `usePagedProjectsData.js` dan `usePagedMembersData.js`
+- Buat satu layout route terautentikasi (Sidebar + Header + scroll-lock) menggantikan boilerplate di 9 page
+- Putuskan nasib `Navbar.jsx` vs `common/Header.jsx`
+- Hapus wrapper kosong: `pages/NotFoundRedirect.jsx`, `profile/AvatarCropModal.jsx`; hapus `pages/ForgotPasswordPage.jsx` (0 importer)
+- Hapus folder kosong `components/auth/`
+- Selesaikan 2 warning `exhaustive-deps` (`usePagedProjectsData.js:129`, `useProfilePage.js:132`)
 - Bukti implementasi 2026-12-21: `npm run lint` 0 error 0 warning; `npm run build` sukses; file >300 baris hanya `src/api/api.js` (419, pengecualian Q5); tidak ada folder kosong/wrapper 0 importer.
 - Bukti testing 2026-12-22 (retry 4 PASS): `npm run lint` 0 error 0 warning; `npm run build` sukses; CDT PASS — F1–F4 + smoke (`/dashboard`, `/profile`, `/settings`, `/create-project`, `/member-management/kick-request`); detail di `.idea/report/phase-1-dedup.md` §Retry 4.
 - **Selesai bila:** tidak ada pasangan file dengan diff >50 baris yang isinya sama; tidak ada file >300 baris (kecuali `src/api/api.js` — Q5, dipecah P2.1); tidak ada folder kosong.
 
 ### P2 — Arsitektur
-- [x] Pecah `api.js` → `src/api/{auth,user,project,admin,assetUrl}.js`; `api.js` hanya instance + interceptor
-- [x] `AuthContext` sebagai satu-satunya sumber auth state; hapus pembacaan `localStorage` di page/hook
-- [x] Pindah token dari `localStorage` ke `sessionStorage` (atau httpOnly cookie bila backend mendukung)
-- [x] `ErrorBoundary` di root route
-- [x] Guard berbasis role untuk route admin
-- [x] Panggil `Logout()` backend saat logout (atau hapus fungsi yang tidak dipakai)
-- [x] Normalisasi error: satu handler, hapus penanganan 401 ganda per halaman
+- Pecah `api.js` → `src/api/{auth,user,project,admin,assetUrl}.js`; `api.js` hanya instance + interceptor
+- `AuthContext` sebagai satu-satunya sumber auth state; hapus pembacaan `localStorage` di page/hook
+- Pindah token dari `localStorage` ke `sessionStorage` (atau httpOnly cookie bila backend mendukung)
+- `ErrorBoundary` di root route
+- Guard berbasis role untuk route admin
+- Panggil `Logout()` backend saat logout (atau hapus fungsi yang tidak dipakai)
+- Normalisasi error: satu handler, hapus penanganan 401 ganda per halaman
 - Bukti implementasi 2026-12-22: `api.js` <150 baris; `AuthContext` + `authSession.js` (`sessionStorage`); `ErrorBoundary` di root; guard `ADMIN_ROLES` untuk `/settings` + `/member-management/*`; 0 pembacaan token di luar `src/api/`; `Logout()` dihapus (Q1). 
 - Bukti testing 2026-12-23 (retry 3 PASS): `npm run lint` 0 error 0 warning; `npm run build` sukses (852 modules); CDT PASS — logout via Sidebar sampling 5ms + `pagehide` tidak pernah `/error`, final `/login`, session auth kosong, tanpa `/auth/logout`; regresi 401/403 guard, refresh, tab baru, 401 flow, migrasi legacy, SPA nav, smoke `/`, `/project`, `/people`. Detail: `.idea/report/phase-2-architecture.md` §Retry 3.
 - **Selesai bila:** `api.js` <150 baris; grep `localStorage.getItem('auth_access_token')` = 0 di luar `src/api/`; halaman admin menolak role non-admin. (Terpenuhi; login nyata 3 role tidak tersedia — sesi disuntik token dummy via `sessionStorage`.)
 
 ### P3 — Infrastruktur
-- [x] Vitest + test untuk `utils/` dan mapping response API (`vitest` ^5.1.2, `environment: node`, 14 file / 112 test di `tests/unit/`)
-- [x] CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR (Node 22 + cache npm)
-- [x] Formatter: tanpa formatter (Q2; alasan di §3 Keputusan)
+- Vitest + test untuk `utils/` dan mapping response API (`vitest` ^5.1.2, `environment: node`, 14 file / 112 test di `tests/unit/`)
+- CI GitHub Actions (`.github/workflows/ci.yml`): `npm ci` → lint → test → build; trigger push `main` + PR (Node 22 + cache npm)
+- Formatter: tanpa formatter (Q2; alasan di §3 Keputusan)
 - Bukti implementasi 2026-12-24: `npm test` 14 file / 112 test lulus; `npm run lint` 0 error 0 warning; `npm run build` sukses; uji negatif lokal lint/test/build exit non-zero lalu revert hijau.
 - Bukti testing 2026-12-24 (PASS): `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses (852 modules); CI run `51491456219` & `51492414809` hijau, merah terbukti untuk lint (`51491645106`), test (`51491911885`), build (`51492244289`) lalu revert; draft PR #72 (`setupv2` → `main`) tetap draft, tidak di-merge; CDT N/A (tidak ada perubahan UI/route). Detail: `.idea/work/phase-3-infrastructure/04-test-result.md`.
 - **Selesai bila:** PR gagal otomatis bila lint/test/build merah; ≥1 test per util publik.
 
 ### P4 — Kosmetik
-- [x] `pages/app.jsx` → `App.jsx`; `hooks/logout.js` N/A (tidak ada sejak P2); `hooks/loading.js` → `constants/dashboard/loading.js` (Q4 B, bukan `useLoading.js`)
-- [x] `components/ErrorHendler/` → langsung `components/error/`; `components/Dashboard/` → `components/dashboard/`; `ResetPassword/` → `components/auth/reset-password/`
-- [x] `components/common/` → `components/ui/`; Sidebar/Header pindah ke `components/layout/`; `components/filter/*` → `components/ui/` (Q6 A); 5 file mati dihapus
-- [x] Hapus route alias typo `registration-succes` (`routes.jsx`)
-- [x] Hapus `QueryClientProvider` + uninstall `@tanstack/react-query`
-- [x] Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`); inline `fontSize` `SidebarMenu` dipertahankan (Q9 A)
-- [x] `index.html`: favicon `type="image/webp"`; `public/vite.svg` tidak ada (N/A)
+- `pages/app.jsx` → `App.jsx`; `hooks/logout.js` N/A (tidak ada sejak P2); `hooks/loading.js` → `constants/dashboard/loading.js` (Q4 B, bukan `useLoading.js`)
+- `components/ErrorHendler/` → langsung `components/error/`; `components/Dashboard/` → `components/dashboard/`; `ResetPassword/` → `components/auth/reset-password/`
+- `components/common/` → `components/ui/`; Sidebar/Header pindah ke `components/layout/`; `components/filter/*` → `components/ui/` (Q6 A); 5 file mati dihapus
+- Hapus route alias typo `registration-succes` (`routes.jsx`)
+- Hapus `QueryClientProvider` + uninstall `@tanstack/react-query`
+- Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`); inline `fontSize` `SidebarMenu` dipertahankan (Q9 A)
+- `index.html`: favicon `type="image/webp"`; `public/vite.svg` tidak ada (N/A)
 - Bukti implementasi 2026-12-24: C01–C36 commit di `setupv2`; `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses.
 - Bukti testing 2026-12-24 (PASS): CDT mobile 390x844 semua route §2 lulus (redirect `/registration-succes` → `/error` 404, guard 401/403, filter, pagination, sidebar, modal, logout, token tipografi, 0 console error/warning/overflow); retest setelah folder kosong dihapus: `NO_EMPTY_DIRS_IN_SRC`, lint 0, test 14/112 lulus, build 806 modules; commit docs `202251b` + vite proxy `9714e83` pushed `ef12741..9714e83`; CI PR #72 hijau (35s), Vercel pass, draft tanpa merge. Detail: `.idea/report/phase-4-cosmetic.md`, `.idea/work/phase-4-cosmetic/04-test-result.md`.
 - **Selesai bila:** tidak ada nama file/folder/route yang menyimpang; token tipografi dipakai di file baru.
