@@ -23,16 +23,42 @@
 
 ## 2. Target Tree
 
+Bentuk mengikuti `FrontendSerenityCouncelling/ai-context/structure.md`: subfolder
+per domain di `components/`, `hooks/`, dan `pages/`, dengan `ui/` + `layout/`
+dipisah. Ekstensi tetap `.jsx`/`.js` (bukan TS).
+
 ```
 src/
 ├── assets/                  # gambar/SVG yang di-import (public/ hanya URL tetap)
 ├── components/
-│   ├── common/              # primitif UI + Sidebar/Header (target: ui/ + layout/)
-│   ├── layout/              # wrapper/latar halaman
-│   └── <fitur>/             # UI domain: ourproject/, member/, kick-request/, ...
+│   ├── ui/                  # primitif: Button, Input, Modal, Pagination, ...
+│   ├── layout/              # AppShell, Sidebar, Header, Navbar, Footer
+│   ├── auth/                # login, register, reset-password
+│   ├── public/              # homepage, about, contact
+│   ├── project/             # ourproject, detail, create/edit project
+│   ├── member/              # people, detail member
+│   ├── dashboard/           # dashboard + statistik
+│   ├── admin/               # settings, kick-request, confirm-pelamar, member-settings
+│   ├── profile/             # profil + avatar/crop
+│   └── error/               # ErrorBoundary, ErrorHandler, NotFound, parts/
 ├── constants/               # status map, opsi filter, konstanta
-├── hooks/                   # useXxx.js — state/efek/orchestration
-├── pages/                   # komposisi halaman, satu file per route
+├── hooks/
+│   ├── auth/                # useLogin, useResetPassword, ...
+│   ├── public/              # useHeaderUser, useSidebarCollapsed, ...
+│   ├── project/             # usePagedProjectsData, useCreateProjectForm, ...
+│   ├── member/              # usePagedMembersData, useUserDetailPublic, ...
+│   ├── dashboard/           # useDashboardData, ...
+│   ├── admin/               # useAdminSettings, useKickRequestsData, ...
+│   └── profile/             # useMyProfile, useProfilePage, ...
+├── pages/
+│   ├── public/              # Home, About, Contact
+│   ├── auth/                # Login, Register, ResetPassword, RegistrationSuccess
+│   ├── project/             # OurProject, DetailProject, CreateProject, ...
+│   ├── member/              # Member, DetailMember
+│   ├── dashboard/           # Dashboard
+│   ├── admin/               # Settings, KickRequests, ConfirmPelamar, MemberSettings
+│   ├── profile/             # Profile
+│   └── error/               # ErrorHandler, NotFound
 ├── api/
 │   ├── api.js               # instance axios + interceptor (target <150 baris)
 │   └── <domain>.js          # target P2: auth, user, project, admin, assetUrl
@@ -43,9 +69,18 @@ src/
 
 `index.html` memuat `/src/routes.jsx` sebagai entry (tidak ada `main.jsx`/`App.jsx`).
 
-**Tidak ada di repo ini (jangan dibuat tanpa keputusan):** `src/services/`,
-`src/types/`, `src/imports/`, `src/features/`. Repo ini JavaScript murni, bukan
-TypeScript.
+**Adaptasi dari Serenity (sengaja beda):**
+
+| Serenity | Di sini | Alasan |
+| --- | --- | --- |
+| `services/` | `api/` | Repo sudah memakai `src/api/api.js` + interceptor; rename tidak memberi nilai |
+| `types/` | — | JavaScript murni, tanpa TypeScript |
+| `imports/` | — | Tidak ada brief/aset desain Figma di repo ini |
+| `vite-env.d.ts`, `routes.tsx` | `routes.jsx` | Ekstensi JS |
+| `components/design-system/` | — | Tidak ada halaman showcase |
+
+Jangan membuat `services/`, `types/`, `imports/`, atau `features/` tanpa keputusan
+baru.
 
 ---
 
@@ -53,11 +88,11 @@ TypeScript.
 
 | Layer | Isi | Batasan |
 | --- | --- | --- |
-| `pages/` | Komposisi halaman tipis | Tanpa logika bisnis, tanpa HTTP; lihat `page-composition.md` |
-| `components/common/` | Primitif presentational + props, `Sidebar`/`Header` | Tidak impor domain (`member`, `ourproject`, ...) |
-| `components/layout/` | Wrapper/latar halaman (target: shell terautentikasi) | Tidak impor halaman |
-| `components/<fitur>/` | Komposisi UI domain | Tidak HTTP, tidak baca token langsung |
-| `hooks/` | State, efek, orkestrasi API | Tidak render UI, tidak akses DOM di luar ref |
+| `pages/<domain>/` | Komposisi halaman tipis | Tanpa logika bisnis, tanpa HTTP; lihat `page-composition.md` |
+| `components/ui/` | Primitif presentational + props | Tidak impor domain (`member`, `project`, ...) |
+| `components/layout/` | Shell, sidebar, header, navbar/footer | Tidak impor halaman |
+| `components/<domain>/` | Komposisi UI domain | Tidak HTTP, tidak baca token langsung |
+| `hooks/<domain>/` | State, efek, orkestrasi API | Tidak render UI, tidak akses DOM di luar ref |
 | `api/` | axios, mapping response, error auth | Tidak impor React/komponen/hook/page |
 | `utils/` | Fungsi murni: format, hitung, status | Tidak impor React, tidak HTTP |
 | `constants/` | Status map, opsi, nilai tetap | Tanpa state/efek |
@@ -73,7 +108,7 @@ TypeScript.
 - `hooks` boleh impor `api`, `utils`, `constants`.
 - `api` boleh impor `utils` (tanpa React).
 - `utils` hanya boleh impor `utils` — **tidak** React, **tidak** `api`.
-- `components/common` **tidak** impor domain (`components/<fitur>/`).
+- `components/ui` **tidak** impor domain (`components/<domain>/`).
 - Dilarang impor mundur (`utils` → `api`, `components` → `pages`, `hooks` → `components`).
 
 ---
@@ -95,9 +130,10 @@ TypeScript.
 - Satu komponen utama per file; sub-komponen kecil boleh satu file.
 - `.jsx` hanya untuk file yang me-render JSX.
 
-**Pelanggaran saat ini (P4):** `pages/app.jsx`, `hooks/logout.js`,
-`hooks/loading.js`, `utils/createprojectmodal.js`, folder `Dashboard/`,
-`ResetPassword/`, `ErrorHendler/`, route alias `registration-succes`.
+**Status 2026-12-24:** struktur sudah mengikuti Target Tree §2 (P4 selesai).
+Deviasi yang dipertahankan: Q4 B (`hooks/loading.js` →
+`constants/dashboard/loading.js`), Q6 A (`filter/*` → `components/ui/`), Q9 A
+(inline `fontSize` `SidebarMenu` dipertahankan).
 
 ---
 
@@ -105,14 +141,14 @@ TypeScript.
 
 | File yang mau dibuat | Lokasi |
 | --- | --- |
-| Tombol/input/modal generik | `components/common/` |
-| Kartu/daftar khusus satu domain | `components/<fitur>/` |
-| Shell/sidebar/header lintas halaman | `components/layout/` |
+| Tombol/input/modal generik | `components/ui/` |
+| Kartu/daftar khusus satu domain | `components/<domain>/` |
+| Shell/sidebar/header/navbar lintas halaman | `components/layout/` |
 | Fungsi format/hitung/status | `utils/` |
 | Panggilan API | `src/api/api.js` (target: `src/api/<domain>.js`) |
-| State/efek reusable | `hooks/useXxx.js` |
+| State/efek reusable | `hooks/<domain>/useXxx.js` |
 | Pemetaan status → label/warna | `constants/` |
-| Komposisi halaman | `pages/` |
+| Komposisi halaman | `pages/<domain>/` |
 | Entry/routing | `routes.jsx` |
 
 ---
@@ -127,8 +163,7 @@ TypeScript.
   `dashboard`, `member-management/*`, `profile`, `settings`, `create-project*`.
 - Auth check hanya keberadaan token; tidak cek role/expiry (target P2).
 - Alias lama dipertahankan lewat `<Navigate>`: `forgot-password` →
-  `/reset-password`; `registration-succes` → `/registration-success` (typo,
-  dihapus di P4).
+  `/reset-password`.
 - Rencana P1.4: satu route layout terautentikasi (`components/layout/`) memakai
   `<Outlet />`, menggantikan boilerplate Sidebar/Header di 9 page.
 
@@ -137,23 +172,33 @@ komponen lain; navigasi lewat `useNavigate`/`Link`.
 
 ---
 
-## 8. Kondisi Transisi (per 2026-12-15)
+## 8. Kondisi Akhir (per 2026-12-24)
 
-Angka terukur: 187 file JS/JSX, `components/` 113 file dalam 20 folder (satu
-folder `components/auth/` kosong), `hooks/` 36 file, `pages/` 25 file,
-`api/api.js` 419 baris.
+Struktur `src/` sudah mengikuti Target Tree §2 (semua target P4 selesai).
+Angka terukur: `components/` 108 file dalam 10 folder (`ui`, `layout`, `public`,
+`auth`, `project`, `member`, `dashboard`, `admin`, `profile`, `error`), `hooks/`
+37 file dalam 7 domain (`auth`, `public`, `project`, `member`, `dashboard`,
+`admin`, `profile`) + `constants/dashboard/loading.js`, `pages/` 23 file (22
+page + `App.jsx`) dalam 8 domain, `constants/` 3 file, `utils/` 9 file, `api/`
+8 file, `context/` 1 file. `api/api.js` 419 baris (tidak disentuh P4).
 
-| Target | Kondisi sekarang | Pindah di |
+| Target | Kondisi 2026-12-24 | Catatan |
 | --- | --- | --- |
-| `components/ui/` | `components/common/` | P4 |
-| `pages/<domain>/` | `pages/` flat | P4 (opsional) |
+| `components/<domain>/` | Selesai (10 folder) | Q6 A: `components/filter/*` → `components/ui/` |
+| `hooks/<domain>/` | Selesai (7 domain) | Q4 B: `hooks/loading.js` → `constants/dashboard/loading.js` |
+| `pages/<domain>/` | Selesai (8 domain + `App.jsx`) | — |
+| `constants/dashboard/loading.js` | Ada | `DASHBOARD_LOADING_CONFIG` (bukan hook) |
 | `api/<domain>.js` | satu `api/api.js` (6 domain) | P2 |
 | `AuthContext` | token dibaca `localStorage` di 6 file | P2 |
 | Layout route terautentikasi | Sidebar/Header diulang di 9 page | P1.4 |
-| Tanpa file mati | `pages/ForgotPasswordPage.jsx` (0 importer), `components/auth/` kosong | P1/P4 |
-| Nama konsisten | `app.jsx`, `ErrorHendler`, `Dashboard/`, `ResetPassword/` | P4 |
+| Tanpa file mati | 5 file mati dihapus; folder `components/auth/` terisi | Selesai |
+| Nama konsisten | `App.jsx`, `ErrorBoundary`, `dashboard/`, `auth/reset-password/` | Selesai (Q2/Q9) |
 
-Gap desain↔backend dan utang lain dicatat di `progress.md` §4.
+Deviasi yang dipertahankan: Q4 B (`hooks/loading.js` →
+`constants/dashboard/loading.js`), Q6 A (`filter/*` → `components/ui/`), Q9 A
+(inline `fontSize` di `components/layout/sidebarpart/SidebarMenu.jsx`). Gap
+desain↔backend dan utang lain dicatat di `progress.md` §4; rincian task per
+fase di `.idea/phases/`.
 
 ---
 
@@ -174,7 +219,7 @@ Gap desain↔backend dan utang lain dicatat di `progress.md` §4.
 - [ ] Tidak ada impor mundur antar layer (§4).
 - [ ] `utils/` bebas React dan HTTP.
 - [ ] `api/` bebas React/komponen/hook.
-- [ ] `components/common/` tidak mengimpor domain.
+- [ ] `components/ui/` tidak mengimpor domain.
 - [ ] Routing hanya di `routes.jsx`.
 - [ ] Tidak membuat folder kosong/`.gitkeep`.
 - [ ] Nama file mengikuti §5.

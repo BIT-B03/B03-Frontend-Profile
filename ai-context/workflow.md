@@ -31,7 +31,7 @@
                        ▼
 ┌─────────────────────────────────────────────────┐
 │ 4. CEK & REUSE                                  │
-│  - components/common, layout, <fitur> lain      │
+│  - components/ui, layout, <domain> lain          │
 │  - hooks, utils, constants                      │
 │  - pakai ulang / perluas / buat baru            │
 └──────────────────────┬──────────────────────────┘

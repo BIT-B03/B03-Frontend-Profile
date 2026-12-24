@@ -8,7 +8,7 @@
 
 **Thin page:** file di `pages/` hanya merakit komponen dan menghubungkan data.
 **Fat component:** logika presentasional dan struktur UI tinggal di
-`components/<fitur>/`.
+`components/<domain>/`.
 
 Halaman yang tipis mudah diuji, mudah di-reuse, dan tidak menyembunyikan logika
 bisnis.
@@ -21,7 +21,7 @@ bisnis.
 - Menulis pure function/helper atau konstanta data panjang (`navItems`, dsb.).
 - Membuat `div` container yang punya peran (seharusnya komponen).
 - Menduplikasi struktur yang sama lintas halaman.
-- Form mentah tanpa primitif `components/common/`.
+- Form mentah tanpa primitif `components/ui/`.
 - Browser API langsung (`window`, `document`, `localStorage`) — bungkus di hook.
 - `fetch`/`axios` langsung — lewat hook → `src/api/`.
 - Membaca token auth langsung — gunakan `ProtectRoute`/hook.
@@ -45,13 +45,13 @@ bisnis.
 | Halaman data/daftar/detail | ≤ **100 baris** |
 | Halaman form | ≤ **200 baris** |
 
-Jika melewati ambang: pecah section ke `components/<fitur>/`, pindahkan logika
+Jika melewati ambang: pecah section ke `components/<domain>/`, pindahkan logika
 ke hook, pindahkan kalkulasi ke `utils/`.
 
-**Status 2026-12-15:** 25 page, semua ≤200 baris (terbesar
-`MemberSettings.jsx` 194, `CreateKickRequest.jsx` 191). Ambang 100 belum
-ditegakkan; file terbesar yang masih >100 termasuk `Member.jsx` 157,
-`DetailProject.jsx` 152, `CreateProject.jsx` 159.
+**Status 2026-12-24:** 23 page (22 page + `App.jsx`), semua ≤200 baris (terbesar
+`admin/MemberSettings.jsx` 194, `admin/CreateKickRequest.jsx` 191). Ambang 100
+belum ditegakkan; file terbesar yang masih >100 termasuk `member/Member.jsx` 157,
+`project/DetailProject.jsx` 152, `project/CreateProject.jsx` 159.
 
 ---
 
@@ -60,7 +60,7 @@ ditegakkan; file terbesar yang masih >100 termasuk `Member.jsx` 157,
 ```
 Apakah ini JSX yang menyusun halaman?
 ├─ Ya, hanya merakit komponen        → tetap di pages/
-├─ Ya, tapi section besar/berulang   → components/<fitur>/
+├─ Ya, tapi section besar/berulang   → components/<domain>/
 └─ Bukan JSX
    ├─ Fungsi murni (format/hitung)   → utils/
    ├─ State/efek/orkestrasi API      → hooks/
@@ -74,7 +74,7 @@ Apakah ini JSX yang menyusun halaman?
 ## Contoh Komposisi
 
 ```jsx
-// pages/OurProject.jsx — ringkas dari file nyata (96 baris)
+// pages/project/OurProject.jsx — ringkas dari file nyata (96 baris)
 export default function OurProject() {
   const {
     activeFilter, searchQuery, stats, projects, loading, error,
@@ -114,8 +114,8 @@ tinggal di `components/`; page hanya merakit. `navItems` di page adalah utang
 
 Sebelum membuat komponen baru:
 
-1. Cek `components/common/` dan `components/layout/`.
-2. Cek `components/<fitur>/` lain.
+1. Cek `components/ui/` dan `components/layout/`.
+2. Cek `components/<domain>/` lain.
 3. Jika struktur sama tapi data berbeda → satu komponen dengan props.
 4. Jika hanya gaya mirip → pakai token/utility, bukan komponen baru.
 
@@ -126,7 +126,7 @@ Duplikasi nyata saat ini (target P1.4): 9 page merakit ulang Sidebar + Header +
 langsung di 7 page (`ConfirmPelamar.jsx:50`, `CreateKickRequest.jsx:68`,
 `Dashboard.jsx:19`, `DetailProjectCreate.jsx:24`, `KickRequests.jsx:16`,
 `MemberSettings.jsx:54`, `Profile.jsx:55`); `Settings.jsx:14` sudah memakai
-`useBodyScrollLock` dari `hooks/useAdminSettings.js`.
+`useBodyScrollLock` dari `hooks/public/useBodyScrollLock.js`.
 
 ---
 
@@ -138,7 +138,7 @@ langsung di 7 page (`ConfirmPelamar.jsx:50`, `CreateKickRequest.jsx:68`,
 | `Member.jsx:20`, `Contact.jsx:9`, `OurProject.jsx:14` | `navItems` (data UI) di page |
 | `DetailProjectCreate.jsx:69` | `localStorage.getItem('auth_access_token')` langsung di page |
 | `DetailProject.jsx:60` | `window.scrollTo` langsung di page |
-| 7 page | scroll-lock `document.body` disalin (helper `useBodyScrollLock` sudah ada di `hooks/useAdminSettings.js`) |
+| 7 page | scroll-lock `document.body` disalin (helper `useBodyScrollLock` sudah ada di `hooks/public/useBodyScrollLock.js`) |
 
 ---
 
@@ -148,6 +148,6 @@ langsung di 7 page (`ConfirmPelamar.jsx:50`, `CreateKickRequest.jsx:68`,
 - [ ] Tidak ada definisi komponen di file halaman.
 - [ ] Tidak ada pure function/konstanta data panjang di file halaman.
 - [ ] Tidak ada `fetch`/browser API langsung.
-- [ ] Section besar berada di `components/<fitur>/`.
+- [ ] Section besar berada di `components/<domain>/`.
 - [ ] Loading/empty/error memakai komponen, bukan markup inline panjang.
 - [ ] Satu `h1` per halaman.

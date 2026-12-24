@@ -38,9 +38,9 @@ lint, test, build pada push ke `main` dan pull request.
 membandingkan `src/` dengan target tree di sana, dan mencatat gap.
 
 - `src/routes.jsx` — satu-satunya entry + pemetaan route → halaman (tidak ada `main.jsx`/`App.jsx`).
-- `src/pages/` — komposisi halaman, satu file per route.
-- `src/components/common/` — primitif UI + `Sidebar`/`Header` (target pindah shell ke `layout/`); `src/components/layout/` — wrapper/latar halaman; `src/components/<fitur>/` — UI domain.
-- `src/hooks/` — state/efek/orchestration (`useXxx.js`).
+- `src/pages/<domain>/` — komposisi halaman, satu file per route (plus `pages/App.jsx`).
+- `src/components/ui/` — primitif UI; `src/components/layout/` — AppShell/sidebar/header/navbar/footer; `src/components/<domain>/` — UI domain.
+- `src/hooks/<domain>/` — state/efek/orchestration (`useXxx.js`).
 - `src/api/api.js` — satu-satunya modul HTTP. **Dilarang `fetch`/`axios` di page, component, atau hook.**
 - `src/utils/` — fungsi murni (termasuk `ProtectRoute.jsx`, `errorState.js`).
 - `src/constants/` — nilai tetap (status map, opsi, konstanta).
@@ -54,7 +54,7 @@ Arah dependensi: `pages → components → hooks → api/utils`. Jangan pernah a
 1. PAHAMI REPO      → progress.md, structure.md (pre-coding gate), catat gap
 2. PAHAMI KEBUTUHAN → brief user, screenshot/mockup, perilaku yang diharapkan
 3. API FIRST        → endpoint + mapping response di src/api sebelum menulis UI
-4. CEK & REUSE      → components/common, layout, <fitur>, hooks, utils, constants
+4. CEK & REUSE      → components/ui, layout, <domain>, hooks/<domain>, utils, constants
 5. GAP DESAIN ↔ BACKEND → cocokkan field/endpoint; catat yang kurang, jangan fabrikasi
 6. BUAT LAYER DATA  → utils (murni) → hooks → components
 7. COMPOSE PAGE     → pages tipis (page-composition.md)
@@ -95,8 +95,8 @@ Exception yang dipertahankan: `.env.production` ter-track karena isinya non-raha
 | Handler prop | prefix `on` | `onClose` |
 | Handler implementasi | prefix `handle` | `handleSubmit` |
 
-Satu komponen utama per file. Nama folder fitur mengikuti kondisi sekarang
-(inkonsistensi lama masuk P4, lihat `progress.md`).
+Satu komponen utama per file. Nama folder domain mengikuti `structure.md`
+(struktur target P4 selesai, lihat `progress.md`).
 
 ## Import Ordering (untuk file baru)
 

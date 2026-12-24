@@ -13,7 +13,7 @@
 - [ ] File berada di folder sesuai `structure.md` §6.
 - [ ] Tidak ada impor mundur antar layer (`structure.md` §4).
 - [ ] `pages/` tipis; tidak ada definisi komponen/pure function/HTTP/browser API langsung (`page-composition.md`).
-- [ ] `components/common/` tidak mengimpor domain.
+- [ ] `components/ui/` (sekarang `common/`) tidak mengimpor domain.
 - [ ] Routing hanya di `src/routes.jsx`.
 - [ ] Tidak ada duplikasi komponen/helper yang sudah ada (DRY).
 
