@@ -1,5 +1,5 @@
 import React from 'react';
-import BlurFrame, { CloseButton } from '../common/BlurFrame';
+import BlurFrame, { CloseButton } from '../ui/BlurFrame';
 import { Card, EditTrigger, Field, SectionActions, SectionHead, inputCls } from './ProfileUI';
 
 const ProfileHeaderCard = ({
@@ -49,7 +49,7 @@ const ProfileHeaderCard = ({
         </div>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-pure-white/60 mb-1.5">Bio</p>
-          <p className="text-sm text-pure-white/80 leading-relaxed">
+          <p className="text-body text-pure-white/80 leading-relaxed">
             {profile?.bio || <span className="italic text-pure-white/50">No bio yet.</span>}
           </p>
         </div>

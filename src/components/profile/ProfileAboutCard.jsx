@@ -1,5 +1,5 @@
 import React from 'react';
-import BlurFrame, { CloseButton } from '../common/BlurFrame';
+import BlurFrame, { CloseButton } from '../ui/BlurFrame';
 import { Card, EditTrigger, SectionActions, SectionHead, inputCls } from './ProfileUI';
 
 const ProfileAboutCard = ({
@@ -24,7 +24,7 @@ const ProfileAboutCard = ({
           )
         }
       />
-      <p className="text-sm text-pure-white leading-relaxed whitespace-pre-line">
+      <p className="text-body text-pure-white leading-relaxed whitespace-pre-line">
         {profile?.description ||
           <span className="italic text-pure-white/50">No description yet.</span>}
       </p>

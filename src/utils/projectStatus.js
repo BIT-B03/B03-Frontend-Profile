@@ -21,7 +21,7 @@ function extractStatusString(status) {
     try {
       const s = String(status)
       if (s && s !== '[object Object]') return s
-    } catch (e) {
+    } catch {
       // ignore
     }
   }

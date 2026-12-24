@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import ProjectCard from '../../ourproject/ProjectCard';
+import ProjectCard from '../../project/ourproject/ProjectCard';
 
 /* ── Skeleton card ──────────────────────────────────────────────────────────── */
 function ProjectCardSkeleton() {

@@ -1,6 +1,6 @@
 import React from 'react';
-import useDropdown from '../../../hooks/useDropdown';
-import Dropdown from '../../filter/Dropdown';
+import useDropdown from '../../../hooks/public/useDropdown';
+import Dropdown from '../../ui/Dropdown';
 
 const GenerationDropdown = ({ generations = [], activeGeneration, onSelect, activeFilter }) => {
     const { isOpen, setIsOpen, dropdownRef, menuRef, menuPos } = useDropdown(false);

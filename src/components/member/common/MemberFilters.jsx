@@ -1,23 +1,23 @@
 import React from 'react';
-import SearchInput from '../../filter/SearchInput';
-import FilterButton from '../../filter/FilterButton';
+import SearchInput from '../../ui/SearchInput';
+import FilterButton from '../../ui/FilterButton';
 import GenerationDropdown from './GenerationDropdown';
 import PositionDropdown from './PositionDropdown';
-import useMemberFilters from '../../../hooks/useMemberFilters';
+import useMemberFilters from '../../../hooks/member/useMemberFilters';
 
 const Filters = ({
     activeFilter,
     selectedGeneration,
     generations,
+    searchTerm = '',
     onApply,
 }) => {
     const {
-        searchTerm,
         applyFilter,
         applyPosition,
         applyGeneration,
         handleSearchChange,
-    } = useMemberFilters({ activeFilter, selectedGeneration, onApply });
+    } = useMemberFilters({ activeFilter, selectedGeneration, searchTerm, onApply });
 
     const getVariantClass = (variant) => (variant === 'mentor' ? '' : '');
 

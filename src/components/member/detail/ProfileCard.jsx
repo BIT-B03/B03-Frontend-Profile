@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../../api/api';
+import { getAvatarImageUrl, getMemberDisplayPublicUrl } from '../../../api/assetUrl';
 import ImageWithSkeleton from '../common/ImageWithSkeleton';
 import BioSection from './BioSection';
 

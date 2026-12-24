@@ -7,12 +7,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://mzidankusuma.alwaysdata.net/',
-        changeOrigin: true,
-        secure: false,
-      },
-      '/static': {
-        target: 'https://mzidankusuma.alwaysdata.net/',
+        // target: 'https://mzidankusuma.alwaysdata.net/',
+        target: 'http://127.0.0.1:5000/',
         changeOrigin: true,
         secure: false,
       },

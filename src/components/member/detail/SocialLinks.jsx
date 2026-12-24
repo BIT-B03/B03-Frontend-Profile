@@ -12,7 +12,7 @@ const SocialLinks = ({ sosmed = {}, className = '', loading = false }) => {
     if (loading) {
         return (
             <div className={`max-w-4xl ${className}`}>
-                <p className="text-pure-white/60 text-[11px] font-semibold tracking-[0.25em] uppercase mb-4">Network</p>
+                <p className="text-pure-white/60 text-micro font-semibold tracking-[0.25em] uppercase mb-4">Network</p>
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full skeleton-base skeleton-shimmer" />
                     <div className="w-10 h-10 rounded-full skeleton-base skeleton-shimmer" />
@@ -28,7 +28,7 @@ const SocialLinks = ({ sosmed = {}, className = '', loading = false }) => {
 
     return (
         <div className={`max-w-4xl ${className}`}>
-            <p className="text-pure-white/60 text-[11px] font-semibold tracking-[0.25em] uppercase mb-4">Network</p>
+            <p className="text-pure-white/60 text-micro font-semibold tracking-[0.25em] uppercase mb-4">Network</p>
             <div className="flex flex-wrap items-center gap-3">
                 {activeSocials.map(([platform, url]) => {
                     const social = SOCIAL_ICONS[platform];
