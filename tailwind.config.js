@@ -11,6 +11,16 @@ export default {
         poppins: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         inter: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
+      fontSize: {
+        display: '1.875rem',   // 30px ← text-3xl
+        title: '1.5rem',       // 24px ← text-2xl
+        subtitle: '1.25rem',   // 20px ← text-xl
+        heading: '1.125rem',   // 18px ← text-lg
+        lead: '1rem',          // 16px ← text-base
+        body: '0.875rem',      // 14px ← text-sm
+        caption: '0.75rem',    // 12px ← text-xs
+        micro: '0.6875rem',    // 11px ← text-[11px]
+      },
       colors: {
         'dark-bg': '#06060D',
         'muted-gray': '#BAB7C2',
