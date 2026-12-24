@@ -1,11 +1,11 @@
 import React from 'react'
-import Navbar from '../components/layout/Navbar'
-import HeroSection from '../components/public/homepage/HeroSection'
-import BusinessSection from '../components/public/homepage/BusinessSection'
-import WhyChooseUs from '../components/public/homepage/WhyChooseUs'
-import Footer from '../components/layout/Footer'
+import Navbar from '../../components/layout/Navbar'
+import AboutHeroSection from '../../components/public/about/AboutHeroSection'
+import MissionVisionSection from '../../components/public/about/MissionVisionSection'
+import TeamValuesSection from '../../components/public/about/TeamValuesSection'
+import Footer from '../../components/layout/Footer'
 
-export default function HomePage() {
+export default function AboutPage() {
   const navItems = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
@@ -17,16 +17,18 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-black to-black text-white">
       <Navbar navItems={navItems} />
-      <section>
-        <HeroSection />
-      </section>
       
+      <section>
+        <AboutHeroSection />
+      </section>
+
       <main className="max-w-5xl mx-auto px-6">
         <section>
-          <BusinessSection />
+          <MissionVisionSection />
         </section>
+
         <section>
-          <WhyChooseUs />
+          <TeamValuesSection />
         </section>
       </main>
 
