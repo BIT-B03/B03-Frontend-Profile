@@ -3,8 +3,8 @@ import { Outlet, matchPath, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import GuestMemberBackground from './GuestMemberBackground';
-import useSidebarCollapsed from '../../hooks/useSidebarCollapsed';
-import useBodyScrollLock from '../../hooks/useBodyScrollLock';
+import useSidebarCollapsed from '../../hooks/public/useSidebarCollapsed';
+import useBodyScrollLock from '../../hooks/public/useBodyScrollLock';
 
 // Sinkron dengan routes.jsx: 9 route privat di dalam AuthLayout.
 const PAGE_CONFIG = [

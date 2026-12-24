@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { ADMIN_ROLES } from '../constants/roles';
+import { useAuth } from '../../context/AuthContext';
+import { ADMIN_ROLES } from '../../constants/roles';
 
 const hasRoleAccess = (allowedRoles, currentRole) => {
   if (!allowedRoles || allowedRoles.length === 0) return true;

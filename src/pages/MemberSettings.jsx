@@ -4,7 +4,7 @@ import MemberFilters from '../components/member/common/MemberFilters';
 import MemberSettingsMemberCard from '../components/admin/member-settings/MemberSettingsMemberCard';
 import MemberSettingsModal from '../components/admin/member-settings/MemberSettingsModal';
 import Pagination from '../components/ui/Pagination';
-import useQueryPagination from '../hooks/useQueryPagination';
+import useQueryPagination from '../hooks/public/useQueryPagination';
 import usePagedMembersData from '../hooks/usePagedMembersData';
 import { getAdminMembers } from '../api/admin';
 import { useMemberSettingsUpdate } from '../hooks/useMemberSettingsUpdate';

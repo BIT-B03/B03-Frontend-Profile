@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { useAvatarCircleModel, useMoreBadgeStyle } from '../../hooks/useAvatarStack';
+import { useAvatarCircleModel, useMoreBadgeStyle } from '../../hooks/public/useAvatarStack';
 
 function AvatarCircle({ name, avatarUrl, hashedId, size = 28 }) {
   const {

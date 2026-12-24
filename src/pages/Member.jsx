@@ -14,8 +14,8 @@ import SkeletonGrid from '../components/member/common/ImageWithSkeleton';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
 import { GRID_CLASSES } from '../components/member/common/ImageWithSkeleton';
 import Pagination from '../components/ui/Pagination';
-import useQueryPagination from '../hooks/useQueryPagination';
-import useDebouncedValue from '../hooks/useDebouncedValue';
+import useQueryPagination from '../hooks/public/useQueryPagination';
+import useDebouncedValue from '../hooks/public/useDebouncedValue';
 
 const navItems = [
     { label: 'Home', href: '/' },

@@ -1,5 +1,5 @@
 import React from 'react';
-import useSidebarNavigation from '../../hooks/useSidebarNavigation';
+import useSidebarNavigation from '../../hooks/public/useSidebarNavigation';
 import SidebarInner from './sidebarpart/SidebarInner';
 
 export default function Sidebar({ collapsed, mobileOpen = false, onMobileClose }) {
