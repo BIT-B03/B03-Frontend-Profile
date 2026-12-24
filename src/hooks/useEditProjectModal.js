@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getProjectDetail, editProject } from '../api/project';
 import { getAllUsers } from '../api/user';
-import { buildObjectUrl } from '../utils/createprojectmodal';
+import { buildObjectUrl } from '../utils/createProjectModal';
 import useImageCropQueue from './useImageCropQueue';
 
 const normalizeStatusValue = (raw = '') => {
