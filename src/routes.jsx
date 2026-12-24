@@ -29,7 +29,7 @@ import EditProjectDescription from './pages/EditProjectDescription.jsx';
 import Settings from './pages/Settings.jsx';
 import Contact from './pages/Contact.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
-import ErrorBoundary from './components/common/ErrorBoundary.jsx';
+import ErrorBoundary from './components/error/ErrorBoundary.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ADMIN_ROLES } from './constants/roles.js';
 const queryClient = new QueryClient();
