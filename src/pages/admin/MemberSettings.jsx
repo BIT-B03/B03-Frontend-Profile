@@ -1,13 +1,13 @@
 import React, { useCallback, useState } from 'react';
-import EmptyState from '../components/ui/EmptyState';
-import MemberFilters from '../components/member/common/MemberFilters';
-import MemberSettingsMemberCard from '../components/admin/member-settings/MemberSettingsMemberCard';
-import MemberSettingsModal from '../components/admin/member-settings/MemberSettingsModal';
-import Pagination from '../components/ui/Pagination';
-import useQueryPagination from '../hooks/public/useQueryPagination';
-import usePagedMembersData from '../hooks/member/usePagedMembersData';
-import { getAdminMembers } from '../api/admin';
-import { useMemberSettingsUpdate } from '../hooks/admin/useMemberSettingsUpdate';
+import EmptyState from '../../components/ui/EmptyState';
+import MemberFilters from '../../components/member/common/MemberFilters';
+import MemberSettingsMemberCard from '../../components/admin/member-settings/MemberSettingsMemberCard';
+import MemberSettingsModal from '../../components/admin/member-settings/MemberSettingsModal';
+import Pagination from '../../components/ui/Pagination';
+import useQueryPagination from '../../hooks/public/useQueryPagination';
+import usePagedMembersData from '../../hooks/member/usePagedMembersData';
+import { getAdminMembers } from '../../api/admin';
+import { useMemberSettingsUpdate } from '../../hooks/admin/useMemberSettingsUpdate';
 
 export default function MemberSettings() {
     const [activeMember, setActiveMember] = useState(null);

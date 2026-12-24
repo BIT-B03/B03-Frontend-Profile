@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import EmptyState from '../components/ui/EmptyState';
-import { getAdminPelamar } from '../api/admin';
-import PelamarCard from '../components/admin/confirm-pelamar/PelamarCard';
-import ConfirmPelamarModal from '../components/admin/confirm-pelamar/ConfirmPelamarModal';
-import PelamarDetailModal from '../components/admin/confirm-pelamar/PelamarDetailModal';
-import { useConfirmPelamarModal } from '../hooks/admin/useConfirmPelamar';
+import EmptyState from '../../components/ui/EmptyState';
+import { getAdminPelamar } from '../../api/admin';
+import PelamarCard from '../../components/admin/confirm-pelamar/PelamarCard';
+import ConfirmPelamarModal from '../../components/admin/confirm-pelamar/ConfirmPelamarModal';
+import PelamarDetailModal from '../../components/admin/confirm-pelamar/PelamarDetailModal';
+import { useConfirmPelamarModal } from '../../hooks/admin/useConfirmPelamar';
 
 export default function ConfirmPelamar() {
     const [pelamarList, setPelamarList] = useState([]);

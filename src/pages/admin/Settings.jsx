@@ -1,8 +1,8 @@
 import React from 'react';
-import ApplicantRetentionCard from '../components/admin/admin-settings/ApplicantRetentionCard';
-import DefaultGenerationCard from '../components/admin/admin-settings/DefaultGenerationCard';
-import SettingsNote from '../components/admin/admin-settings/SettingsNote';
-import useAdminSettings from '../hooks/admin/useAdminSettings';
+import ApplicantRetentionCard from '../../components/admin/admin-settings/ApplicantRetentionCard';
+import DefaultGenerationCard from '../../components/admin/admin-settings/DefaultGenerationCard';
+import SettingsNote from '../../components/admin/admin-settings/SettingsNote';
+import useAdminSettings from '../../hooks/admin/useAdminSettings';
 
 export default function Settings() {
   const { retentionProps, generationProps } = useAdminSettings();
