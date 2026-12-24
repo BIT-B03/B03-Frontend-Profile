@@ -2,8 +2,6 @@ import { describe, it, expect } from 'vitest';
 
 import { getProjectStatusMeta, getProjectStatusLabel } from '../../../src/utils/projectStatus';
 
-const unusedForCiRed = 1;
-
 const progressMeta = {
   label: 'On Progress',
   tone: 'progress',
