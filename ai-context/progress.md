@@ -14,9 +14,9 @@
 | P1 | Deduplikasi | **selesai 2026-12-22** (testing retry 4 PASS) |
 | P2 | Arsitektur (api split, AuthContext, ErrorBoundary, role guard) | **selesai 2026-12-23** (testing retry 3 PASS) |
 | P3 | Infrastruktur (Vitest, CI, formatter) | **selesai 2026-12-24** (testing PASS) |
-| P4 | Kosmetik (rename, typo route, token tipografi) | belum |
+| P4 | Kosmetik (rename, typo route, token tipografi) | **selesai implementasi 2026-12-24 (menunggu testing)** |
 
-**Fase aktif:** — (P3 selesai; berikutnya P4 — Kosmetik, belum dimulai).
+**Fase aktif:** P4 — Kosmetik, menunggu testing (implementasi C01–C34 selesai 2026-12-24).
 **Terakhir diupdate:** 2026-12-24.
 
 ## 2. Roadmap
@@ -68,13 +68,14 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - **Selesai bila:** PR gagal otomatis bila lint/test/build merah; ≥1 test per util publik.
 
 ### P4 — Kosmetik
-- [ ] `pages/app.jsx` → `App.jsx`; `hooks/logout.js`, `hooks/loading.js` → `useLogout.js`, `useLoading.js`
-- [ ] `components/ErrorHendler/` → `ErrorHandler/`; `components/Dashboard/`, `ResetPassword/` → lowercase
-- [ ] `components/common/` → `components/ui/`; pindahkan Sidebar/Header ke `components/layout/`
-- [ ] Hapus route alias typo `registration-succes` (`routes.jsx:62-65`)
-- [ ] Hapus `QueryClientProvider` bila TanStack Query tetap tidak dipakai
-- [ ] Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`)
-- [ ] `index.html`: favicon final (`lang="id"` + meta description selesai di P1)
+- [x] `pages/app.jsx` → `App.jsx`; `hooks/logout.js` N/A (tidak ada sejak P2); `hooks/loading.js` → `constants/dashboard/loading.js` (Q4 B, bukan `useLoading.js`)
+- [x] `components/ErrorHendler/` → langsung `components/error/`; `components/Dashboard/` → `components/dashboard/`; `ResetPassword/` → `components/auth/reset-password/`
+- [x] `components/common/` → `components/ui/`; Sidebar/Header pindah ke `components/layout/`; `components/filter/*` → `components/ui/` (Q6 A); 5 file mati dihapus
+- [x] Hapus route alias typo `registration-succes` (`routes.jsx`)
+- [x] Hapus `QueryClientProvider` + uninstall `@tanstack/react-query`
+- [x] Token tipografi `text-*` di `tailwind.config.js` + migrasi bertahap (lihat `typography.md`); inline `fontSize` `SidebarMenu` dipertahankan (Q9 A)
+- [x] `index.html`: favicon `type="image/webp"`; `public/vite.svg` tidak ada (N/A)
+- Bukti implementasi 2026-12-24: C01–C34 commit di `setupv2`; `npm run lint` 0 error 0 warning; `npm test` 14 file / 112 test lulus; `npm run build` sukses.
 - **Selesai bila:** tidak ada nama file/folder/route yang menyimpang; token tipografi dipakai di file baru.
 
 ## 3. Keputusan
@@ -93,16 +94,17 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 | 2026-12-21 | P1 (Q1–Q3, Q5, Q6): `AuthLayout` pakai `PAGE_CONFIG` per route (background 5/4, fixed shell `KickRequests`, `relative` main), `useSidebarCollapsed` untuk semua 9 page privat; `src/api/api.js` dikecualikan dari gate >300 baris; `index.html` `lang="id"` + meta description | Visual/perilaku halaman dipertahankan; `api.js` dipecah di P2.1. |
 | 2026-12-22 | P2.3 (Q3 A): sesi auth (6 kunci: `auth_access_token`, `username`, `hashed_id`, `role`, `position`, `avatar_url`) pindah ke `sessionStorage`; key lama di `localStorage` dimigrasi sekali ke `sessionStorage` lalu dihapus saat modul `authSession.js` dimuat; tab baru/tab ditutup harus login ulang; `auth_expired_message` tetap `sessionStorage`; `localStorage['sidebarCollapsed']` tetap | Mengurangi paparan token persisten; backend stateless tanpa refresh token sehingga sesi per-tab cukup. |
 | 2026-12-24 | P3 (Q1–Q6): (a) setujui `vitest` saja sebagai devDependency, tanpa jsdom/testing-library/coverage; (b) **tanpa formatter** — lint + test + build sudah jadi gate, menghindari dependency baru dan reformat massal repo yang gayanya campur; (c) CI satu job Node 22 + cache npm; (d) `cropImage` diuji di node + stub global `vi.stubGlobal`; (e) push `setupv2` + draft PR ke `main` tanpa merge, commit hanya hunk P3 di `AGENTS.md`/`workflow.md`. | Infrastruktur minimum yang memberi gate otomatis tanpa dependency/risiko tambahan. |
+| 2026-12-24 | P4 (Q1–Q12): rename/move ke struktur target (`components/{ui,layout,<domain>}`, `hooks/<domain>`, `pages/<domain>`); Q4 B `hooks/loading.js` → `constants/dashboard/loading.js`; Q6 A `filter/*` → `components/ui/`; Q9 A inline `fontSize` `SidebarMenu` dipertahankan; `ErrorHendler` langsung ke `components/error/`; `hooks/logout.js` N/A; hapus route alias `registration-succes`; uninstall `@tanstack/react-query` + hapus `QueryClientProvider`; favicon `type="image/webp"`; 5 file mati dihapus. | Menuntaskan struktur target + kosmetik tanpa mengubah perilaku UI; migrasi token tipografi bertahap hanya pada `className` dengan `leading-*` eksplisit. |
 
 ## 4. Temuan terbuka
 
-- P2: folder baru `src/context/` (AuthContext) — struktur target final menunggu P4.
+- P2: `src/context/` (AuthContext) dipertahankan di struktur final P4.
 - P2: guard role membaca data auth tersimpan (login/`/me`), bukan claim JWT; perubahan role oleh admin baru berlaku setelah user re-login, backend tetap otoritas akhir (403).
 - P2: superuser di `/member-management/kick-request*` lolos guard tetapi backend 403 (perilaku disengaja, Q2).
 - P2: `utils/projectTransform.js` mengimpor builder URL dari `src/api/assetUrl.js` (pelanggaran layer pre-existing; tidak diperluas, kandidat utang P4).
 - P2: `ErrorBoundary` hanya menangkap error render/lifecycle, bukan error async/event handler (ditangani hook/error state).
 - P2: role guard sebelumnya hanya UI (sudah ditangani di P2.4; tetap bukan batas keamanan API).
-- `QueryClientProvider` terpasang, 0 penggunaan (P4).
+- `QueryClientProvider` dan dependency `@tanstack/react-query` sudah dihapus (P4, C30).
 - `Logout()` di `api.js` sudah dihapus (P2.1, Q1); logout tidak memanggil backend.
 - P2 (retry 3): logout via Sidebar memakai full reload `window.location.replace('/login')` di `AuthContext.logout()` (bukan `navigate` SPA) dan **tidak** meng-update state React (`setSession`) sebelum redirect — menghindari render urgent `ProtectedRoute` di dokumen lama yang sempat redirect ke `/error` (race React Router 7 / dokumen belum unload). `useSidebarNavigation.logout` cukup memanggil `authLogout(); onClose?.();`. Deviasi kecil dari plan §5.1, konsisten dengan interceptor 401.
 - Baseline pasca-P0: 187 file JS/JSX, `api.js` 419 baris, 27 `console.*`, 44 kemunculan `localStorage`, 6 pembacaan token di luar `src/api/` (P2). P1 memindahkan pembacaan token `DetailProjectCreate` ke `hooks/project/useProjectDetail.js` dan `ContributorSelect` masih membaca `localStorage` (utang P2).
@@ -113,7 +115,7 @@ Kriteria selesai ditulis terukur. Jangan tandai selesai tanpa bukti perintah/uji
 - P1 temuan: duplikasi crop/scroll-lock antara `useCreateProjectForm.js` dan `useEditProjectModal.js` belum disatukan (di luar scope P1, kandidat dedup berikutnya).
 - P1 catatan: `AuthLayout.PAGE_CONFIG` harus sinkron manual dengan route privat di `routes.jsx`; menambah route privat baru wajib memperbarui keduanya. (P2: cek token/redirect 401 di `useProjectDetail` sudah dihapus.)
 - 2 `eslint-disable-next-line` pre-existing masih ada di `PelamarDetailModal.jsx:81` dan `useCreateProjectPage.js:104` (tidak ditambah/diubah P1).
-- Tipografi: 207 `text-sm`, 102 `text-xs`, 65 `text-base`; 1 inline `fontSize` (`SidebarMenu.jsx:48`) (P4).
+- P4 selesai implementasi 2026-12-24 (menunggu testing): struktur akhir 108 komponen / 37 hook / 23 pages / 3 constants / 9 utils / 8 api / 1 context; token tipografi aktif (`text-display`…`text-micro`) + sisa migrasi (`text-xs` 90, `text-sm` 198, `text-base` 54, `text-lg` 24, `text-xl` 18, `text-2xl` 14, `text-3xl` 7, `text-4xl` 11, arbitrary px 24 kemunculan / 10 file; rincian di `.idea/work/phase-4-cosmetic/03-implementasi-log.md`); inline `fontSize` `SidebarMenu.jsx` dipertahankan (Q9 A); dokumen basi (`structure.md`, `page-composition.md`, `workflow.md`, `AGENTS.md`, `audit-code.md`) disinkronkan di C36.
 - Backend lokal aktif di `127.0.0.1:5000`, proxy `vite.config.js` diarahkan user ke sana (alwaysdata di-comment). Uji 2026-12-21: login `emmamyers` sukses, dashboard/profile/project/people/detail/admin settings/kick-request/confirm-pelamar/member-settings/create-project memuat data; `GET /api/projectPublic/projects/stats` kini 200 (404 sebelumnya beres).
 - Logout UI hanya hapus token lokal + redirect `/login`; tidak memanggil `Logout()` backend (`api.js`) — terkonfirmasi tanpa request logout.
 - Navbar publik tetap menampilkan "Sign in" walau sudah login (token ada di localStorage).

@@ -5,18 +5,16 @@
 
 ---
 
-## 1. Status: Target, Belum Ditegakkan
+## 1. Status: Token Sudah Ada, Migrasi Bertahap
 
-Repo ini **belum punya token ukuran teks**. Tailwind v3 memakai skala bawaan
-(`text-xs`…`text-4xl`). Dokumen ini menetapkan **target token peran**; migrasi
-masuk P4 dan dicatat sebagai utang di `progress.md`.
-
-Sampai token ditambahkan:
+Token ukuran teks sudah ditambahkan ke `theme.extend.fontSize` di
+`tailwind.config.js` pada 2026-12-24 (P4, C32). Migrasi pemakaian ke token
+peran berjalan bertahap; sisa kelas yang belum dimigrasi tercatat di §5.
 
 - Jangan menambah `fontSize` px inline untuk teks.
-- Pilih ukuran terdekat dari skala yang ada; jangan membuat `text-[13.5px]`.
+- Pilih token peran terdekat; jangan membuat `text-[13.5px]`.
 - File legacy yang memakai `text-sm`/`text-xs` **tidak** otomatis salah; jangan
-  rename massal di luar langkah migrasi.
+  rename massal di luar langkah migrasi (jaga line-height, lihat §5).
 
 ---
 
@@ -65,28 +63,44 @@ Belum ada `--text-*--line-height`; tambahkan hanya jika benar-benar dibutuhkan.
 
 ---
 
-## 5. Kondisi Sekarang (2026-12-15)
+## 5. Kondisi Sekarang (setelah migrasi 2026-12-24)
 
-Grep `src/` (187 file):
+Token aktif sejak C32 (`text-display` … `text-micro`). C33 memigrasikan
+`text-[11px]` → `text-micro` dan `text-[12px]` → `text-caption`. C34 memigrasikan
+kelas utilitas yang sudah memiliki `leading-*` eksplisit (`text-xs` →
+`text-caption`, `text-sm` → `text-body`, `text-base` → `text-lead`, `text-lg` →
+`text-heading`, `text-xl` → `text-subtitle`, `text-2xl` → `text-title`,
+`text-3xl` → `text-display`). Sisa setelah migrasi (grep `src/`):
 
-| Kelas | Jumlah | Token target |
-| --- | --- | --- |
-| `text-sm` | 207 | `text-body` |
-| `text-xs` | 102 | `text-caption` |
-| `text-base` | 65 | `text-lead` |
-| `text-lg` | 35 | `text-heading` |
-| `text-xl` | 25 | `text-subtitle` |
-| `text-2xl` | 17 | `text-title` |
-| `text-3xl` | 9 | `text-display` |
-| `text-4xl` | 16 | `text-display` (perlu audit: hero?) |
-| `fontSize` inline | 1 | `SidebarMenu.jsx:48` (`level > 0 ? '0.8rem' : '0.875rem'`) |
-| `fontSize` SVG | 1 | `Navbar.jsx:210` (atribut SVG, diizinkan) |
+| Kelas | Kemunculan | File | Token target / catatan |
+| --- | --- | --- | --- |
+| `text-xs` | 90 | 42 | `text-caption` (belum dimigrasi: tanpa `leading-*`) |
+| `text-sm` | 198 | 63 | `text-body` |
+| `text-base` | 54 | 33 | `text-lead` |
+| `text-lg` | 24 | 22 | `text-heading` |
+| `text-xl` | 18 | 16 | `text-subtitle` |
+| `text-2xl` | 14 | 12 | `text-title` |
+| `text-3xl` | 7 | 7 | `text-display` |
+| `text-4xl` | 11 | 11 | legacy (36px ≠ `display` 30px) |
+| `text-[9px]` | 1 | 1 | legacy, di luar skala |
+| `text-[10px]` | 19 | 8 | legacy, di luar skala |
+| `text-[13px]` | 2 | 2 | legacy, di luar skala |
+| `text-[84px]` | 1 | 1 | legacy display hero |
+| `text-[128px]` | 1 | 1 | legacy display error |
+| `lg:text-[1.8rem]` | 1 | 1 | legacy non-px (`BioSection.jsx`) |
 
-Selain itu `src/styles/index.css` memuat `font-size` untuk konten editor
-(1.875rem/1.5rem/0.875rem) — konteks konten, bukan komponen UI.
-
-Catatan audit: `text-xs` tidak selalu caption (bisa micro 11px) dan `text-2xl`
-tidak selalu title. Migrasi = keputusan per pemakaian, bukan find-replace.
+Catatan:
+- `text-[11px]` dan `text-[12px]` sudah termigrasi seluruhnya (0 sisa).
+- **Aturan line-height:** token `fontSize` adalah plain string tanpa line-height
+  bawaan, sedangkan kelas default Tailwind (`text-sm`, `text-lg`, dst.) membawa
+  line-height. Kelas tanpa `leading-*` eksplisit **belum** dimigrasi; pertahankan
+  `leading-*` saat memigrasikan kelas legacy.
+- Arbitrary legacy total 24 kemunculan / 10 file; rincian file di
+  `.idea/work/phase-4-cosmetic/03-implementasi-log.md`.
+- `fontSize` inline di `src/components/layout/sidebarpart/SidebarMenu.jsx`
+  dipertahankan (Q9 A); atribut SVG `fontSize` di `Navbar.jsx` diizinkan (§4).
+- `src/styles/index.css` memuat `font-size` untuk konten editor
+  (1.875rem/1.5rem/0.875rem) — konteks konten, bukan komponen UI.
 
 ---
 
