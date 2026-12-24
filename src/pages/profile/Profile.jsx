@@ -1,14 +1,14 @@
 import React from 'react';
-import useProfilePage from '../hooks/profile/useProfilePage';
-import ImageCropModal from '../components/ui/ImageCropModal';
-import ProfileSkeleton from '../components/profile/ProfileSkeleton';
-import ProfileAvatarCard from '../components/profile/ProfileAvatarCard';
-import ProfileHeaderCard from '../components/profile/ProfileHeaderCard';
-import ProfileAboutCard from '../components/profile/ProfileAboutCard';
-import ProfileAccountCard from '../components/profile/ProfileAccountCard';
-import ProfileSocialCard from '../components/profile/ProfileSocialCard';
-import ProfileStatsPanel from '../components/profile/ProfileStatsPanel';
-import { Card, Toast } from '../components/profile/ProfileUI';
+import useProfilePage from '../../hooks/profile/useProfilePage';
+import ImageCropModal from '../../components/ui/ImageCropModal';
+import ProfileSkeleton from '../../components/profile/ProfileSkeleton';
+import ProfileAvatarCard from '../../components/profile/ProfileAvatarCard';
+import ProfileHeaderCard from '../../components/profile/ProfileHeaderCard';
+import ProfileAboutCard from '../../components/profile/ProfileAboutCard';
+import ProfileAccountCard from '../../components/profile/ProfileAccountCard';
+import ProfileSocialCard from '../../components/profile/ProfileSocialCard';
+import ProfileStatsPanel from '../../components/profile/ProfileStatsPanel';
+import { Card, Toast } from '../../components/profile/ProfileUI';
 
 export default function Profile() {
   const {

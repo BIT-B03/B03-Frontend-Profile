@@ -22,7 +22,7 @@ import KickRequests from './pages/admin/KickRequests.jsx';
 import CreateKickRequest from './pages/admin/CreateKickRequest.jsx';
 import ConfirmPelamar from './pages/admin/ConfirmPelamar.jsx';
 import MemberSettings from './pages/admin/MemberSettings.jsx';
-import Profile from './pages/Profile.jsx';
+import Profile from './pages/profile/Profile.jsx';
 import CreateProject from './pages/project/CreateProject.jsx';
 import DetailProjectCreate from './pages/project/DetailProjectCreate.jsx';
 import EditProjectDescription from './pages/project/EditProjectDescription.jsx';
