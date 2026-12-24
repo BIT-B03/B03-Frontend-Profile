@@ -14,7 +14,7 @@ import LoginPage from './pages/auth/LoginPage.jsx';
 import OurProject from './pages/project/OurProject.jsx';
 import DetailProject from './pages/project/DetailProject.jsx';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage.jsx';
-import ErrorHandlerPage from './pages/ErrorHandlerPage.jsx';
+import ErrorHandlerPage from './pages/error/ErrorHandlerPage.jsx';
 import NotFoundRedirect from './components/error/NotFoundRedirect.jsx';
 import AboutPage from './pages/public/AboutPage.jsx';
 import ProtectedRoute from './utils/ProtectRoute';
