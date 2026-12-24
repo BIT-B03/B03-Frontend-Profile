@@ -1,9 +1,9 @@
 import React from 'react';
 import Navbar from '../components/layout/Navbar';
 import GuestMemberBackground from '../components/layout/GuestMemberBackground';
-import ContactHero from '../components/contact/ContactHero';
-import ContactInfoGrid from '../components/contact/ContactInfoGrid';
-import ContactMapCard from '../components/contact/ContactMapCard';
+import ContactHero from '../components/public/contact/ContactHero';
+import ContactInfoGrid from '../components/public/contact/ContactInfoGrid';
+import ContactMapCard from '../components/public/contact/ContactMapCard';
 
 export default function Contact() {
 const navItems = [

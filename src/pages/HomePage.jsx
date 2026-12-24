@@ -1,8 +1,8 @@
 import React from 'react'
 import Navbar from '../components/layout/Navbar'
-import HeroSection from '../components/homepage/HeroSection'
-import BusinessSection from '../components/homepage/BusinessSection'
-import WhyChooseUs from '../components/homepage/WhyChooseUs'
+import HeroSection from '../components/public/homepage/HeroSection'
+import BusinessSection from '../components/public/homepage/BusinessSection'
+import WhyChooseUs from '../components/public/homepage/WhyChooseUs'
 import Footer from '../components/layout/Footer'
 
 export default function HomePage() {

@@ -1,8 +1,8 @@
 import React from 'react'
-import { ReactComponent as Puzzle } from '../../assets/puzzle9.svg'
-import groupImg from '../../assets/group.png'
-import tingkatanImg from '../../assets/tingkatan.png'
-import diskusiImg from '../../assets/diskusi.png'
+import { ReactComponent as Puzzle } from '../../../assets/puzzle9.svg'
+import groupImg from '../../../assets/group.png'
+import tingkatanImg from '../../../assets/tingkatan.png'
+import diskusiImg from '../../../assets/diskusi.png'
 import FeatureCard from './FeatureCard'
 
 const features = [

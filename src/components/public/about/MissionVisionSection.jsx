@@ -1,5 +1,5 @@
 import React from 'react'
-import { aboutIconMap } from '../../utils/icon'
+import { aboutIconMap } from '../../../utils/icon'
 
 export default function MissionVisionSection() {
   return (

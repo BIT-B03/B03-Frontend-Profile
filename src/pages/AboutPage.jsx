@@ -1,8 +1,8 @@
 import React from 'react'
 import Navbar from '../components/layout/Navbar'
-import AboutHeroSection from '../components/about/AboutHeroSection'
-import MissionVisionSection from '../components/about/MissionVisionSection'
-import TeamValuesSection from '../components/about/TeamValuesSection'
+import AboutHeroSection from '../components/public/about/AboutHeroSection'
+import MissionVisionSection from '../components/public/about/MissionVisionSection'
+import TeamValuesSection from '../components/public/about/TeamValuesSection'
 import Footer from '../components/layout/Footer'
 
 export default function AboutPage() {

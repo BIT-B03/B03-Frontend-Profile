@@ -1,5 +1,5 @@
 import React from 'react';
-import { contactIconMap } from '../../utils/icon';
+import { contactIconMap } from '../../../utils/icon';
 import ContactInfoCard from './ContactInfoCard';
 
 const CONTACT_ITEMS = [
