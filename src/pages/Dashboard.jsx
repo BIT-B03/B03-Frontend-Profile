@@ -1,10 +1,10 @@
 import React from 'react';
 import useDashboardData from '../hooks/useDashboardData';
-import StatisticCard from '../components/Dashboard/StatisticCard';
-import StatistikChart from '../components/Dashboard/StatistikChart';
-import RecentProject from '../components/Dashboard/RecentProject';
-import DashboardLoading from '../components/Dashboard/DashboardLoading';
-import DashboardNoContent from '../components/Dashboard/DashboardNoContent';
+import StatisticCard from '../components/dashboard/StatisticCard';
+import StatistikChart from '../components/dashboard/StatistikChart';
+import RecentProject from '../components/dashboard/RecentProject';
+import DashboardLoading from '../components/dashboard/DashboardLoading';
+import DashboardNoContent from '../components/dashboard/DashboardNoContent';
 
 
 export default function Dashboard() {
