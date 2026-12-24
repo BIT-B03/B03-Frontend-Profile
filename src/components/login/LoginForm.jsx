@@ -1,5 +1,5 @@
 import React from 'react';
-import ForgotPasswordInline from '../ResetPassword/ForgotPasswordInline';
+import ForgotPasswordInline from '../auth/reset-password/ForgotPasswordInline';
 import PasswordInput from '../common/PasswordInput';
 import useLogin from '../../hooks/useLogin';
 

@@ -2,7 +2,7 @@ import '../styles/index.css';
 import React from 'react';
 import Navbar from '../components/Navbar';
 import BackgroundLayout from '../components/layout/GuestMemberBackground';
-import ResetPasswordForm from '../components/ResetPassword/ResetPasswordForm';
+import ResetPasswordForm from '../components/auth/reset-password/ResetPasswordForm';
 
 function ResetPasswordPage() {
   return (
